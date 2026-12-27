@@ -1,0 +1,455 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "asked": {
+          "type": "boolean"
+        },
+        "belongsTo": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "answer": {
+          "type": "string",
+          "const": "choices"
+        },
+        "choices": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]*$"
+              },
+              "about": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "value",
+              "about"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "always": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$"
+          }
+        },
+        "default": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$"
+          }
+        }
+      },
+      "required": [
+        "name",
+        "text",
+        "label",
+        "asked",
+        "answer",
+        "choices",
+        "always",
+        "default"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "asked": {
+          "type": "boolean"
+        },
+        "belongsTo": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "answer": {
+          "type": "string",
+          "const": "one"
+        },
+        "choices": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]*$"
+              },
+              "about": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "value",
+              "about"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "default": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        }
+      },
+      "required": [
+        "name",
+        "text",
+        "label",
+        "asked",
+        "answer",
+        "choices",
+        "default"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "asked": {
+          "type": "boolean"
+        },
+        "belongsTo": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "answer": {
+          "type": "string",
+          "const": "switches"
+        },
+        "choices": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]*$"
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1
+              },
+              "about": {
+                "type": "string",
+                "minLength": 1
+              },
+              "partOf": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]*$"
+              },
+              "needs": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9-]*$"
+                }
+              }
+            },
+            "required": [
+              "value",
+              "label",
+              "about"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "always": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$"
+          }
+        },
+        "within": {
+          "type": "string",
+          "minLength": 1
+        },
+        "default": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$"
+          }
+        }
+      },
+      "required": [
+        "name",
+        "text",
+        "label",
+        "asked",
+        "answer",
+        "choices",
+        "always",
+        "default"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "asked": {
+          "type": "boolean"
+        },
+        "belongsTo": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "answer": {
+          "type": "string",
+          "const": "count"
+        },
+        "default": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "name",
+        "text",
+        "label",
+        "asked",
+        "answer",
+        "default"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "asked": {
+          "type": "boolean"
+        },
+        "belongsTo": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "answer": {
+          "type": "string",
+          "const": "yes-no"
+        },
+        "default": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "name",
+        "text",
+        "label",
+        "asked",
+        "answer",
+        "default"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "asked": {
+          "type": "boolean"
+        },
+        "belongsTo": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "answer": {
+          "type": "string",
+          "const": "names"
+        },
+        "default": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$"
+          }
+        }
+      },
+      "required": [
+        "name",
+        "text",
+        "label",
+        "asked",
+        "answer",
+        "default"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "asked": {
+          "type": "boolean"
+        },
+        "belongsTo": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "answer": {
+          "type": "string",
+          "const": "commands"
+        },
+        "default": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[^\\s,]+( [^\\s,]+)*$"
+          }
+        }
+      },
+      "required": [
+        "name",
+        "text",
+        "label",
+        "asked",
+        "answer",
+        "default"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "asked": {
+          "type": "boolean"
+        },
+        "belongsTo": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "answer": {
+          "type": "string",
+          "const": "repository"
+        },
+        "default": {
+          "maxItems": 1,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[\\w.-]+(\\/[\\w.-]+)+$"
+          }
+        }
+      },
+      "required": [
+        "name",
+        "text",
+        "label",
+        "asked",
+        "answer",
+        "default"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

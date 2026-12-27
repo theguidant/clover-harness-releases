@@ -1,0 +1,320 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "settings": {
+      "type": "object",
+      "properties": {
+        "harnessVersion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "activities": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$"
+          }
+        },
+        "agents": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$"
+          }
+        },
+        "criticalActions": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$"
+          }
+        },
+        "ownCriticalActions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[^\\s,]+( [^\\s,]+)*$"
+          }
+        },
+        "subAgentModels": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$"
+          }
+        },
+        "subAgentSteps": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "subAgentForks": {
+          "type": "boolean"
+        },
+        "areas": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$"
+          }
+        },
+        "risk": {
+          "type": "string",
+          "enum": [
+            "low",
+            "normal",
+            "high"
+          ]
+        },
+        "build": {
+          "type": "string",
+          "enum": [
+            "trial",
+            "lasting"
+          ]
+        },
+        "mirror": {
+          "type": "string",
+          "enum": [
+            "full",
+            "titles",
+            "off"
+          ]
+        },
+        "mirrorRepository": {
+          "maxItems": 1,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[\\w.-]+(\\/[\\w.-]+)+$"
+          }
+        },
+        "featuresOff": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$"
+          }
+        },
+        "checksOff": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$"
+          }
+        },
+        "fingerprint": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "harnessVersion",
+        "activities",
+        "agents",
+        "fingerprint"
+      ],
+      "additionalProperties": false
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$"
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "moments": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "session-start",
+                "each-prompt",
+                "before-action",
+                "after-edit",
+                "on-finish",
+                "at-commit",
+                "commit-message",
+                "before-done",
+                "at-push",
+                "on-build-server"
+              ]
+            }
+          },
+          "files": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "guards": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "nested-sub-agents",
+                "whole-conversation"
+              ]
+            }
+          },
+          "evenInSetupMode": {
+            "type": "boolean"
+          },
+          "wholeProject": {
+            "type": "boolean"
+          },
+          "anywhere": {
+            "type": "boolean"
+          },
+          "run": {
+            "type": "object",
+            "properties": {
+              "check": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]*$"
+              },
+              "options": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {}
+              }
+            },
+            "required": [
+              "check",
+              "options"
+            ],
+            "additionalProperties": false
+          },
+          "example": {
+            "type": "object",
+            "properties": {
+              "files": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "says": {
+                "type": "string",
+                "minLength": 1
+              },
+              "linked": {
+                "default": [],
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            "required": [
+              "files",
+              "says",
+              "linked"
+            ],
+            "additionalProperties": false
+          },
+          "layer": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "name",
+          "moments",
+          "run",
+          "layer"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "whole": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "path",
+          "sha256",
+          "whole"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "setupMode": {
+      "type": "object",
+      "properties": {
+        "since": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "since"
+      ],
+      "additionalProperties": false
+    },
+    "knownFaults": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "minLength": 1
+      },
+      "additionalProperties": {
+        "type": "object",
+        "propertyNames": {
+          "type": "string",
+          "minLength": 1
+        },
+        "additionalProperties": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        }
+      }
+    }
+  },
+  "required": [
+    "settings",
+    "items",
+    "files"
+  ],
+  "additionalProperties": false
+}

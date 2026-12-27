@@ -1,0 +1,17 @@
+{
+  "name": "requests",
+  "kind": "rule",
+  "label": "Understanding requests",
+  "feature": "agents",
+  "summary": "Gives agents the rules for reading what the user asks.",
+  "reason": "The general rules were agreed with the owner rule by rule on 2026-12-07 and 2026-12-08 (doc-39). These keep an agent from acting on a question or on one word of a request.",
+  "example": "Asked whether a folder can be renamed, the agent renames it.",
+  "moments": [],
+  "judgedBy": "code",
+  "run": {
+    "check": "rules-text",
+    "options": {
+      "files": ["rules/requests.txt"]
+    }
+  }
+}

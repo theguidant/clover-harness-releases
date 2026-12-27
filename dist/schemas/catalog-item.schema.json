@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$"
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "check",
+        "rule"
+      ]
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1
+    },
+    "example": {
+      "type": "string",
+      "minLength": 1
+    },
+    "label": {
+      "type": "string",
+      "minLength": 1
+    },
+    "feature": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$"
+    },
+    "needs": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]*$"
+      }
+    },
+    "projectChecks": {
+      "type": "boolean"
+    },
+    "moments": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "session-start",
+          "each-prompt",
+          "before-action",
+          "after-edit",
+          "on-finish",
+          "at-commit",
+          "commit-message",
+          "before-done",
+          "at-push",
+          "on-build-server"
+        ]
+      }
+    },
+    "files": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "guards": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "nested-sub-agents",
+          "whole-conversation"
+        ]
+      }
+    },
+    "judgedBy": {
+      "type": "string",
+      "enum": [
+        "code",
+        "model"
+      ]
+    },
+    "run": {
+      "type": "object",
+      "properties": {
+        "check": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "options": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {}
+        }
+      },
+      "required": [
+        "check",
+        "options"
+      ],
+      "additionalProperties": false
+    },
+    "evenInSetupMode": {
+      "type": "boolean"
+    },
+    "anywhere": {
+      "type": "boolean"
+    },
+    "wholeProject": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "name",
+    "kind",
+    "summary",
+    "reason",
+    "example",
+    "label",
+    "moments",
+    "judgedBy",
+    "run"
+  ],
+  "additionalProperties": false
+}

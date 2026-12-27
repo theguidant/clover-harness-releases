@@ -1,0 +1,17 @@
+{
+  "name": "honesty",
+  "kind": "rule",
+  "label": "Honesty",
+  "feature": "agents",
+  "summary": "Gives agents the rules for saying what does not hold up and what they do not know.",
+  "reason": "The general rules were agreed with the owner rule by rule on 2026-12-07 and 2026-12-08 (doc-39). These keep an unchecked yes and a made-up answer out of the work.",
+  "example": "The agent gives a size limit with full confidence and has no source for it.",
+  "moments": [],
+  "judgedBy": "code",
+  "run": {
+    "check": "rules-text",
+    "options": {
+      "files": ["rules/honesty.txt"]
+    }
+  }
+}

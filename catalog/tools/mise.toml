@@ -1,0 +1,15 @@
+# Every tool the harness installs through mise, at its exact version. The version is written here and nowhere else,
+# but for node: the harness runs on it, so its version is also in node-program.json, and a test keeps the two the same.
+# After a change, write the lock file again: npm run lock-tools
+[tools]
+node = "22.24.0"
+"aqua:betterleaks/betterleaks" = "2.0.3"
+"aqua:vale-cli/vale" = "3.25.1"
+"aqua:evilmartians/lefthook" = "2.3.2"
+"npm:block-no-verify" = "1.4.8"
+"npm:backlog.md" = "2.1.0"
+"aqua:cli/cli" = "2.108.0"
+
+[settings]
+lockfile = true
+lockfile_platforms = ["macos-arm64", "macos-x64", "linux-x64", "linux-arm64"]

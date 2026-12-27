@@ -1,0 +1,7 @@
+extends: existence
+message: "Do not use the em dash. Use a comma, a colon or two sentences."
+level: error
+nonword: true
+scope: ~blockquote
+tokens:
+  - —

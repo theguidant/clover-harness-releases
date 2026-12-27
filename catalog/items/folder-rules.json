@@ -1,0 +1,17 @@
+{
+  "name": "folder-rules",
+  "kind": "rule",
+  "label": "Folder rules",
+  "feature": "files",
+  "summary": "Gives agents the rules for where files go.",
+  "reason": "The rules of order for the folders were decided in decisions 106, 107 and 138.",
+  "example": "Asked to add a converted transcript, the agent writes it next to the recording and names it transcript-final-v2.md.",
+  "moments": [],
+  "judgedBy": "code",
+  "run": {
+    "check": "rules-text",
+    "options": {
+      "files": ["rules/folders.txt"]
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "ways-of-working",
+  "kind": "rule",
+  "label": "Ways of working",
+  "feature": "agents",
+  "summary": "Gives agents the rules for how they work: ask only what matters, and make clean changes.",
+  "reason": "The general rules were agreed with the owner rule by rule on 2026-12-07 and 2026-12-08 (doc-39). These say when to go on, when to ask, and how a change to code is made.",
+  "example": "A tool breaks, and the agent answers from memory without a word about it.",
+  "moments": [],
+  "judgedBy": "code",
+  "run": {
+    "check": "rules-text",
+    "options": {
+      "files": ["rules/working.txt"]
+    }
+  }
+}

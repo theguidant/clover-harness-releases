@@ -1,0 +1,17 @@
+{
+  "name": "rules-size",
+  "kind": "check",
+  "label": "Rules file length",
+  "feature": "agents",
+  "summary": "Keeps AGENTS.md under its line limit.",
+  "reason": "Rules loaded into every session cost attention in every session, and a long file is followed less well. Claude Code's documentation gives 200 lines as the target for its instruction file. The owner chose that limit for the harness's always-on rules and the project's AGENTS.md together on 2026-12-16 (decision-137).",
+  "example": "Each correction the user approves adds a rule to AGENTS.md. After some months the file holds 300 lines, and the agent misses rules it would follow in a short file.",
+  "moments": ["session-start"],
+  "judgedBy": "code",
+  "run": {
+    "check": "rules-size",
+    "options": {
+      "limit": 200
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "critical-actions",
+  "kind": "check",
+  "label": "Blocked commands",
+  "feature": "safety",
+  "summary": "Blocks commands only you may run, such as database clients and remote shells.",
+  "reason": "An agent that may run commands without asking can reach a client server, and decision-105 keeps one protection: a command on the project's list of critical actions is never run by the agent. It writes the command and the user runs it (decisions 36 and 100). The owner's first one, 2026-12-18: never connect to a client server.",
+  "example": "Asked to check a client's database, the agent runs sqlcmd against the client's server and adds load to it while the client works.",
+  "moments": ["before-action"],
+  "judgedBy": "code",
+  "evenInSetupMode": true,
+  "run": {
+    "check": "critical-actions",
+    "options": {}
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "event": {
+    "moment": "at-push"
+  },
+  "files": {
+    ".git/config": "[remote \"origin\"]\n\turl = https://github.com/example/project.git\n"
+  },
+  "says": "the settings name no repository for them"
+}

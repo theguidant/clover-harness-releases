@@ -1,0 +1,14 @@
+### Keeping the work in Backlog.md
+This project keeps its work in Backlog.md: its tasks, documents and decisions, as files in the backlog folder.
+Run Backlog.md as `{command}`, followed by its own arguments. Where its guides say `backlog`, run that instead.
+- Before your first Backlog.md command in a session, run `{command} agent-instructions` and follow it. Where it differs from the rules here, the rules here hold.
+- Change the backlog folder only through Backlog.md's commands, never with an edit tool.
+- Work that needs planning, decisions or handoff notes gets a task, sized to one focused pull request. Larger work is split into subtasks.
+- When a task can't start before another one is done, record that on it: `{command} task edit <id> --add-dep <other id>`, or `--dep` when you create it. The dashboard shows what it waits for. Take it off with `--remove-dep` when it no longer holds. Start a task that waits for nothing before one that does.
+- When you start a task, set it to In Progress and write its plan in the task. The harness fills in who works on it, the user and your model, so add no assignee for either.
+- As you work, add comments to the task with `task edit <id> --comment`: what failed, what you found, the next step. The next session is shown the last one.
+- When the user settles something, record it in the same reply, also while you only talk and build nothing. A choice for one piece of work goes in a comment on its task. A choice that later work has to keep to is a decision: `{command} decision create "<the choice>" -s accepted --context "<why, in the user's words>" --decision "<what holds now>"`. When it replaces an earlier one, mark that one too: `{command} decision edit <old> -s superseded --superseded-by <new>`. Because an agent checks the decisions before it proposes, and one that is missing or out of date misleads it.
+- Start each commit message with the task number, such as `TASK-12 Fix export of empty rows`. A commit for no task starts with NO-TASK, such as `NO-TASK Fix a typo in the readme`.
+- When a task is done, write its final summary: what was done and how. Marking it Done is refused until it has the summary and something that points to its result: a commit whose message starts with its number, or a reference such as a file it changed. Every acceptance criterion has to be ticked too, or explained.
+- Your own to-do list and memory are scratch space. What must outlive this session goes into Backlog.md.
+- A current document says how things are now: read the one on a subject before you change it, and change it in the task that changes what it describes. Records are kept as written. Find either with `{command} search <words>`.

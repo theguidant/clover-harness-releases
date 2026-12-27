@@ -1,0 +1,5 @@
+/** The dashboard's pages, for any Svelte app: the harness's own dashboard, and Clover's. */
+export { default as HarnessPages } from "./harness-pages.svelte";
+/** A row of a settings list, for what an app adds to the pages' settings. */
+export { default as SettingsRow } from "./lib/components/rows/row.svelte";
+export { ALL_PROJECTS, pageNamed } from "./lib/rules/pages.js";

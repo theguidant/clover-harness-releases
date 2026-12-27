@@ -1,0 +1,14 @@
+{
+  "event": {
+    "moment": "on-finish",
+    "reply": "Done.",
+    "secondTry": false,
+    "files": []
+  },
+  "files": {
+    "stuff/notes.txt": "Notes.\n",
+    "README.md": "# Example\n\n## Folders\n\n- `src/`: the code of the project.\n",
+    "src/a.txt": "A.\n"
+  },
+  "says": "no line for stuff/"
+}

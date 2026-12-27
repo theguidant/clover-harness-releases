@@ -1,0 +1,17 @@
+{
+  "name": "work-state",
+  "kind": "rule",
+  "label": "Tasks and decisions",
+  "feature": "tasks",
+  "summary": "Sets up Backlog.md and the rules for keeping work in it.",
+  "reason": "The work state was decided on 2026-12-07 (decision-70, the work state spec) and was not built: setup never brought Backlog.md into a project and no rule told the agent to keep its work there. An agent in a project set up with harness 0.3.1 said so itself when asked, on 2026-12-13.",
+  "example": "In a project set up with the harness, the agent writes its plan into a file of its own and its progress into its memory. The next session cannot tell what was done or what is left, and the user has to explain it again.",
+  "moments": ["session-start", "before-action", "commit-message"],
+  "judgedBy": "code",
+  "run": {
+    "check": "work-state",
+    "options": {
+      "file": "rules/work-state.txt"
+    }
+  }
+}

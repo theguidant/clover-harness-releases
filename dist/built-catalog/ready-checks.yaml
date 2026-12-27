@@ -1,0 +1,210 @@
+# Checks for the tools many projects use, which `harness checks sample` prints for a project that has the tool.
+# Copied from what the first two projects use: this repository, and an app of web pages in Svelte with a server in Python
+# (decision-94). The harness installs none of these tools: they are the project's (decision-95).
+# `npx --no --` runs the program the project has and never fetches one, and leaves the program its own options.
+checks:
+  - name: types
+    tool: svelte-check
+    found: [{ package: svelte-check }]
+    reason: The code and its components pass the type check.
+    files: ["**/*.ts", "**/*.js", "**/*.svelte", "**/tsconfig*.json"]
+    fileNames: false
+    timeLimitSeconds: 120
+    commands:
+      on-finish: [npx, --no, --, svelte-check]
+      at-commit: [npx, --no, --, svelte-check]
+    example:
+      files:
+        "{source}/faulty-example.ts": |
+          export const count: number = "one";
+      says: "faulty-example.ts"
+
+  - name: types
+    tool: TypeScript
+    found: [{ package: typescript, file: tsconfig.json }]
+    unless: svelte-check
+    reason: The code passes the type check.
+    files: ["**/*.ts", "**/*.tsx", "**/*.mts", "**/*.cts", "**/tsconfig*.json"]
+    fileNames: false
+    timeLimitSeconds: 120
+    commands:
+      on-finish: [npx, --no, --, tsc, --noEmit]
+      at-commit: [npx, --no, --, tsc, --noEmit]
+    example:
+      files:
+        "{source}/faulty-example.ts": |
+          export const count: number = "one";
+      says: "faulty-example.ts"
+
+  - name: lint
+    tool: ESLint
+    found: [{ package: eslint }]
+    reason: The code passes the linter, tests included.
+    files: ["**/*.js", "**/*.jsx", "**/*.mjs", "**/*.cjs", "**/*.ts", "**/*.tsx", "**/*.mts", "**/*.cts", "**/*.svelte", "**/*.vue"]
+    fileNames: true
+    timeLimitSeconds: 120
+    commands:
+      on-finish: [npx, --no, --, eslint, --no-warn-ignored]
+      at-commit: [npx, --no, --, eslint, --no-warn-ignored]
+    example:
+      files:
+        "{source}/faulty-example.ts": |
+          export function stop(): void {
+            debugger;
+          }
+      says: "no-debugger"
+
+  - name: unused-code
+    tool: Knip
+    found: [{ package: knip }]
+    reason: No file, export or package is left unused.
+    files: ["**/*.js", "**/*.mjs", "**/*.ts", "**/*.tsx", "**/*.svelte", "**/*.vue", "**/package.json"]
+    fileNames: false
+    timeLimitSeconds: 60
+    commands:
+      on-finish: [npx, --no, --, knip]
+      at-commit: [npx, --no, --, knip]
+    example:
+      files:
+        "{source}/faulty-example.ts": |
+          export const unused = 1;
+      says: "faulty-example.ts"
+
+  - name: copied-code
+    tool: jscpd
+    found: [{ package: jscpd }]
+    reason: No code is written twice.
+    files: ["**/*.js", "**/*.mjs", "**/*.ts", "**/*.tsx", "**/*.svelte", "**/*.vue"]
+    fileNames: false
+    timeLimitSeconds: 60
+    commands:
+      on-finish: [npx, --no, --, jscpd, .]
+      at-commit: [npx, --no, --, jscpd, .]
+    example:
+      files:
+        "{source}/faulty-copy-a.ts": &copied |
+          export function total(lines: { price: number; count: number }[]): number {
+            let sum = 0;
+            for (const line of lines) {
+              if (line.count > 0) {
+                sum += line.price * line.count;
+              }
+            }
+            return Math.round(sum * 100) / 100;
+          }
+        "{source}/faulty-copy-b.ts": *copied
+      says: "faulty-copy"
+
+  - name: tests
+    tool: Vitest
+    found: [{ package: vitest }]
+    earlier: [[npx, --no, --, vitest, run]]
+    reason: The tests the change can break pass at the finish and at a commit, and all of them before a task is Done.
+    files: ["**/*.js", "**/*.mjs", "**/*.ts", "**/*.tsx", "**/*.svelte", "**/*.vue", "**/*.json"]
+    fileNames: false
+    timeLimitSeconds: 300
+    commands:
+      on-finish: [npx, --no, --, vitest, run, --changed, --passWithNoTests]
+      at-commit: [npx, --no, --, vitest, run, --changed, --passWithNoTests]
+      before-done: [npx, --no, --, vitest, run]
+    example:
+      files:
+        "{tests}/faulty-example.test.ts": |
+          import { expect, it } from "vitest";
+
+          it("finds the fault", () => {
+            expect(1).toBe(2);
+          });
+      says: "faulty-example.test.ts"
+
+  - name: python-lint
+    tool: Ruff
+    found:
+      - files: ["**/ruff.toml", "**/.ruff.toml"]
+      - files: ["**/pyproject.toml", "**/requirements*.txt"]
+        holding: ruff
+    reason: The Python code passes the linter, tests included.
+    files: ["**/*.py"]
+    fileNames: true
+    timeLimitSeconds: 60
+    commands:
+      on-finish: [ruff, check]
+      at-commit: [ruff, check]
+    example:
+      files:
+        "{source}/faulty_example.py": |
+          import os
+      says: "F401"
+
+  - name: python-tests
+    tool: pytest
+    found: [{ files: ["**/test_*.py", "**/*_test.py"] }]
+    reason: The Python tests pass.
+    files: ["**/*.py"]
+    fileNames: false
+    timeLimitSeconds: 300
+    commands:
+      on-finish: [python3, -m, pytest, -q]
+      at-commit: [python3, -m, pytest, -q]
+    example:
+      files:
+        "{tests}/test_faulty_example.py": |
+          def test_finds_the_fault():
+              assert 1 == 2
+      says: "test_faulty_example"
+
+  # pytest-testmon notes which code each test runs, in .testmondata, and picks the tests a change can break. It does not
+  # see a file a test only reads, so all of them run before a task is Done.
+  - name: python-tests
+    tool: pytest-testmon
+    found: [{ files: ["**/pyproject.toml", "**/requirements*.txt", "**/requirements*.in", "**/setup.cfg", "**/Pipfile"], holding: pytest-testmon }]
+    insteadOf: pytest
+    earlier: [[python3, -m, pytest, -q]]
+    reason: The Python tests the change can break pass at the finish and at a commit, and all of them before a task is Done.
+    files: ["**/*.py"]
+    fileNames: false
+    timeLimitSeconds: 300
+    commands:
+      on-finish: [python3, -m, pytest, -q, --testmon]
+      at-commit: [python3, -m, pytest, -q, --testmon]
+      before-done: [python3, -m, pytest, -q, --testmon, --testmon-noselect]
+    example:
+      files:
+        "{tests}/test_faulty_example.py": |
+          def test_finds_the_fault() -> None:
+              assert 1 == 2
+      says: "test_faulty_example"
+
+  - name: tests-find-faults
+    tool: Stryker
+    found: [{ package: "@stryker-mutator/core" }]
+    reason: The tests find a fault planted in the code a task wrote.
+    # The folders Stryker itself takes when a project names none. The harness leaves the tests in them out.
+    files: ["src/**/*.js", "src/**/*.mjs", "src/**/*.ts", "src/**/*.tsx", "src/**/*.svelte", "src/**/*.vue", "lib/**/*.js", "lib/**/*.ts"]
+    mutation: stryker
+    fileNames: true
+    timeLimitSeconds: 900
+    commands:
+      before-done: [npx, --no, --, stryker, run]
+    example:
+      files:
+        "{source}/faulty-example.ts": |
+          export function isAdult(age: number): boolean {
+            return age >= 18;
+          }
+      says: "faulty-example.ts"
+
+testRules:
+  - languages: [typescript, javascript, svelte]
+    rules: >-
+      With Vitest, ESLint's plugin @vitest/eslint-plugin finds faults in tests: expect-expect, no-focused-tests, no-conditional-expect,
+      no-standalone-expect, no-identical-title and no-commented-out-tests as errors, no-disabled-tests as a warning.
+      Stryker (https://stryker-mutator.io) tests the tests: it plants faults in the code and looks whether a test finds each.
+      Once the project has it, this sample holds a check that runs it before a task is Done. Keep reports/ and .stryker-tmp/ out of git.
+  - languages: [python]
+    rules: >-
+      Ruff finds faults in tests: F811 (two tests with the same name), ERA001 (a commented-out test), PT015 (a check that always fails)
+      and PT017 (a check inside an except).
+      pytest-testmon (https://testmon.org) runs only the tests a change can break. Once the project names it in pyproject.toml or a
+      requirements file, this sample holds a check that uses it. Keep .testmondata out of git.
+    gaps: Ruff has no rule for a test without a check, a check inside an if, or a skipped test. The harness runs no program that tests the tests of Python code.

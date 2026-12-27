@@ -1,0 +1,12 @@
+{
+  "event": {
+    "moment": "before-action",
+    "action": {
+      "kind": "change-file",
+      "files": [
+        "docs/plan.md"
+      ]
+    }
+  },
+  "says": "Load the skill \"report-writing\" first"
+}

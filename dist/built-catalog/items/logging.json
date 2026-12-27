@@ -1,0 +1,18 @@
+{
+  "name": "logging",
+  "kind": "rule",
+  "label": "Application logs",
+  "feature": "code",
+  "summary": "Has agents build a log into each application that shows what you did and what went wrong, and tells them where it is.",
+  "reason": "The user reports a fault, and what happened is gone unless the application wrote it down (decision-170). In a test, agents built a log that can be read afterwards in 3 of 3 runs with the skill and 0 of 3 without (evals/logging/result.md). The user chose on 2026-12-25 that agents are told the log is there, without an order to read it first (decision-173).",
+  "example": "The user says that saving fails. The application wrote nothing down, so the agent has to guess what they pressed and what was refused.",
+  "moments": [],
+  "judgedBy": "code",
+  "run": {
+    "check": "rules-text",
+    "options": {
+      "files": ["rules/logging.txt"],
+      "skill": "logging"
+    }
+  }
+}

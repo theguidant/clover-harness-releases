@@ -1,0 +1,13 @@
+{
+  "event": {
+    "moment": "before-action",
+    "action": {
+      "kind": "use-tool",
+      "tool": "Read"
+    }
+  },
+  "files": {
+    ".harness/state/quiet-calls/af7dd866a764598754db38552fe51e6135d4499bc558e2c344306f44260171b5.json": "{ \"calls\": 7, \"told\": 0 }\n"
+  },
+  "says": "shows no steps for it"
+}

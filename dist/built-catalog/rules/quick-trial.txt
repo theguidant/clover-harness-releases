@@ -1,0 +1,5 @@
+### How this project is built: a quick trial
+- Build the simplest thing that shows the idea, and stop there. No layer, setting, test or extra part that nobody asked for.
+  - Not: a demo of one list gets a folder per layer, a settings file and a second view. But: one file that shows the list.
+- An error is still shown, and a password or key still stays out of the code.
+- When it can be shown, end your reply with what would have to change before it is kept: what is made up, what is missing, and what only works for the demo.

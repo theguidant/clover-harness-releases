@@ -1,0 +1,21 @@
+{
+  "name": "document-check",
+  "kind": "check",
+  "label": "Document wording",
+  "feature": "writing",
+  "summary": "Checks documents for banned wording, such as em dashes.",
+  "reason": "Documents are written for people, so the wording rules that hold for replies hold for them. Written rules alone did not keep banned wording out of replies; a check did. This is the first check on files (decision-84).",
+  "example": "A Markdown file with an em dash in a sentence.",
+  "moments": ["after-edit", "on-finish", "at-commit"],
+  "files": ["**/*.md"],
+  "judgedBy": "code",
+  "run": {
+    "check": "prose-files",
+    "options": {
+      "rulesFile": "vale/documents.ini",
+      "leaveOut": ["backlog/docs/records/**", ".backlog/docs/records/**"],
+      "intro": "The document check found:",
+      "outro": "Correct these files."
+    }
+  }
+}

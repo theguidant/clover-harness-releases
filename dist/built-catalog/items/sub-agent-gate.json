@@ -1,0 +1,16 @@
+{
+  "name": "sub-agent-gate",
+  "kind": "check",
+  "label": "Sub-agent limits",
+  "feature": "agents",
+  "summary": "Blocks sub-agents with no allowed model, and stops them at their step limit.",
+  "reason": "Research sub-agents used up the owner's weekly usage limit on 2026-12-08: no start named a model, so all ran on the most costly one, one agent started three more, and each took 60 to 85 steps. A hook cannot see tokens, so the gate refuses a start without an allowed model and counts each sub-agent's steps (decision-90).",
+  "example": "A sub-agent is started with no model named and runs on the most costly model. It takes 60 to 85 tool calls, re-sending its whole conversation at each, and about 41 million tokens go in one round of five agents.",
+  "moments": ["before-action"],
+  "guards": ["nested-sub-agents", "whole-conversation"],
+  "judgedBy": "code",
+  "run": {
+    "check": "sub-agent-gate",
+    "options": {}
+  }
+}

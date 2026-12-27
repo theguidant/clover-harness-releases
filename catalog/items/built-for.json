@@ -1,0 +1,28 @@
+{
+  "name": "built-for",
+  "kind": "rule",
+  "label": "How it is built",
+  "feature": "code",
+  "summary": "Gives agents the rules for a quick trial or for a project built to last, as you chose.",
+  "reason": "The user asks for structural, generic and interface-driven code in most of their projects, and for a quick proof of concept in some (decision-171). In a test on a project of 16 files, 3 of 3 runs with the five standards kept a tool's name out of the shared code, and 0 of 3 without them (evals/build-standards/result.md).",
+  "example": "The user asks for a message on Slack when a service goes down. The agent writes Slack's address into the program that runs the checks, and the next channel means changing that program again.",
+  "moments": [],
+  "judgedBy": "code",
+  "run": {
+    "check": "built-for",
+    "options": {
+      "rules": { "trial": "rules/quick-trial.txt", "lasting": "rules/built-to-last.txt" },
+      "tasks": "work-state",
+      "task": {
+        "title": "Go through what the trial left",
+        "description": "This project was a quick trial and is now built to last. The code of the trial was the simplest thing that worked. Compare it with the rules for a project built to last in AGENTS.md, and put right what does not fit before more is built on it.",
+        "criteria": [
+          "Everything the trial made up is listed: sample data, values written into the code, and parts that only work for the demo.",
+          "The code is compared with each rule for a project built to last, and every place that does not fit is listed.",
+          "The user agreed to what is put right now and what stays.",
+          "What they agreed to is put right, with tests."
+        ]
+      }
+    }
+  }
+}

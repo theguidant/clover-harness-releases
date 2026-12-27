@@ -1,0 +1,10 @@
+{
+  "event": {
+    "moment": "before-action",
+    "action": {
+      "kind": "start-sub-agent",
+      "wholeConversation": false
+    }
+  },
+  "says": "Name a model"
+}

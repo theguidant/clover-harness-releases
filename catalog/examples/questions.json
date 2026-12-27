@@ -1,0 +1,10 @@
+{
+  "event": {
+    "moment": "session-start"
+  },
+  "files": {
+    "backlog/config.yml": "project_name: \"example\"\nbacklog_data_version: \"v2.0.2\"\n",
+    "backlog/decisions/decision-1 - Keep-the-wide-layout.md": "---\nid: decision-1\ntitle: Keep the wide layout?\ndate: '2026-01-01 00:00'\nstatus: proposed\n---\n## Context\n\nTwo layouts fit.\n\n## Decision\n\nKeep the wide one.\n\n## Consequences\n"
+  },
+  "says": "Keep the wide layout?"
+}

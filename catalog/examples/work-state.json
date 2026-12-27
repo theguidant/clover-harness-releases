@@ -1,0 +1,7 @@
+{
+  "event": {
+    "moment": "commit-message",
+    "message": "Fix the export of empty rows\n"
+  },
+  "says": "Start the commit message with the number of its task"
+}

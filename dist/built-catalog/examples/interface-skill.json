@@ -1,0 +1,12 @@
+{
+  "event": {
+    "moment": "before-action",
+    "action": {
+      "kind": "change-file",
+      "files": [
+        "src/routes.svelte"
+      ]
+    }
+  },
+  "says": "Load the skill \"interface\" first"
+}

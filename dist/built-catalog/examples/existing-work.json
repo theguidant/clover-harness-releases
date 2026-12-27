@@ -1,0 +1,11 @@
+{
+  "event": {
+    "moment": "session-start"
+  },
+  "files": {
+    "docs/plan.md": "# Plan\n\nExport the rows.\n",
+    "backlog/config.yml": "project_name: \"example\"\nbacklog_data_version: \"v2.0.2\"\n",
+    "backlog/tasks/task-1 - Bring-in-the-existing-work.md": "---\nid: TASK-1\ntitle: Bring in the existing work\nstatus: To Do\nassignee: []\ncreated_date: '2026-01-01 00:00'\nlabels: []\ndependencies: []\n---\n"
+  },
+  "says": "A task from the setup of the harness is still open in Backlog.md: TASK-1 - Bring in the existing work"
+}

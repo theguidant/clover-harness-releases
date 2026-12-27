@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "activities": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]*$"
+      }
+    },
+    "agents": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]*$"
+      }
+    },
+    "criticalActions": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]*$"
+      }
+    },
+    "ownCriticalActions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[^\\s,]+( [^\\s,]+)*$"
+      }
+    },
+    "subAgentModels": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]*$"
+      }
+    },
+    "subAgentSteps": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "subAgentForks": {
+      "type": "boolean"
+    },
+    "areas": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]*$"
+      }
+    },
+    "risk": {
+      "type": "string",
+      "enum": [
+        "low",
+        "normal",
+        "high"
+      ]
+    },
+    "build": {
+      "type": "string",
+      "enum": [
+        "trial",
+        "lasting"
+      ]
+    },
+    "mirror": {
+      "type": "string",
+      "enum": [
+        "full",
+        "titles",
+        "off"
+      ]
+    },
+    "mirrorRepository": {
+      "maxItems": 1,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[\\w.-]+(\\/[\\w.-]+)+$"
+      }
+    },
+    "featuresOff": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]*$"
+      }
+    },
+    "checksOff": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]*$"
+      }
+    }
+  },
+  "required": [
+    "activities",
+    "agents",
+    "criticalActions",
+    "ownCriticalActions",
+    "subAgentModels",
+    "subAgentSteps",
+    "subAgentForks",
+    "areas",
+    "risk",
+    "build",
+    "mirror",
+    "mirrorRepository",
+    "featuresOff",
+    "checksOff"
+  ],
+  "additionalProperties": false
+}

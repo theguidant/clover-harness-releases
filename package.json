@@ -1,0 +1,47 @@
+{
+  "name": "clover-harness",
+  "version": "0.31.0",
+  "description": "Company layer of Clover Harness: the catalog, the setup command and the hook entry.",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "harness": "dist/cli.js"
+  },
+  "exports": {
+    "./package.json": "./package.json",
+    "./operations": {
+      "types": "./dist/operations/operations.d.ts"
+    },
+    "./contract.json": "./dist/operations/contract.json",
+    "./needs": {
+      "types": "./dist/needs/needs.d.ts",
+      "default": "./dist/needs/needs.js"
+    }
+  },
+  "config": {
+    "releases": "https://github.com/theguidant/clover-harness-releases.git"
+  },
+  "files": [
+    "dist",
+    "catalog",
+    "pages",
+    "pages-package",
+    "app"
+  ],
+  "dependencies": {
+    "@modelcontextprotocol/server": "2.6.0",
+    "@orpc/contract": "1.17.4",
+    "@orpc/openapi": "1.17.4",
+    "@orpc/server": "1.17.4",
+    "@orpc/zod": "1.17.4",
+    "picomatch": "4.0.7",
+    "sirv": "3.0.2",
+    "trpc-cli": "0.17.1",
+    "unbash": "6.0.6",
+    "yaml": "2.9.1",
+    "zod": "4.6.7"
+  }
+}

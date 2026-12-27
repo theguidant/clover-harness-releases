@@ -1,0 +1,18 @@
+{
+  "name": "sub-agent-skill",
+  "kind": "check",
+  "label": "Sub-agent guide",
+  "feature": "agents",
+  "summary": "Requires the sub-agents skill before a sub-agent starts.",
+  "reason": "The gate refuses what code can check when a sub-agent starts. Whether one is needed at all, which model fits the job and what its brief must say is a matter of judgment, and the sub-agent skill holds the rules for that. Agents often skip a skill that is only on offer, so a start waits until the agent has loaded it (decision-59, decision-91).",
+  "example": "An agent starts five research agents for a question that four direct calls would have answered. Each start names a model, so the gate lets all five through.",
+  "moments": ["before-action"],
+  "judgedBy": "code",
+  "run": {
+    "check": "required-skill",
+    "options": {
+      "skill": "sub-agents",
+      "before": "start-sub-agent"
+    }
+  }
+}

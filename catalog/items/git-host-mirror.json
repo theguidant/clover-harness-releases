@@ -1,0 +1,16 @@
+{
+  "name": "git-host-mirror",
+  "kind": "check",
+  "label": "Copy to GitHub",
+  "feature": "tasks",
+  "needs": ["work-state"],
+  "summary": "Copies each task to an issue on the git host when you push.",
+  "reason": "The owner wanted the work visible on the git host as well as in the task files, with the task files as the one source (decisions 70 and 150). One issue per task is written from the task at each push; edits made on the issue are overwritten. The setup answer picks how much text goes, or none.",
+  "example": "Tasks are pushed to a GitHub repository while the settings name none for them, and nobody is told that no issue was written.",
+  "moments": ["at-push"],
+  "judgedBy": "code",
+  "run": {
+    "check": "mirror",
+    "options": {}
+  }
+}

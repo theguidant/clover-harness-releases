@@ -1,0 +1,6 @@
+### Records on a task
+- When you change a test that was there before the task, add a comment to the task with one line per test: `Changed test <file>: <reason>`. The end report lists every such test with its reason, or "no reason given".
+- When a document states a fact or a number, add a line for it to the task, `Source of <fact>: <source>`, the source being a file under `input/`, the script that computed it, or a web address. The document itself stays clean.
+- For each acceptance criterion, add a line to the task naming what proves it, by its number: `Proof of criterion <number>: <test or other proof>`. The end report shows each criterion with its proof, and lists one with none as open.
+- Tick an acceptance criterion once it is met. For one that stays open when you mark the task Done, add a line to the task that says why: `Open criterion <number>: <why it stays open>`. Marking the task Done is refused without it, and the end report shows the reason.
+- Where the task does not say what the result should be, write what you assumed on the task before you build it, `Assumption: <what you assumed>`, and go on without asking. The end report lists every assumption.

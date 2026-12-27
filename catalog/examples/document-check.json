@@ -1,0 +1,12 @@
+{
+  "event": {
+    "moment": "after-edit",
+    "files": [
+      "notes.md"
+    ]
+  },
+  "files": {
+    "notes.md": "# Notes\n\nThe export runs at night \u2014 after the backup.\n"
+  },
+  "says": "notes.md, line 3: Do not use the em dash"
+}

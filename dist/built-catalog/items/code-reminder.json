@@ -1,0 +1,18 @@
+{
+  "name": "code-reminder",
+  "kind": "rule",
+  "label": "Clean code reminder",
+  "feature": "code",
+  "summary": "Reminds an agent now and then to keep code clean and without workarounds.",
+  "reason": "The user wants the rule on clean code kept in mind without crowding out the work (decision-163). A rule read once at the start fades in long work. In 138 chats that changed code, half made 4 such changes or fewer and 16 made more than 30, so a reminder with the first change and after every 30 is one line in short work.",
+  "example": "Three hours into a chat, an agent copies a helper into a second file and hides an error to get a test through. The next change is built on both.",
+  "moments": ["before-action"],
+  "judgedBy": "code",
+  "run": {
+    "check": "code-reminder",
+    "options": {
+      "text": "The project's rule on code: build on the interface or shared piece that is there, write each thing once, fix the cause, no workarounds. If your last changes hold a copy, a special case or a hidden error, put that right first.",
+      "every": 30
+    }
+  }
+}

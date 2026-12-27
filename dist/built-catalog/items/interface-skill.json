@@ -1,0 +1,26 @@
+{
+  "name": "interface-skill",
+  "kind": "check",
+  "label": "Screen text guide",
+  "feature": "writing",
+  "summary": "Requires the interface writing skill before screen files change.",
+  "reason": "Without the skill, every run in the test wrote headings as phrases such as 'Where to send them' and status words in capitals; with it, none did (evals/screen-wording). Agents often skip a skill that is only on offer, so a change to a screen waits until the agent has loaded it.",
+  "example": "An agent writes the alert routes screen with the heading 'Where your alerts go', the status 'ACTIVE' and the toast 'Successfully saved!'.",
+  "moments": ["before-action"],
+  "judgedBy": "code",
+  "run": {
+    "check": "required-skill",
+    "options": {
+      "skill": "interface",
+      "before": "change-file",
+      "files": [
+        "**/*.svelte",
+        "**/*.vue",
+        "**/*.tsx",
+        "**/*.jsx",
+        "**/*.html",
+        "**/*.astro"
+      ]
+    }
+  }
+}

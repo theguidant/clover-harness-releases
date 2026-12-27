@@ -1,0 +1,233 @@
+[
+  {
+    "name": "typescript",
+    "extensions": [
+      ".ts",
+      ".tsx",
+      ".mts",
+      ".cts"
+    ],
+    "tests": [
+      "**/*.test.ts",
+      "**/*.test.tsx",
+      "**/*.test.mts",
+      "**/*.test.cts",
+      "**/*.spec.ts",
+      "**/*.spec.tsx",
+      "**/*.spec.mts",
+      "**/*.spec.cts",
+      "**/__tests__/**/*.ts",
+      "**/__tests__/**/*.tsx",
+      "**/__tests__/**/*.mts",
+      "**/__tests__/**/*.cts"
+    ]
+  },
+  {
+    "name": "javascript",
+    "extensions": [
+      ".js",
+      ".jsx",
+      ".mjs",
+      ".cjs"
+    ],
+    "tests": [
+      "**/*.test.js",
+      "**/*.test.jsx",
+      "**/*.test.mjs",
+      "**/*.test.cjs",
+      "**/*.spec.js",
+      "**/*.spec.jsx",
+      "**/*.spec.mjs",
+      "**/*.spec.cjs",
+      "**/__tests__/**/*.js",
+      "**/__tests__/**/*.jsx",
+      "**/__tests__/**/*.mjs",
+      "**/__tests__/**/*.cjs"
+    ]
+  },
+  {
+    "name": "python",
+    "extensions": [
+      ".py"
+    ],
+    "tests": [
+      "**/test_*.py",
+      "**/*_test.py"
+    ]
+  },
+  {
+    "name": "go",
+    "extensions": [
+      ".go"
+    ],
+    "tests": [
+      "**/*_test.go"
+    ]
+  },
+  {
+    "name": "rust",
+    "extensions": [
+      ".rs"
+    ],
+    "tests": [
+      "**/tests/**/*.rs"
+    ]
+  },
+  {
+    "name": "java",
+    "extensions": [
+      ".java"
+    ],
+    "tests": [
+      "**/Test*.java",
+      "**/*Test.java",
+      "**/*Tests.java",
+      "**/*TestCase.java"
+    ]
+  },
+  {
+    "name": "kotlin",
+    "extensions": [
+      ".kt",
+      ".kts"
+    ],
+    "tests": [
+      "**/src/test/**/*.kt",
+      "**/src/test/**/*.kts"
+    ]
+  },
+  {
+    "name": "c-sharp",
+    "extensions": [
+      ".cs"
+    ],
+    "tests": [
+      "**/*.Tests/**/*.cs",
+      "**/*Tests.cs",
+      "**/*Test.cs"
+    ]
+  },
+  {
+    "name": "ruby",
+    "extensions": [
+      ".rb"
+    ],
+    "tests": [
+      "**/spec/**/*_spec.rb",
+      "**/test/**/*_test.rb",
+      "**/test/**/test_*.rb"
+    ]
+  },
+  {
+    "name": "php",
+    "extensions": [
+      ".php"
+    ],
+    "tests": [
+      "**/*Test.php"
+    ]
+  },
+  {
+    "name": "swift",
+    "extensions": [
+      ".swift"
+    ],
+    "tests": [
+      "**/Tests/**/*.swift"
+    ]
+  },
+  {
+    "name": "c",
+    "extensions": [
+      ".c",
+      ".h"
+    ],
+    "tests": [
+      "**/test_*.c"
+    ]
+  },
+  {
+    "name": "c-plus-plus",
+    "extensions": [
+      ".cpp",
+      ".cc",
+      ".cxx",
+      ".hpp"
+    ],
+    "tests": [
+      "**/*_test.cc",
+      "**/*_test.cpp",
+      "**/*_test.cxx",
+      "**/*_unittest.cc",
+      "**/*_unittest.cpp",
+      "**/*_unittest.cxx"
+    ]
+  },
+  {
+    "name": "shell",
+    "extensions": [
+      ".sh",
+      ".bash"
+    ],
+    "tests": [
+      "**/*.bats",
+      "**/*_spec.sh"
+    ]
+  },
+  {
+    "name": "powershell",
+    "extensions": [
+      ".ps1",
+      ".psm1"
+    ],
+    "tests": [
+      "**/*.Tests.ps1"
+    ]
+  },
+  {
+    "name": "sql",
+    "extensions": [
+      ".sql"
+    ],
+    "tests": []
+  },
+  {
+    "name": "svelte",
+    "extensions": [
+      ".svelte"
+    ],
+    "tests": []
+  },
+  {
+    "name": "vue",
+    "extensions": [
+      ".vue"
+    ],
+    "tests": []
+  },
+  {
+    "name": "astro",
+    "extensions": [
+      ".astro"
+    ],
+    "tests": []
+  },
+  {
+    "name": "html",
+    "extensions": [
+      ".html",
+      ".htm"
+    ],
+    "tests": []
+  },
+  {
+    "name": "css",
+    "extensions": [
+      ".css",
+      ".scss",
+      ".sass",
+      ".less"
+    ],
+    "tests": []
+  }
+]

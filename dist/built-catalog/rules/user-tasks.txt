@@ -1,0 +1,4 @@
+### Tasks only the user can do
+- When the work needs something only the user can do, such as opening an account, paying for something or trying it on their phone, make it a task for them: `{command} task create "<what to do>" -l {user-label} -d "<why it is needed, and what waits on it>" --plan "<the steps>"`. The dashboard shows it under For you. First do every part of it you can do yourself, and go on with the work that does not wait on it. A choice they have to make is a question, and no task.
+- Number the steps and write them for someone who has not read the chat: where to go, what to click or type, and what they see when it worked.
+- When the user says in the chat that one is done, run `{tasks} done <task>`, with `--note "<their words>"` when they said more. They can also mark it done on the dashboard, and then you are told. Either way, check that it worked where you can, go on with what waited on it, and commit its file with that work.

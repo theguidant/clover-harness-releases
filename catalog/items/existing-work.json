@@ -1,0 +1,30 @@
+{
+  "name": "existing-work",
+  "kind": "rule",
+  "label": "Old work brought in",
+  "feature": "tasks",
+  "needs": ["work-state"],
+  "summary": "Creates a task to bring the work from before the harness into Backlog.md.",
+  "reason": "The first existing project had 40 plans, specs and audits, 23 open findings and 4 notes in an agent's memory when the harness reached it, and nothing told the agent there to bring them into Backlog.md. The user asked on 2026-12-22 that the harness directs the agent to do it, for any agent, model or project (decision-154).",
+  "example": "The harness is set up in an app with six months of plans in docs/. The next agent sees an empty backlog, plans a feature that was already built, and never reads the audit that lists the open bugs.",
+  "moments": ["session-start"],
+  "judgedBy": "code",
+  "run": {
+    "check": "first-task",
+    "options": {
+      "skill": "existing-work",
+      "task": {
+        "title": "Bring in the existing work",
+        "description": "This project had files before the harness was set up. Its plans, specs, to-do lists, audits and notes, and what agents saved about it, are not in the backlog yet. Load the skill existing-work and follow it.",
+        "criteria": [
+          "Every document, to-do list, agent instruction and saved note from before the setup is listed on this task, each with its place or the reason it is left out.",
+          "Each statement that became a current document or a task was checked against the code, or is marked as not checked.",
+          "The user agreed to the list, group by group, before anything was brought in, and to each removal.",
+          "Everything agreed to is in the backlog once, and the paths that pointed to moved files are correct."
+        ]
+      },
+      "purpose": "the plans, notes and to-do lists from before the harness",
+      "onlyWithCode": false
+    }
+  }
+}

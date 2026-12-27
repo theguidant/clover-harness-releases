@@ -1,0 +1,17 @@
+{
+  "name": "reply-content",
+  "kind": "rule",
+  "label": "Reply rules",
+  "feature": "agents",
+  "summary": "Gives agents the rules for what a reply contains.",
+  "reason": "The general rules were agreed with the owner rule by rule on 2026-12-07 and 2026-12-08 (doc-39). These say how a reply is worded, so it can be read without opening a file.",
+  "example": "A reply says \"see decision-70\" and leaves the reader to look up what that is.",
+  "moments": [],
+  "judgedBy": "code",
+  "run": {
+    "check": "rules-text",
+    "options": {
+      "files": ["rules/replies.txt"]
+    }
+  }
+}

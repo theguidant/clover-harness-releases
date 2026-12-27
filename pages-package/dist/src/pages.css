@@ -1,0 +1,73 @@
+/*
+ * What the pages need of the app that shows them, beside Tailwind, tw-animate-css and shadcn-svelte's own styles.
+ * The app's design tokens give the colours and fonts: those of shadcn-svelte, and the signal colours, read like railway
+ * signals. Green (run) runs, amber (wait) waits for a person, red (stop) stops, stone (idle) is idle, blue (done) is done.
+ * Each has a soft one beside it, such as --sig-run-soft.
+ */
+@source "./";
+
+@theme inline {
+  --color-sig-run: var(--sig-run);
+  --color-sig-run-soft: var(--sig-run-soft);
+  --color-sig-wait: var(--sig-wait);
+  --color-sig-wait-soft: var(--sig-wait-soft);
+  --color-sig-stop: var(--sig-stop);
+  --color-sig-stop-soft: var(--sig-stop-soft);
+  --color-sig-idle: var(--sig-idle);
+  --color-sig-idle-soft: var(--sig-idle-soft);
+  --color-sig-done: var(--sig-done);
+  --color-sig-done-soft: var(--sig-done-soft);
+  --color-rule: var(--rule);
+}
+
+/* Figures that line up under each other. */
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* An open dialog takes every click. A message that lies over it keeps its buttons. */
+[data-sonner-toast] {
+  pointer-events: auto;
+}
+
+/* A lamp that is lit: the working signal breathes slowly so a running agent is seen at a glance. */
+@keyframes lamp {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in oklch, var(--sig-run) 55%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 5px color-mix(in oklch, var(--sig-run) 0%, transparent);
+  }
+}
+.lamp-lit {
+  animation: lamp 2.4s ease-in-out infinite;
+}
+/* Progress of an unknown length: a piece that travels along the bar. */
+.bar-unknown > [data-slot="progress-indicator"] {
+  width: 30%;
+  flex: none;
+  animation: bar-unknown 1.8s ease-in-out infinite;
+}
+
+@keyframes bar-unknown {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(334%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lamp-lit {
+    animation: none;
+  }
+
+  .bar-unknown > [data-slot="progress-indicator"] {
+    width: 100%;
+    opacity: 0.35;
+    animation: none;
+    transform: none !important;
+  }
+}

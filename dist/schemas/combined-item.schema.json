@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$"
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1
+    },
+    "moments": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "session-start",
+          "each-prompt",
+          "before-action",
+          "after-edit",
+          "on-finish",
+          "at-commit",
+          "commit-message",
+          "before-done",
+          "at-push",
+          "on-build-server"
+        ]
+      }
+    },
+    "files": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "guards": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "nested-sub-agents",
+          "whole-conversation"
+        ]
+      }
+    },
+    "evenInSetupMode": {
+      "type": "boolean"
+    },
+    "wholeProject": {
+      "type": "boolean"
+    },
+    "anywhere": {
+      "type": "boolean"
+    },
+    "run": {
+      "type": "object",
+      "properties": {
+        "check": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "options": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {}
+        }
+      },
+      "required": [
+        "check",
+        "options"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "type": "object",
+      "properties": {
+        "files": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "minLength": 1
+          },
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "says": {
+          "type": "string",
+          "minLength": 1
+        },
+        "linked": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "files",
+        "says",
+        "linked"
+      ],
+      "additionalProperties": false
+    },
+    "layer": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "name",
+    "moments",
+    "run",
+    "layer"
+  ],
+  "additionalProperties": false
+}

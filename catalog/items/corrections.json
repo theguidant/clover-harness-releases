@@ -1,0 +1,18 @@
+{
+  "name": "corrections",
+  "kind": "rule",
+  "label": "Corrections and new rules",
+  "feature": "tasks",
+  "needs": ["work-state"],
+  "summary": "Keeps a list of what you corrected, and proposes a rule when a mistake comes back.",
+  "reason": "A mistake that comes back needs a rule, and nobody sees that it came back unless the first one was written down (decision-134).",
+  "example": "The user corrects the same mistake in three sessions, and each session starts without knowing of it.",
+  "moments": [],
+  "judgedBy": "code",
+  "run": {
+    "check": "corrections",
+    "options": {
+      "file": "rules/corrections.txt"
+    }
+  }
+}

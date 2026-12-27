@@ -1,0 +1,78 @@
+lockfileVersion: '9.0'
+
+settings:
+  autoInstallPeers: true
+  excludeLinksFromLockfile: false
+
+importers:
+
+  .:
+    dependencies:
+      backlog.md:
+        specifier: 2.1.0
+        version: 2.1.0
+
+packages:
+
+  backlog.md-darwin-arm64@2.1.0:
+    resolution: {integrity: sha512-GGYIdfVdMX249/jqdU+grYf1wWOrjfuRzps3tY/FuN6zJEsTHhuAkEnoijuu0ClvqxW+hEwCik3dbNTZNRSQVA==}
+    cpu: [arm64]
+    os: [darwin]
+
+  backlog.md-darwin-x64@2.1.0:
+    resolution: {integrity: sha512-9uPExCsbJgEOfO/0YnoHb9ih07jRi8yu0mT/i1QGDsYw6jxYG2lOJ0dzB9UxIcQIlYxBx5+6wXiwRSAvDItT0g==}
+    cpu: [x64]
+    os: [darwin]
+
+  backlog.md-linux-arm64@2.1.0:
+    resolution: {integrity: sha512-belER6GmE2zg0/j+aXbLxUxmwccvF9CeeSlJ9JhnP4s4Wn7wQRdFeEl8rENJA9b1cU1W6ix4ql6GwMcWg1QbMA==}
+    cpu: [arm64]
+    os: [linux]
+
+  backlog.md-linux-x64@2.1.0:
+    resolution: {integrity: sha512-dXtlKTW9R3GsB9uSP/Bl76g9JrCDjUNUM0odBu7COLqIqOCv4bvyCGZOsDPLACF5GVqHdmJtABA2EsScorb4tQ==}
+    cpu: [x64]
+    os: [linux]
+
+  backlog.md-windows-arm64@2.1.0:
+    resolution: {integrity: sha512-4MlK1pXzg6eAAYDn8o8FIM1kd871jB0Z1AK9Yd0XHpfVxR3Afx0am8ACoO54CWn4WrGw8lmM2Rl0mvSlUmQTTg==}
+    cpu: [arm64]
+    os: [win32]
+
+  backlog.md-windows-x64@2.1.0:
+    resolution: {integrity: sha512-mpWMh5wlAcGsMbXclzM2PKS0/EHwR/gZxwRdil5KVcY/VREI0czZhZl3niafVTXoI0G7sqT0HoaN81y67P6KsA==}
+    cpu: [x64]
+    os: [win32]
+
+  backlog.md@2.1.0:
+    resolution: {integrity: sha512-MsxyWIUW1vxomBmVROzMCZMzQ+9ar/lg/dTncNLh/Qh6dbOlSlEx7KWCTzKASBV0vD+NHRwXbDQNhCB7nbP8mw==}
+    hasBin: true
+
+snapshots:
+
+  backlog.md-darwin-arm64@2.1.0:
+    optional: true
+
+  backlog.md-darwin-x64@2.1.0:
+    optional: true
+
+  backlog.md-linux-arm64@2.1.0:
+    optional: true
+
+  backlog.md-linux-x64@2.1.0:
+    optional: true
+
+  backlog.md-windows-arm64@2.1.0:
+    optional: true
+
+  backlog.md-windows-x64@2.1.0:
+    optional: true
+
+  backlog.md@2.1.0:
+    optionalDependencies:
+      backlog.md-darwin-arm64: 2.1.0
+      backlog.md-darwin-x64: 2.1.0
+      backlog.md-linux-arm64: 2.1.0
+      backlog.md-linux-x64: 2.1.0
+      backlog.md-windows-arm64: 2.1.0
+      backlog.md-windows-x64: 2.1.0

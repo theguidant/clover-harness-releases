@@ -1,0 +1,4 @@
+### The application's log
+- The logs of this project's applications are in `logs/`, a file per application and day: what the user did on the screen and what the application did.
+- Load the skill `logging` when you start an application or a service, and when you add a part to one that has no log yet. When the user reports a fault in an application without such a log, offer to give it one.
+- After a large set of tasks or a new version, run `{logs}`, tell the user how large the logs are and offer to clear them. Run `{logs} clear` only on their yes: they may come back to a fault after days.

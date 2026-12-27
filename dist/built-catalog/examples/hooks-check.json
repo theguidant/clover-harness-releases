@@ -1,0 +1,10 @@
+{
+  "event": {
+    "moment": "at-commit",
+    "files": []
+  },
+  "files": {
+    ".claude/settings.json": "{\"disableAllHooks\": true}\n"
+  },
+  "says": ".claude/settings.json sets \"disableAllHooks\" to true"
+}

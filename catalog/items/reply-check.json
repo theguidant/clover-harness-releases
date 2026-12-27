@@ -1,0 +1,19 @@
+{
+  "name": "reply-check",
+  "kind": "check",
+  "label": "Reply check",
+  "feature": "agents",
+  "summary": "Checks each reply for banned wording and sends it back once to fix.",
+  "reason": "Replies used banned wording, such as the em dash. Sending the reply back once fixed that where written rules did not. The check also logs the size of every reply, so the reply rules can be reviewed from real use.",
+  "example": "A reply full of em dashes, after the rules said to use a comma, a colon or two sentences.",
+  "moments": ["on-finish"],
+  "judgedBy": "code",
+  "run": {
+    "check": "prose",
+    "options": {
+      "rulesFile": "vale/.vale.ini",
+      "intro": "The reply check found:",
+      "outro": "Write the reply again in full, corrected. It replaces the one above."
+    }
+  }
+}

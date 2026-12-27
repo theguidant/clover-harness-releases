@@ -1,0 +1,10 @@
+{
+  "event": {
+    "moment": "before-action",
+    "action": {
+      "kind": "change-file",
+      "files": ["src/import.ts"]
+    }
+  },
+  "says": "The project's rule on code"
+}

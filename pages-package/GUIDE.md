@@ -1,0 +1,128 @@
+# Clover Harness in another app
+
+For the developer or agent of an app that shows the harness as one of its parts. The harness works alone and knows nothing of the app. The app installs one fixed version of it, shows its pages, and asks its server for the rest.
+
+| Part | Owner |
+| --- | --- |
+| The records of each project, the rules on them, the checks | Harness |
+| What needs the user in a project | Harness |
+| The pages Now, Tasks and Settings | Harness |
+| Where the pages stand, their colours and fonts, the app's own navigation | App |
+| The app's list of everything that needs the user, with the harness's items in it | App |
+| Its own chats, and whatever reaches the phone | App |
+
+## Installation
+
+A release carries the harness as a program and its pages as a package, compiled to JavaScript with its types. Take both from the same tag:
+
+```json
+"clover-harness": "git+https://github.com/theguidant/clover-harness.git#release/v<version>",
+"clover-harness-pages": "git+https://github.com/theguidant/clover-harness.git#release/v<version>&path:/pages-package"
+```
+
+- `&path:` is pnpm's. Its short form `github:theguidant/clover-harness` goes over SSH while the repository is private.
+- The first install fetches the version from GitHub and can take some minutes. pnpm keeps it.
+- To move to a newer version, change both tags together.
+
+## Server
+
+One server answers for every project on the computer, at `http://127.0.0.1:4747`.
+
+1. Ask `GET http://127.0.0.1:4747/openapi.json`. When `info.title` is `Clover Harness`, one runs already, started from a terminal, by the harness's own app or by yours. Use it and leave it running.
+2. When nothing answers, start the installed one: `node node_modules/clover-harness/dist/cli.js dashboard --open false`. Start it with the user's whole PATH, because it runs git and the agents' own programs. Stop it when your app stops.
+
+Start `dashboard` here, because `serve` has no pages, and the harness's own app can't use it.
+
+The server listens on this computer only. It refuses a call from a browser page of any other origin, so your page can't call it directly. Your own server passes the calls on, under a path of its own. In SvelteKit, as `src/routes/harness/api/[...path]/+server.ts`:
+
+```ts
+import type { RequestHandler } from "./$types";
+
+const HARNESS = "http://127.0.0.1:4747";
+
+const pass: RequestHandler = async ({ params, url, request }) => {
+  const answer = await fetch(`${HARNESS}/api/${params.path}${url.search}`, {
+    method: request.method,
+    headers: { "content-type": request.headers.get("content-type") ?? "application/json", accept: request.headers.get("accept") ?? "*/*" },
+    body: request.method === "GET" ? undefined : await request.text(),
+    signal: request.signal,
+  });
+  return new Response(answer.body, { status: answer.status, headers: { "content-type": answer.headers.get("content-type") ?? "application/json" } });
+};
+
+export const GET = pass;
+export const POST = pass;
+```
+
+- Use the global `fetch`. The `fetch` SvelteKit hands to the event adds an `Origin` header, and the harness then refuses the call.
+- Hand on the answer as a stream. `changes.watch` never ends.
+- Put your app's sign-in in front of this route. The harness has none, so whoever reaches the route can read every project and answer for the user.
+
+## Pages
+
+```svelte
+<script lang="ts">
+  import { page } from "$app/state";
+  import { HarnessPages, type Place } from "clover-harness-pages";
+
+  let place = $state.raw<Place>({ page: "now", project: "all" });
+</script>
+
+<HarnessPages server={`${page.url.origin}/harness`} {place} onplace={(to) => (place = to)} />
+```
+
+| Property | Meaning |
+| --- | --- |
+| `server` | The address of the harness's server, or of your route to it, without `/api` |
+| `place` | The page (`now`, `tasks` or `settings`) and the project: its folder, or `all` |
+| `onplace` | Called when the user goes to another page or project. Keep the place, for example in your address |
+| `onreconnect` | Called when the server answers again after it was gone. It can be another version by then |
+| `brand` | A snippet for the start of the top bar |
+| `appSettings` | A snippet with rows your app adds under This computer, each a `SettingsRow` |
+
+The app brings:
+
+- **Tailwind 4** with `tw-animate-css` and shadcn-svelte's styles, then `@import "clover-harness-pages/pages.css"`.
+- **Its design tokens**, those of shadcn-svelte. Beside them `--rule` for thin lines, and the signal colours `--sig-run` (runs), `--sig-wait` (waits for a person), `--sig-stop` (stopped), `--sig-idle` and `--sig-done`, each with a soft one such as `--sig-run-soft`.
+- **A `Toaster`** of svelte-sonner.
+
+## What needs the user
+
+`needs.list` gives what waits for the user in one project, what stops an agent first. The harness's own page Now shows the same list.
+
+```
+GET /api/needs/list?project=/path/of/the/project
+[{ "kind": "question", "id": "decision-12", "title": "Keep the old format?", "text": "Yes, for one release.", "session": null }]
+```
+
+| Kind | Meaning | Operation that answers it |
+| --- | --- | --- |
+| `blocked` | A check stopped this chat | None. It goes when the agent goes on |
+| `work` | Work waits for the user, or its agent stopped in the middle of it | `progress.finish` with `by: "user"`, or nothing when the agent goes on |
+| `check` | A check stopped working | None. The page Settings shows why |
+| `question` | A decision to take. `text` is the recommended answer | `decisions.accept`, `decisions.reject` or `decisions.defer`, with an optional `note` |
+| `task-question` | A question on a task. `title` is the task and `text` the question | `tasks.answer`, with the `id` as `question` and the user's words as `answer` |
+| `user-task` | A task only the user can do | `tasks.done`, with an optional `note` |
+| `rule` | A rule an agent proposed | `rules.accept` or `rules.reject` |
+| `report` | A refusal an agent called wrong. `text` is its reason | `checks.settle` with `as: "wrong"` or `as: "right"` |
+
+`projects.list` gives the projects; ask only for those with `present: true`. To open an item from your own list, show the pages with `place` set to `now` and that project. The item stands at the top with its buttons.
+
+Send an answer only when the user gave it. An operation notes it as the user's own.
+
+## Changes
+
+`changes.watch` is a stream of server-sent events. Each names the project that changed and its parts: `activity`, `checks`, `setup`, `work` or `commits`. Read `needs.list` again on any part but `commits`. Listen again when the stream breaks, and when a project was added.
+
+## Every operation
+
+- `/openapi.json` on the server lists all of them, with what each takes and gives.
+- From TypeScript: `Operations` from `clover-harness/operations` has the types, and `clover-harness/contract.json` is the contract for oRPC's `OpenAPILink`.
+- `clover-harness/needs` has the rule behind `needs.list`, for a screen that has read the records already.
+- `node node_modules/clover-harness/dist/cli.js mcp` offers the same operations to an agent as MCP tools.
+
+## Limits
+
+- **Settings.** A change to a project's settings or checks is refused in another app. It needs the harness's own dashboard, opened by the user. How another app may do it comes with the harness's sign-in.
+- **Versions.** The server reads every project. It changes only those set up with its own version, and says which version a project needs.
+- **Notifications.** The harness sends its own on the computer. When your app sends them, turn the harness's off with `notifications.set`.

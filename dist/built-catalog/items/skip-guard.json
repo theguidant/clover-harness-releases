@@ -1,0 +1,15 @@
+{
+  "name": "skip-guard",
+  "kind": "check",
+  "label": "No skipping of checks",
+  "summary": "Blocks commits that skip the checks with --no-verify.",
+  "reason": "git runs no check at a commit made with --no-verify, and an agent can add the flag on its own. The owner chose on 2026-12-09 to refuse such a command before it runs, with a known tool, and to leave the full guarantee to the build server (TASK-23.1).",
+  "example": "An agent's commit is refused by the secret scan. It runs git commit --no-verify, and the password goes into the commit unchecked.",
+  "moments": ["before-action"],
+  "judgedBy": "code",
+  "evenInSetupMode": true,
+  "run": {
+    "check": "skip-guard",
+    "options": {}
+  }
+}

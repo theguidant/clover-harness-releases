@@ -1,0 +1,9 @@
+{
+  "event": {
+    "moment": "session-start"
+  },
+  "files": {
+    "AGENTS.md": "# Rules\n\n- Keep the tests green.\n"
+  },
+  "says": "AGENTS.md does not hold the harness's rules"
+}

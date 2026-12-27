@@ -1,0 +1,12 @@
+{
+  "event": {
+    "moment": "on-finish",
+    "reply": "The first task is done. Shall I go on?",
+    "secondTry": false,
+    "files": []
+  },
+  "files": {
+    ".harness/state/away/af7dd866a764598754db38552fe51e6135d4499bc558e2c344306f44260171b5.json": "{\"since\": \"2026-12-24T20:00:00.000Z\", \"until\": \"2099-12-25T00:00:00.000Z\", \"modes\": [\"test\"], \"push\": false, \"held\": [], \"came\": [], \"idle\": 0, \"timeTold\": false}\n"
+  },
+  "says": "do not stop yet"
+}

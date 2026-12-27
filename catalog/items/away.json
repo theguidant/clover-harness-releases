@@ -1,0 +1,19 @@
+{
+  "name": "away",
+  "kind": "rule",
+  "label": "Away mode",
+  "feature": "tasks",
+  "needs": ["work-state"],
+  "summary": "Keeps an agent at work while you are away, and stops it from asking or pushing without your word.",
+  "reason": "The user leaves the laptop and wants the work that needs nothing from them to go on (decision-162). An agent stops when it thinks it is done or has a question, and the hours until the user is back are lost. This does nothing in a chat whose user is there.",
+  "example": "The user types /away at ten in the evening. The agent finishes one task, asks whether to go on with the next, and waits until the morning.",
+  "moments": ["each-prompt", "before-action", "on-finish", "at-push"],
+  "judgedBy": "code",
+  "evenInSetupMode": true,
+  "run": {
+    "check": "away",
+    "options": {
+      "skill": "away"
+    }
+  }
+}

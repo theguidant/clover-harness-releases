@@ -1,0 +1,10 @@
+{
+  "event": {
+    "moment": "before-action",
+    "action": {
+      "kind": "run-command",
+      "command": "git commit --no-verify -m wip"
+    }
+  },
+  "says": "--no-verify flag is not allowed with git commit"
+}

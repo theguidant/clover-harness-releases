@@ -1,0 +1,10 @@
+### How this project is built: to last
+- A fix or a feature goes into the shared piece, so every place that uses it gets it. Look for the other places that have the same fault before you call it fixed.
+  - Not: the dates on one page are put right on that page. But: the one date function is put right, and the page that had its own copy uses it.
+- Shared code names no single tool, provider, machine or customer. What differs between them is in a setting or in the piece made for that one.
+  - Not: the program that runs the checks knows Slack's address. But: it hands the news to whichever channels the settings name.
+- A second one of a kind is a new file and one line where they are listed, with no change to the code that uses it. When the code asks "which kind is it?" in several places, bring those together before you add another kind.
+  - Not: a third kind of service adds a case in five files. But: each kind is one file with its name, its label and its check.
+- Follow the pattern the project has. For something new, look up how established tools do it.
+- Each part has one job: what decides, what stores and what shows are apart.
+- Make an interface when there is a second case, or when the user names one that is coming. Until then a single case stays simple.

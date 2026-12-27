@@ -1,0 +1,10 @@
+{
+  "name": "database-clients",
+  "about": "database servers, through their command-line clients",
+  "commands": ["sqlcmd", "Invoke-Sqlcmd", "bcp", "psql", "mysql", "mariadb", "sqlplus", "mongosh", "mongo", "redis-cli"],
+  "onThisMachine": {
+    "commands": ["psql"],
+    "addressOptions": ["-h", "--host"],
+    "refusedWith": ["PGHOSTADDR", "PGSERVICE", "\\c ", "\\connect", "DOCKER_HOST", "docker -H", "docker --host", "--context"]
+  }
+}

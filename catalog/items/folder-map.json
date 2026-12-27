@@ -1,0 +1,31 @@
+{
+  "name": "folder-map",
+  "kind": "check",
+  "label": "Folder map",
+  "feature": "files",
+  "summary": "Requires a line in the folder map for every top-level folder.",
+  "reason": "A project's folders drift when nothing says what each is for: a new folder is made for one file, and the next agent cannot tell where things go. The map was decided on 2026-12-07 (decision-72), and on 2026-12-16 the owner chose that setup starts it and makes no folders (decision-138).",
+  "example": "An agent makes a folder notes/ for one file. A month later the project has notes/, docs/ and research/, all holding the same kind of file, and no one knows which is meant.",
+  "moments": ["on-finish", "at-commit"],
+  "judgedBy": "code",
+  "wholeProject": true,
+  "run": {
+    "check": "folder-map",
+    "options": {
+      "title": "Index",
+      "documents": "work-state",
+      "rules": "rules/folder-map.txt",
+      "standard": {
+        "src": "the code of the project.",
+        "tests": "the tests of the code.",
+        "apps": "each thing that runs, with its own src/ and tests/.",
+        "packages": "code that several apps share.",
+        "scripts": "scripts run by hand to do one job.",
+        "input": "material received from outside: in raw/ as it came, never edited; in processed/ made easier to work with.",
+        "output": "everything the project produces for someone.",
+        "tmp": "scratch work, never committed.",
+        "backlog": "tasks, documents and decisions, kept by Backlog.md."
+      }
+    }
+  }
+}

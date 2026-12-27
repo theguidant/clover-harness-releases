@@ -1,0 +1,14 @@
+{
+  "name": "rules-file",
+  "kind": "rule",
+  "label": "Rules file",
+  "summary": "Writes the harness rules into AGENTS.md.",
+  "reason": "AGENTS.md is the file most coding agents read for a project's rules (agents.md). Decision-27 set it as a short map that every agent reads. Its text comes from the rules that are on in the project.",
+  "example": "Someone deletes three of the harness's rules from AGENTS.md, and from then on no agent follows them.",
+  "moments": ["session-start"],
+  "judgedBy": "code",
+  "run": {
+    "check": "rules-file",
+    "options": {}
+  }
+}

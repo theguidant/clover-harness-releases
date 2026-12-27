@@ -1,0 +1,15 @@
+{
+  "name": "setup-check",
+  "kind": "check",
+  "label": "Setup check",
+  "summary": "Checks at session start that the harness files are current and unchanged.",
+  "reason": "A copy of a project can hold harness files that someone changed by hand, files written by another harness version, or miss a file. The checks then run on settings nobody chose, or not at all, and nobody is told. Decided on 2026-12-07 (decision-68), before such a failure was seen here.",
+  "example": "Someone edits the harness settings file by hand to switch a check off. The next session starts and works as if nothing happened.",
+  "moments": ["session-start", "before-action", "at-commit"],
+  "judgedBy": "code",
+  "evenInSetupMode": true,
+  "run": {
+    "check": "setup-state",
+    "options": {}
+  }
+}

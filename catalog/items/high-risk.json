@@ -1,0 +1,22 @@
+{
+  "name": "high-risk",
+  "kind": "rule",
+  "label": "Steps at high risk",
+  "feature": "safety",
+  "summary": "Gives agents extra steps in a project at the high risk level: a plan first, a review, and your yes before merging.",
+  "reason": "How much is at stake decides where the user's yes is needed (decisions 99 and 144).",
+  "example": "In a project at high risk the agent merges its work before the user has seen it.",
+  "moments": [],
+  "judgedBy": "code",
+  "run": {
+    "check": "rules-text",
+    "options": {
+      "files": [
+        {
+          "file": "rules/high-risk.txt",
+          "risk": "high"
+        }
+      ]
+    }
+  }
+}

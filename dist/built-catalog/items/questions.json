@@ -1,0 +1,18 @@
+{
+  "name": "questions",
+  "kind": "rule",
+  "label": "Questions for you",
+  "feature": "tasks",
+  "needs": ["work-state"],
+  "summary": "Keeps questions that can wait on the dashboard, and tells agents when you answer one.",
+  "reason": "A question asked in a chat is lost when the chat ends (decision-152).",
+  "example": "An agent asks which of two layouts to keep, the chat ends, and nobody finds the question again.",
+  "moments": ["session-start", "each-prompt"],
+  "judgedBy": "code",
+  "run": {
+    "check": "questions",
+    "options": {
+      "file": "rules/questions.txt"
+    }
+  }
+}

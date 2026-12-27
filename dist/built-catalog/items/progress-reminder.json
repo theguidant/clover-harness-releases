@@ -1,0 +1,20 @@
+{
+  "name": "progress-reminder",
+  "kind": "rule",
+  "label": "Steps on the dashboard",
+  "feature": "agents",
+  "summary": "Has agents put the steps of their work on the dashboard, and reminds them when they did not.",
+  "reason": "The user wants to see how far running work is without reading a chat, as a percentage worked out from its steps (decision-157). Only the agent knows its steps, so it has to name them. From 23 to 27 December, in four projects, agents named steps in 55 of 82 turns of 30 tool calls or more and in 14 of 82 turns of 10 to 29, and those that did named them at about the 16th call. So the rule asks for steps before the work, and the reminder comes after 8 calls and once more after 15 more. It goes by what the monitor holds, since agents also report through other tools and scripts.",
+  "example": "An agent works for an hour on a new sign-in page. The monitor shows a moving bar without a percentage, so the user opens the chat and reads back to learn how far it is.",
+  "moments": ["each-prompt", "before-action"],
+  "judgedBy": "code",
+  "run": {
+    "check": "progress-reminder",
+    "options": {
+      "skill": "progress",
+      "rules": "rules/progress.txt",
+      "remindAfter": [8, 15],
+      "quietAfter": 30
+    }
+  }
+}

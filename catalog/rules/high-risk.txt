@@ -1,0 +1,6 @@
+### This project is at high risk
+The user set this project's risk level to high. Follow these steps for every task. No program checks them, so they rest on you.
+- Before you change anything, write the plan, in the task where the project keeps tasks, and wait for the user's yes to it.
+- Work on a branch of its own.
+- When the work is done and the checks pass, have a fresh sub-agent review the change, and fix what it finds before you show the work.
+- Merge into the main branch only after the user says yes to the finished work, and write that yes on the task where there is one.

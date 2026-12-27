@@ -1,0 +1,35 @@
+{
+  "name": "existing-logs",
+  "kind": "rule",
+  "label": "Logs for existing apps",
+  "feature": "code",
+  "needs": [
+    "work-state",
+    "logging"
+  ],
+  "summary": "Creates a task to give an application from before the harness a log that shows what went wrong.",
+  "reason": "The rules on logs reach an application when it is started or gets a new part, so one that was there before the harness kept what it had. The user asked on 2026-12-25 that every project gets logs that let the agent see almost everything when they notice a fault (decision-173).",
+  "example": "The harness is set up in an application that is a year old. The user says a booking disappeared, and the only log is a list of web addresses that were asked for.",
+  "moments": [
+    "session-start"
+  ],
+  "judgedBy": "code",
+  "run": {
+    "check": "first-task",
+    "options": {
+      "skill": "logging",
+      "task": {
+        "title": "Give the application a log that shows what went wrong",
+        "description": "This project had code before the harness was set up. When the user says something is wrong, the log has to show what they did and what the application did. Load the skill logging and follow it, starting with its part on an application that exists. When the project holds no application or service, or its log already does all this, write that on the task and close it.",
+        "criteria": [
+          "Each part of the application writes to one log: its screens, its requests, its jobs and the services it calls. The parts are listed on this task.",
+          "A press on the screen, its request and what the server did can be found together.",
+          "No password, token, key or private text is in the log.",
+          "At least three faults were caused on purpose, each was explained from the log alone, and what the log showed is on this task."
+        ]
+      },
+      "purpose": "the application from before the harness",
+      "onlyWithCode": true
+    }
+  }
+}

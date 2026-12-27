@@ -1,0 +1,19 @@
+{
+  "name": "report-writing-skill",
+  "kind": "check",
+  "label": "Report guide",
+  "feature": "writing",
+  "summary": "Requires the report writing skill before documents change.",
+  "reason": "Without the skill, every report in the test used the em dash, and most framed headings as questions or wrote 'rather than' and 'instead of'; with it, none did (evals/report-writing). Agents often skip a skill that is only on offer, so a change to a document waits until the agent has loaded it.",
+  "example": "An agent writes a gap analysis for a client's board titled 'How the app falls short: a review', with em dashes in every section and a column headed 'Why it matters'.",
+  "moments": ["before-action"],
+  "judgedBy": "code",
+  "run": {
+    "check": "required-skill",
+    "options": {
+      "skill": "report-writing",
+      "before": "change-file",
+      "files": ["**/*.md"]
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "activities": ["core"],
+  "agents": ["claude-code"],
+  "criticalActions": ["database-clients", "remote-shells", "windows-remote"],
+  "ownCriticalActions": [],
+  "subAgentModels": ["opus", "sonnet", "haiku"],
+  "subAgentSteps": 40,
+  "subAgentForks": false,
+  "areas": [],
+  "risk": "normal",
+  "build": "lasting",
+  "mirror": "full",
+  "mirrorRepository": [],
+  "featuresOff": [],
+  "checksOff": []
+}

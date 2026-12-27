@@ -1,0 +1,10 @@
+{
+  "event": {
+    "moment": "before-action",
+    "action": { "kind": "change-file", "files": ["src/export.ts"] }
+  },
+  "files": {
+    ".harness/state/side-chats/af7dd866a764598754db38552fe51e6135d4499bc558e2c344306f44260171b5.json": "{\"main\": \"the-main-chat\", \"told\": true, \"ended\": false}\n"
+  },
+  "says": "the agent of the main chat works on these files"
+}

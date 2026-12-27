@@ -1,0 +1,5 @@
+{
+  "name": "remote-shells",
+  "about": "shells and file copies on another machine",
+  "commands": ["ssh", "scp", "sftp", "mosh", "telnet", "rsh"]
+}

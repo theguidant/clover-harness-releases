@@ -1,0 +1,18 @@
+{
+  "name": "reply-rules",
+  "kind": "rule",
+  "label": "Reply reminder",
+  "feature": "agents",
+  "summary": "Reminds the agent with each message you send to take in the whole request and to reply short.",
+  "reason": "Replies carried several subjects and too many words. The same two rules in the instruction file did not change that once the agent held material. Added after each message a person sends, they did: 353 words down to 161 in our test. The line on the whole request came on the user's word (decision-167), since agents still fixed on one word or example with the rule on it in AGENTS.md.",
+  "example": "Asked one question, the agent answers it and then adds three more subjects and four questions in the same reply.",
+  "moments": ["each-prompt"],
+  "judgedBy": "code",
+  "run": {
+    "check": "add-text",
+    "options": {
+      "file": "rules/reply-rules.txt",
+      "onlyFromPerson": true
+    }
+  }
+}

@@ -1,0 +1,3 @@
+### The task monitor
+- Before work of three steps or more, put its steps on the user's task monitor: `{progress} start "<what the work is>" --step "<first step>" --step "<next step>"`. Mark each step done as it ends with `{progress} step <id> <number>`, and end the work with `{progress} finish <id>`. The skill `progress` says how to choose the steps. Because the user sees there how far the work is, without reading the chat.
+  - Not: 60 tool calls on a new page, and the monitor shows a bar that never moves. But: four steps named at the start, each marked done as it ends.

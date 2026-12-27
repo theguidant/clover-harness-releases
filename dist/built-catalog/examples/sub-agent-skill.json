@@ -1,0 +1,11 @@
+{
+  "event": {
+    "moment": "before-action",
+    "action": {
+      "kind": "start-sub-agent",
+      "model": "haiku",
+      "wholeConversation": false
+    }
+  },
+  "says": "Load the skill \"sub-agents\" first"
+}

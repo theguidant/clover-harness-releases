@@ -1,0 +1,136 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "check"
+        },
+        "time": {
+          "type": "string",
+          "minLength": 1
+        },
+        "agent": {
+          "type": "string",
+          "minLength": 1
+        },
+        "moment": {
+          "type": "string",
+          "enum": [
+            "session-start",
+            "each-prompt",
+            "before-action",
+            "after-edit",
+            "on-finish",
+            "at-commit",
+            "commit-message",
+            "before-done",
+            "at-push",
+            "on-build-server"
+          ]
+        },
+        "session": {
+          "type": "string",
+          "minLength": 1
+        },
+        "task": {
+          "type": "string",
+          "minLength": 1
+        },
+        "check": {
+          "type": "string",
+          "minLength": 1
+        },
+        "fired": {
+          "type": "boolean"
+        },
+        "blocked": {
+          "type": "boolean"
+        },
+        "answer": {
+          "type": "string",
+          "enum": [
+            "block",
+            "add-text"
+          ]
+        },
+        "said": {
+          "type": "string",
+          "minLength": 1
+        },
+        "letGo": {
+          "type": "string",
+          "enum": [
+            "after-three-blocks",
+            "reason-given",
+            "setup-mode"
+          ]
+        },
+        "durationMs": {
+          "type": "number"
+        },
+        "rules": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "facts": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {
+            "type": "number"
+          }
+        }
+      },
+      "required": [
+        "type",
+        "time",
+        "moment",
+        "check",
+        "fired",
+        "blocked",
+        "durationMs",
+        "rules",
+        "facts"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "failure"
+        },
+        "time": {
+          "type": "string",
+          "minLength": 1
+        },
+        "agent": {
+          "type": "string",
+          "minLength": 1
+        },
+        "moment": {
+          "type": "string",
+          "minLength": 1
+        },
+        "error": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "type",
+        "time",
+        "moment",
+        "error"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

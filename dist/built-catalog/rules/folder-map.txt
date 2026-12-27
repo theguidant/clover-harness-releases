@@ -1,0 +1,3 @@
+### The folder map
+- The map has one line for each top-level folder, saying what it is for. It is {map}.
+- Make a top-level folder only together with its line in the map.

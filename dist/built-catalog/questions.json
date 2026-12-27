@@ -1,0 +1,118 @@
+[
+  {
+    "name": "activities",
+    "text": "What kinds of work does this project do?",
+    "label": "Work types",
+    "asked": true,
+    "answer": "choices",
+    "choicesFrom": "activities"
+  },
+  {
+    "name": "featuresOff",
+    "text": "What should the harness do in this project? What you turn off, agents do their own way.",
+    "label": "Features turned off",
+    "asked": true,
+    "answer": "switches",
+    "choicesFrom": "features"
+  },
+  {
+    "name": "agents",
+    "text": "Which agents work in this project?",
+    "label": "Agents",
+    "asked": true,
+    "answer": "choices",
+    "choicesFrom": "agents"
+  },
+  {
+    "name": "criticalActions",
+    "text": "Which commands should the agent never run? It writes them out for you to run instead.",
+    "label": "Blocked commands",
+    "asked": true,
+    "answer": "choices",
+    "choicesFrom": "critical-actions",
+    "belongsTo": "critical-actions"
+  },
+  {
+    "name": "ownCriticalActions",
+    "text": "Which of this project's own commands should the agent never run? Enter each by its first words, such as kubectl apply. The agent writes them out for you to run.",
+    "label": "Custom blocked commands",
+    "asked": false,
+    "answer": "commands",
+    "belongsTo": "critical-actions"
+  },
+  {
+    "name": "subAgentModels",
+    "text": "Which models can sub-agents use?",
+    "label": "Sub-agent models",
+    "asked": false,
+    "answer": "choices",
+    "choicesFrom": "models",
+    "belongsTo": "sub-agent-gate"
+  },
+  {
+    "name": "subAgentSteps",
+    "text": "How many tool calls can a sub-agent make before it has to report back?",
+    "label": "Sub-agent step limit",
+    "asked": false,
+    "answer": "count",
+    "belongsTo": "sub-agent-gate"
+  },
+  {
+    "name": "subAgentForks",
+    "text": "Can sub-agents get the whole conversation?",
+    "label": "Full conversation for sub-agents",
+    "asked": false,
+    "answer": "yes-no",
+    "belongsTo": "sub-agent-gate"
+  },
+  {
+    "name": "areas",
+    "text": "What are the parts of this project? Each task and test belongs to one.",
+    "label": "Areas",
+    "asked": false,
+    "answer": "names",
+    "belongsTo": "work-state"
+  },
+  {
+    "name": "risk",
+    "text": "How much is at stake in this project? This sets which actions need your approval.",
+    "label": "Risk level",
+    "asked": true,
+    "answer": "one",
+    "choicesFrom": "risk-levels"
+  },
+  {
+    "name": "build",
+    "text": "What is this project built for? This sets how much structure its code gets.",
+    "label": "How it is built",
+    "asked": true,
+    "answer": "one",
+    "choicesFrom": "built-for",
+    "belongsTo": "built-for"
+  },
+  {
+    "name": "mirror",
+    "text": "What should each task copy to its issue on the git host?",
+    "label": "Tasks on the git host",
+    "asked": true,
+    "answer": "one",
+    "choicesFrom": "mirror-levels",
+    "belongsTo": "git-host-mirror"
+  },
+  {
+    "name": "mirrorRepository",
+    "text": "Which repository on the git host gets the tasks as issues? Name it as the host does, such as owner/name.",
+    "label": "Repository for tasks",
+    "asked": false,
+    "answer": "repository",
+    "belongsTo": "git-host-mirror"
+  },
+  {
+    "name": "checksOff",
+    "text": "Which parts of the features that are on should be turned off?",
+    "label": "Parts turned off",
+    "asked": false,
+    "answer": "switches",
+    "choicesFrom": "checks"
+  }
+]

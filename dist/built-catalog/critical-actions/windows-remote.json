@@ -1,0 +1,5 @@
+{
+  "name": "windows-remote",
+  "about": "Windows machines reached over the network",
+  "commands": ["Enter-PSSession", "New-PSSession", "Invoke-Command", "winrs", "evil-winrm", "psexec"]
+}

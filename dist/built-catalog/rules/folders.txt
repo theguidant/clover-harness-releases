@@ -1,0 +1,13 @@
+### Keeping the project's folders in order
+- Every top-level folder has one purpose.
+- Before making a file, find where files of its kind already live, and put it there.
+- Make a standard top-level folder only when you first need it: `src/` and `tests/` for one code project; `apps/` and `packages/` for several; `scripts/` for scripts run by hand; `input/` for material received; `output/` for what the project produces for someone; `logs/` for what applications log, never committed; `tmp/` for scratch, never committed.
+- Never change a file in `input/raw/`. A changed form of it is a new file at the same path under `input/processed/`. Name the subfolders of `input/raw/` by where the material came from.
+- Never edit by hand a file a script made. Change the script or its source, and run it again.
+- The root holds only the README and config files.
+- Code used in more than one place goes to one shared place. Never copy it.
+- Scratch work goes in `tmp/`. Clear what you put there when the task is done.
+- A file's name says what is in it. No final, new, v2 or copy in a name: git keeps the versions.
+- Inside `src/`, `apps/` and `packages/`, the language's own layout wins.
+- Before writing the code of a second code project in a project laid out as one, stop and show the user the moves to `apps/` and `packages/`.
+- To tidy a project, propose the moves together: a table per group (files loose in the root, received files mixed with the project's own, generated files mixed with their sources, copies), each row From, To, Why. Move each group the user agrees to in a commit of its own with `git mv`, then correct the paths that pointed at the moved files.

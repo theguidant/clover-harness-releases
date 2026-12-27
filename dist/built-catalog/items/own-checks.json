@@ -1,0 +1,16 @@
+{
+  "name": "own-checks",
+  "kind": "rule",
+  "label": "Project's own checks",
+  "feature": "code",
+  "projectChecks": true,
+  "summary": "Offers ready-made checks to a project whose own tools the harness does not run yet, and tells agents when a check got slow.",
+  "reason": "A project can have checks of its own, such as its type check, linter and tests (decision-94). Nothing told an agent so: in a project with hundreds of tests and two type checks, the harness ran none of them in its first days there. A check also gets slow unseen: this repository spent 431 minutes on full test runs at commits before anyone looked (decision-180).",
+  "example": "An agent changes a function in an app with 400 tests and commits. Two tests fail, and nobody knows until the user opens the app.",
+  "moments": ["session-start", "each-prompt"],
+  "judgedBy": "code",
+  "run": {
+    "check": "own-checks",
+    "options": {}
+  }
+}

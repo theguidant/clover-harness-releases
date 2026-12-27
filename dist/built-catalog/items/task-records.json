@@ -1,0 +1,18 @@
+{
+  "name": "task-records",
+  "kind": "rule",
+  "label": "Proof and assumptions",
+  "feature": "tasks",
+  "needs": ["work-state"],
+  "summary": "Asks agents to note on the task what proves each criterion, what they assumed, and where facts come from.",
+  "reason": "The end report shows each criterion with its proof, and every assumption and changed test, so the user can judge finished work without reading the code.",
+  "example": "A task is marked Done, and nothing says which test proves its second criterion.",
+  "moments": [],
+  "judgedBy": "code",
+  "run": {
+    "check": "rules-text",
+    "options": {
+      "files": ["rules/task-records.txt"]
+    }
+  }
+}

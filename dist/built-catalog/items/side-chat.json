@@ -1,0 +1,19 @@
+{
+  "name": "side-chat",
+  "kind": "rule",
+  "label": "Side chats",
+  "feature": "agents",
+  "needs": ["work-state"],
+  "summary": "Lets you open a copy of a chat with /tangent, to ask and plan while its agent works on.",
+  "reason": "The user has questions and new ideas while an agent works, and writing them in its chat disturbs it (decision-169). A copy knows all the agent knows, but not that it is one: it would go on with the same work, and nothing it plans would reach the main agent.",
+  "example": "The user opens a copy of the chat to plan an export. The copy goes on with the task the first agent is at, and both change the same files.",
+  "moments": ["each-prompt", "before-action", "at-commit"],
+  "judgedBy": "code",
+  "evenInSetupMode": true,
+  "run": {
+    "check": "side-chat",
+    "options": {
+      "skill": "tangent"
+    }
+  }
+}

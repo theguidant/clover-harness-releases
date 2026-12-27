@@ -1,0 +1,810 @@
+{
+  "setup": {
+    "questions": {
+      "~orpc": {
+        "errorMap": {},
+        "meta": {
+          "description": "The setup questions, their choices and defaults"
+        },
+        "route": {
+          "method": "GET"
+        }
+      }
+    },
+    "open": {
+      "~orpc": {
+        "errorMap": {},
+        "meta": {
+          "description": "The setup questions a run of setup would ask, with the answer each holds now"
+        },
+        "route": {
+          "method": "POST"
+        }
+      }
+    },
+    "run": {
+      "~orpc": {
+        "errorMap": {},
+        "meta": {
+          "description": "Put every harness file of the project right; changes nothing that is already right"
+        },
+        "route": {
+          "method": "POST"
+        }
+      }
+    },
+    "verify": {
+      "~orpc": {
+        "errorMap": {},
+        "meta": {
+          "description": "Whether setup would change anything: each problem, and the version of the harness that runs here"
+        },
+        "route": {
+          "method": "GET"
+        }
+      }
+    },
+    "settings": {
+      "~orpc": {
+        "errorMap": {},
+        "meta": {
+          "description": "Every setup question with this project's answer"
+        },
+        "route": {
+          "method": "GET"
+        }
+      }
+    },
+    "explain": {
+      "~orpc": {
+        "errorMap": {},
+        "meta": {
+          "description": "What is on in this project, and why, line by line"
+        },
+        "route": {
+          "method": "GET"
+        }
+      }
+    }
+  },
+  "projects": {
+    "list": {
+      "~orpc": {
+        "errorMap": {},
+        "meta": {
+          "description": "Every project set up on this machine, with whether its folder is still there and the harness version it is set up with"
+        },
+        "route": {
+          "method": "GET"
+        }
+      }
+    },
+    "add": {
+      "~orpc": {
+        "errorMap": {},
+        "meta": {
+          "description": "Add a project set up by an older harness to the machine's list"
+        },
+        "route": {
+          "method": "POST"
+        }
+      }
+    },
+    "update": {
+      "~orpc": {
+        "errorMap": {},
+        "meta": {
+          "description": "Put the newest release of the harness in a project, which keeps its settings"
+        },
+        "route": {
+          "method": "POST"
+        }
+      }
+    },
+    "updateEvery": {
+      "~orpc": {
+        "errorMap": {},
+        "meta": {
+          "description": "Run this version's setup in every project on the machine's list, each keeping its settings, and say what came of each"
+        },
+        "route": {
+          "method": "POST"
+        }
+      }
+    }
+  },
+  "changes": {
+    "watch": {
+      "~orpc": {
+        "errorMap": {},
+        "meta": {
+          "description": "Tell, until the caller stops listening, which project on this machine changed and which parts of it, as server-sent events"
+        },
+        "route": {
+          "method": "GET"
+        }
+      }
+    }
+  },
+  "hosts": {
+    "list": {
+      "~orpc": {
+        "errorMap": {},
+        "meta": {
+          "description": "The programs a session can run in that the harness can reach, such as tmux or Orca, with what each can do"
+        },
+        "route": {
+          "method": "GET"
+        }
+      }
+    }
+  },
+  "sessions": {
+    "list": {
+      "~orpc": {
+        "errorMap": {},
+        "meta": {
+          "description": "The agent sessions noted in this project, with what their host can do to them"
+        },
+        "route": {
+          "method": "GET"
+        }
+      }
+    },
+    "transcript": {
+      "~orpc": {
+        "errorMap": {},
+        "meta": {
+          "description": "The session's messages, replies and tool calls from its agent's own transcript"
+        },
+        "route": {
+          "method": "GET"
+        }
+      }
+    },
+    "act": {
+      "~orpc": {
+        "errorMap": {},
+        "meta": {
+          "description": "Act on a running session through the program it runs in, such as tmux or Orca"
+        },
+        "route": {
+          "method": "POST"
+        }
+      }
+    }
+  },
+  "progress": {
+    "list": {
+      "~orpc": {
+        "errorMap": {},
+        "meta": {
+          "description": "The work of every agent, sub-agent and background command in the project, finished work included, with its state, its steps and how much is done"
+        },
+        "route": {
+          "method": "GET"
+        }
+      }
+    },
+    "show": {
+      "~orpc": {
+        "errorMap": {},
+        "meta": {
+          "description": "All there is to see of one piece of work or one agent: what was asked, the end of its output, its latest steps, and what happened when"
+        },
+        "route": {
+          "method": "GET"
+        }
+      }
+    },
+    "start": {
+      "~orpc": {
+        "errorMap": {},
+        "meta": {
+          "description": "Note a new piece of work with its steps. Prints the id that later reports name"
+        },
+        "route": {
+          "method": "POST"
+        }
+      }
+    },
+    "add": {
+      "~orpc": {
+        "errorMap": {},
+        "meta": {
+          "description": "Add a step to a piece of work, at the end or within another step"
+        },
+        "route": {
+          "method": "POST"
+        }
+      }
+    },
+    "step": {
+      "~orpc": {
+        "errorMap": {},
+        "meta": {
+          "description": "Mark a step as done, running, failed or cancelled. After a step is done, the next one runs"
+        },
+        "route": {
+          "method": "POST"
+        }
+      }
+    },
+    "count": {
+      "~orpc": {
+        "errorMap": {},
+        "meta": {
+          "description": "Note how much a piece of work, or one step of it, has handled"
+        },
+        "route": {
+          "method": "POST"
+        }
+      }
+    },
+    "wait": {
+      "~orpc": {
+        "errorMap": {},
+        "meta": {
+          "description": "Note what a piece of work waits for. The next report on it says it goes on"
+        },
+        "route": {
+          "method": "POST"
+        }
+      }
+    },
+    "finish": {
+      "~orpc": {
+        "errorMap": {},
+        "meta": {
+          "description": "Note that a piece of work is over. It stays on the monitor"
+        },
+        "route": {
+          "method": "POST"
+        }
+      }
+    },
+    "dismiss": {
+      "~orpc": {
+        "errorMap": {},
+        "meta": {
+          "description": "Take work off the monitor, or bring it back. Only work an agent named can go while it is open. Nothing is deleted. Only when the user asks for it"
+        },
+        "route": {
+          "method": "POST"
+        }
+      }
+    }
+  },
+  "away": {
+    "show": {
+      "~orpc": {
+        "errorMap": {},
+        "meta": {
+          "description": "What the away mode of this chat did so far, and what is held for the user"
+        },
+        "route": {
+          "method": "GET"
+        }
+      }
+    },
+    "start": {
+      "~orpc": {
+        "errorMap": {},
+        "meta": {
+          "description": "Start the away mode in this chat, or change its modes, time or permission to push while it is on"
+        },
+        "route": {
+          "method": "POST"
+        }
+      }
+    },
+    "hold": {
+      "~orpc": {
+        "errorMap": {},
+        "meta": {
+          "description": "Hold a task for the user, with what it needs from them"
+        },
+        "route": {
+          "method": "POST"
+        }
+      }
+    },
+    "next": {
+      "~orpc": {
+        "errorMap": {},
+        "meta": {
+          "description": "End the mode that is on and start the one after it"
+        },
+        "route": {
+          "method": "POST"
+        }
+      }
+    },
+    "wait": {
+      "~orpc": {
+        "errorMap": {},
+        "meta": {
+          "description": "Let the agent end its turn once, while something it started in the background goes on"
+        },
+        "route": {
+          "method": "POST"
+        }
+      }
+    },
+    "end": {
+      "~orpc": {
+        "errorMap": {},
+        "meta": {
+          "description": "End the away mode of this chat. Prints what the report to the user is made from"
+        },
+        "route": {
+          "method": "POST"
+        }
+      }
+    }
+  },
+  "logs": {
+    "show": {
+      "~orpc": {
+        "errorMap": {},
+        "meta": {
+          "description": "How much the applications' logs in logs/ take up"
+        },
+        "route": {
+          "method": "GET"
+        }
+      }
+    },
+    "clear": {
+      "~orpc": {
+        "errorMap": {},
+        "meta": {
+          "description": "Clear the applications' logs in logs/. An agent does this only on the user's yes"
+        },
+        "route": {
+          "method": "POST"
+        }
+      }
+    }
+  },
+  "side": {
+    "show": {
+      "~orpc": {
+        "errorMap": {},
+        "meta": {
+          "description": "Whether this chat is a side chat and of which one, or what side chats handed to it"
+        },
+        "route": {
+          "method": "GET"
+        }
+      }
+    },
+    "open": {
+      "~orpc": {
+        "errorMap": {},
+        "meta": {
+          "description": "Open a side chat: a copy of a chat, in a new tab or window, to ask and plan in while its agent works on"
+        },
+        "route": {
+          "method": "POST"
+        }
+      }
+    },
+    "sync": {
+      "~orpc": {
+        "errorMap": {},
+        "meta": {
+          "description": "Print what happened in the main chat since this side chat knew of it"
+        },
+        "route": {
+          "method": "POST"
+        }
+      }
+    },
+    "hand": {
+      "~orpc": {
+        "errorMap": {},
+        "meta": {
+          "description": "Hand what this side chat planned to the main chat, whose agent names it to the user"
+        },
+        "route": {
+          "method": "POST"
+        }
+      }
+    },
+    "build": {
+      "~orpc": {
+        "errorMap": {},
+        "meta": {
+          "description": "Open a second agent that builds a task in a work folder and on a branch of its own. Only on the user's word"
+        },
+        "route": {
+          "method": "POST"
+        }
+      }
+    },
+    "end": {
+      "~orpc": {
+        "errorMap": {},
+        "meta": {
+          "description": "Make this side chat an ordinary chat that may change files. Only on the user's word"
+        },
+        "route": {
+          "method": "POST"
+        }
+      }
+    }
+  },
+  "setupMode": {
+    "show": {
+      "~orpc": {
+        "errorMap": {},
+        "meta": {
+          "description": "Whether the project is in its setup mode, and what is left before it ends"
+        },
+        "route": {
+          "method": "GET"
+        }
+      }
+    },
+    "check": {
+      "~orpc": {
+        "errorMap": {},
+        "meta": {
+          "description": "Look at what is left of the setup mode, and end it when nothing is"
+        },
+        "route": {
+          "method": "POST"
+        }
+      }
+    },
+    "on": {
+      "~orpc": {
+        "errorMap": {},
+        "meta": {
+          "description": "Turn the setup mode on again, with the reason. For the user only"
+        },
+        "route": {
+          "method": "POST"
+        }
+      }
+    }
+  },
+  "notifications": {
+    "show": {
+      "~orpc": {
+        "errorMap": {},
+        "meta": {
+          "description": "Whether this machine shows a notification when work waits for the user, fails or stalls"
+        },
+        "route": {
+          "method": "GET"
+        }
+      }
+    },
+    "set": {
+      "~orpc": {
+        "errorMap": {},
+        "meta": {
+          "description": "Turn the notifications on or off for every project on this machine. Only when the user asks for it"
+        },
+        "route": {
+          "method": "POST"
+        }
+      }
+    },
+    "test": {
+      "~orpc": {
+        "errorMap": {},
+        "meta": {
+          "description": "Show one notification, to see that the system lets them through"
+        },
+        "route": {
+          "method": "POST"
+        }
+      }
+    },
+    "send": {
+      "~orpc": {
+        "errorMap": {},
+        "meta": {
+          "description": "Show a notification for each piece of work in the project that waits for the user, failed or stalled since the last time"
+        },
+        "route": {
+          "method": "POST"
+        }
+      }
+    }
+  },
+  "needs": {
+    "list": {
+      "~orpc": {
+        "errorMap": {},
+        "meta": {
+          "description": "What waits for the user in the project, what stops an agent first: the list the dashboard's page Now shows"
+        },
+        "route": {
+          "method": "GET"
+        }
+      }
+    }
+  },
+  "work": {
+    "read": {
+      "~orpc": {
+        "errorMap": {},
+        "meta": {
+          "description": "The project's tasks, decisions, current documents, open questions and Corrections lines"
+        },
+        "route": {
+          "method": "GET"
+        }
+      }
+    },
+    "doc": {
+      "~orpc": {
+        "errorMap": {},
+        "meta": {
+          "description": "One document, current or a record"
+        },
+        "route": {
+          "method": "GET"
+        }
+      }
+    }
+  },
+  "commits": {
+    "list": {
+      "~orpc": {
+        "errorMap": {},
+        "meta": {
+          "description": "The latest commits, each with its task and the files it changed"
+        },
+        "route": {
+          "method": "GET"
+        }
+      }
+    }
+  },
+  "releases": {
+    "newest": {
+      "~orpc": {
+        "errorMap": {},
+        "meta": {
+          "description": "The newest released version of the harness, or why it could not be looked up"
+        },
+        "route": {
+          "method": "GET"
+        }
+      }
+    }
+  },
+  "rules": {
+    "text": {
+      "~orpc": {
+        "errorMap": {},
+        "meta": {
+          "description": "The harness's part of AGENTS.md"
+        },
+        "route": {
+          "method": "GET"
+        }
+      }
+    },
+    "proposals": {
+      "~orpc": {
+        "errorMap": {},
+        "meta": {
+          "description": "The rules proposed for this project and not yet answered"
+        },
+        "route": {
+          "method": "GET"
+        }
+      }
+    },
+    "accept": {
+      "~orpc": {
+        "errorMap": {},
+        "meta": {
+          "description": "Add a proposed rule to the project's rules in AGENTS.md, and mark its decision accepted"
+        },
+        "route": {
+          "method": "POST"
+        }
+      }
+    },
+    "reject": {
+      "~orpc": {
+        "errorMap": {},
+        "meta": {
+          "description": "Mark a proposed rule's decision rejected"
+        },
+        "route": {
+          "method": "POST"
+        }
+      }
+    }
+  },
+  "decisions": {
+    "open": {
+      "~orpc": {
+        "errorMap": {},
+        "meta": {
+          "description": "The questions that wait for the user's answer, the ones put off too"
+        },
+        "route": {
+          "method": "GET"
+        }
+      }
+    },
+    "accept": {
+      "~orpc": {
+        "errorMap": {},
+        "meta": {
+          "description": "Answer a question with yes: its decision is marked accepted"
+        },
+        "route": {
+          "method": "POST"
+        }
+      }
+    },
+    "reject": {
+      "~orpc": {
+        "errorMap": {},
+        "meta": {
+          "description": "Answer a question with no: its decision is marked rejected"
+        },
+        "route": {
+          "method": "POST"
+        }
+      }
+    },
+    "defer": {
+      "~orpc": {
+        "errorMap": {},
+        "meta": {
+          "description": "Put a question off: its decision is marked deferred"
+        },
+        "route": {
+          "method": "POST"
+        }
+      }
+    }
+  },
+  "tasks": {
+    "open": {
+      "~orpc": {
+        "errorMap": {},
+        "meta": {
+          "description": "The tasks only the user can do that are not done yet"
+        },
+        "route": {
+          "method": "GET"
+        }
+      }
+    },
+    "done": {
+      "~orpc": {
+        "errorMap": {},
+        "meta": {
+          "description": "Mark a task only the user can do done, on the user's word"
+        },
+        "route": {
+          "method": "POST"
+        }
+      }
+    },
+    "answer": {
+      "~orpc": {
+        "errorMap": {},
+        "meta": {
+          "description": "Answer a question on a task in the user's words"
+        },
+        "route": {
+          "method": "POST"
+        }
+      }
+    }
+  },
+  "checks": {
+    "report": {
+      "~orpc": {
+        "errorMap": {},
+        "meta": {
+          "description": "For each check its runs, findings, notes, false alarms, time per run and state, with what the catalog says of it"
+        },
+        "route": {
+          "method": "GET"
+        }
+      }
+    },
+    "summary": {
+      "~orpc": {
+        "errorMap": {},
+        "meta": {
+          "description": "The checks report for a person to read, line by line"
+        },
+        "route": {
+          "method": "GET"
+        }
+      }
+    },
+    "runs": {
+      "~orpc": {
+        "errorMap": {},
+        "meta": {
+          "description": "Every line of the check log, with what came of each run"
+        },
+        "route": {
+          "method": "GET"
+        }
+      }
+    },
+    "wrong": {
+      "~orpc": {
+        "errorMap": {},
+        "meta": {
+          "description": "Note in Corrections that the user called a check wrong, so the report counts a false alarm"
+        },
+        "route": {
+          "method": "POST"
+        }
+      }
+    },
+    "sample": {
+      "~orpc": {
+        "errorMap": {},
+        "meta": {
+          "description": "A checks file for this project from the ready-made checks, for the tools it has. Only printed: change it to fit"
+        },
+        "route": {
+          "method": "GET"
+        }
+      }
+    },
+    "try": {
+      "~orpc": {
+        "errorMap": {},
+        "meta": {
+          "description": "Try the checks in the project's checks file, before setup takes them in: each on its faulty example and on the project as it is"
+        },
+        "route": {
+          "method": "POST"
+        }
+      }
+    },
+    "beforeDone": {
+      "~orpc": {
+        "errorMap": {},
+        "meta": {
+          "description": "Run the checks a task has to pass before it can be marked Done, on the files its commits changed. With no task, on the whole project. Can take minutes"
+        },
+        "route": {
+          "method": "POST"
+        }
+      }
+    },
+    "dispute": {
+      "~orpc": {
+        "errorMap": {},
+        "meta": {
+          "description": "For an agent: report the last refusal of a check as wrong. It counts once the user confirms it, and the refusal stands"
+        },
+        "route": {
+          "method": "POST"
+        }
+      }
+    },
+    "settle": {
+      "~orpc": {
+        "errorMap": {},
+        "meta": {
+          "description": "The user's answer to a refusal an agent reported: the check was wrong, which counts as a false alarm, or it was right"
+        },
+        "route": {
+          "method": "POST"
+        }
+      }
+    }
+  }
+}

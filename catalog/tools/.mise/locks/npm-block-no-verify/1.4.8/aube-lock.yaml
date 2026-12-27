@@ -1,0 +1,39 @@
+lockfileVersion: '9.0'
+
+settings:
+  autoInstallPeers: true
+  excludeLinksFromLockfile: false
+
+importers:
+
+  .:
+    dependencies:
+      block-no-verify:
+        specifier: 1.4.8
+        version: 1.4.8
+
+packages:
+
+  '@polyhook/sdk@0.1.11':
+    resolution: {integrity: sha512-Tb8NJ6oYxEwWAlsC0R/PFDIxMjYyXsZQOwSjoMD0eEPppyf1BtNfcZO1oSXxM2eQsEynlpOXr6cDku9B7KUSSQ==}
+    engines: {node: '>=18'}
+
+  block-no-verify@1.4.8:
+    resolution: {integrity: sha512-TUb0dtdx/ZJWvwMKwuDHIVEI51eiU+pQTWxg5/ut/S2pn2HGK56Aij6RZXAqUSOo/3XeKKlVqR4idfnfOrbVIQ==}
+    engines: {node: '>=18'}
+    hasBin: true
+
+  shell-quote@1.12.0:
+    resolution: {integrity: sha512-PcByqNyT/38F2kDNi006HAMRJaULuBzq/FOsw3qdZvX/GA9W/jamDaRskgHjubHiftXK5sIFxLNkvrXUwcof6Q==}
+    engines: {node: '>= 0.4'}
+
+snapshots:
+
+  '@polyhook/sdk@0.1.11': {}
+
+  block-no-verify@1.4.8:
+    dependencies:
+      '@polyhook/sdk': 0.1.11
+      shell-quote: 1.12.0
+
+  shell-quote@1.12.0: {}

@@ -1,0 +1,8 @@
+{
+  "event": {
+    "moment": "each-prompt",
+    "prompt": "Rename the export folder.",
+    "sentByPerson": true
+  },
+  "says": "Reply rules for this turn"
+}

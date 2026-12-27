@@ -1,0 +1,17 @@
+{
+  "name": "work-state-files",
+  "kind": "check",
+  "label": "Backlog file check",
+  "feature": "tasks",
+  "needs": ["work-state"],
+  "summary": "Blocks direct edits to Backlog.md's files.",
+  "reason": "The agent's edit tools are refused on Backlog.md's files, and a shell command still gets through. What matters is that Backlog.md can read its own files, so the check asks it at every commit that holds one: its doctor for duplicate numbers and documents with no id, and a view of each of its files in the commit. A file it cannot read is refused, however it was changed (decisions 129 and 130).",
+  "example": "An agent fixes a task's title with sed and leaves a bracket open in its head. Backlog.md drops the task from every list without a word, and nobody finds it again.",
+  "moments": ["after-edit", "on-finish", "at-commit"],
+  "files": ["backlog/**", ".backlog/**"],
+  "judgedBy": "code",
+  "run": {
+    "check": "work-state-files",
+    "options": {}
+  }
+}

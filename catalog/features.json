@@ -1,0 +1,32 @@
+[
+  {
+    "name": "tasks",
+    "label": "Tasks",
+    "about": "Keeps the project's tasks, documents and decisions in Backlog.md, and works on them while you are away."
+  },
+  {
+    "name": "files",
+    "label": "Files",
+    "about": "Keeps the project's folders in order."
+  },
+  {
+    "name": "writing",
+    "label": "Writing",
+    "about": "Checks the wording of documents, and gives agents a guide for reports and one for screen text."
+  },
+  {
+    "name": "agents",
+    "label": "Agents",
+    "about": "Sets how agents reply and work, what sub-agents may do, and shows their steps on the dashboard."
+  },
+  {
+    "name": "code",
+    "label": "Code and tests",
+    "about": "Runs the project's own checks, such as its tests, and reminds agents to keep code clean."
+  },
+  {
+    "name": "safety",
+    "label": "Safety",
+    "about": "Keeps secrets out of commits, and leaves the commands you name for you to run."
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "event": {
+    "moment": "session-start"
+  },
+  "files": {
+    "package.json": "{ \"devDependencies\": { \"vitest\": \"3.0.0\" } }\n",
+    "src/total.ts": "export const total = 1;\n"
+  },
+  "says": "Ready-made checks fit these: Vitest"
+}

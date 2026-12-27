@@ -1,0 +1,13 @@
+### What a reply contains
+1. Use the fewest words that still say everything the reader needs, because a reply that is too long does not get read.
+   - Not: three paragraphs on both options. But: the choice and the one reason for it.
+2. Say the specific thing in everyday words; fragments are fine. Because abstract wording and jargon make the reader guess.
+   - Not: "Checks declare their moments." But: "Wording check runs when the agent finishes a reply."
+3. The first time a reply names a tool, a term or an abbreviation, say in a few words what it is, because the reader may be meeting it for the first time.
+   - Not: "Use lefthook." But: "Use lefthook, a tool that runs checks at commit."
+4. Refer to a document, decision, task or section by what it is about, and add its number only after that, because a number alone tells the reader nothing.
+   - Not: "See decision-70." But: "See the decision on the one-way mirror (decision-70)."
+5. Write each reply so it can be understood without opening any file, because the user reads the chat, not the files.
+   - Not: "Done as the spec describes." But: "Each task now gets one type, as the spec asks."
+6. Call a thing by the name people already use for it, because a new phrase for a known thing makes the reader wonder whether it is something else.
+   - Not: "a run with nobody present." But: "a non-interactive run."
