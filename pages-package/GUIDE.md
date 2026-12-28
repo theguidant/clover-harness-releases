@@ -16,11 +16,11 @@ For the developer or agent of an app that shows the harness as one of its parts.
 A release carries the harness as a program and its pages as a package, compiled to JavaScript with its types. Take both from the same tag:
 
 ```json
-"clover-harness": "git+https://github.com/theguidant/clover-harness.git#release/v<version>",
-"clover-harness-pages": "git+https://github.com/theguidant/clover-harness.git#release/v<version>&path:/pages-package"
+"clover-harness": "git+https://github.com/theguidant/clover-harness-releases.git#release/v<version>",
+"clover-harness-pages": "git+https://github.com/theguidant/clover-harness-releases.git#release/v<version>&path:/pages-package"
 ```
 
-- `&path:` is pnpm's. Its short form `github:theguidant/clover-harness` goes over SSH while the repository is private.
+- `&path:` is pnpm's. The releases repository is public, so the install needs no GitHub sign-in.
 - The first install fetches the version from GitHub and can take some minutes. pnpm keeps it.
 - To move to a newer version, change both tags together.
 
@@ -29,7 +29,7 @@ A release carries the harness as a program and its pages as a package, compiled 
 One server answers for every project on the computer, at `http://127.0.0.1:4747`.
 
 1. Ask `GET http://127.0.0.1:4747/openapi.json`. When `info.title` is `Clover Harness`, one runs already, started from a terminal, by the harness's own app or by yours. Use it and leave it running.
-2. When nothing answers, start the installed one: `node node_modules/clover-harness/dist/cli.js dashboard --open false`. Start it with the user's whole PATH, because it runs git and the agents' own programs. Stop it when your app stops.
+2. When nothing answers, start the installed one: `node node_modules/clover-harness/dist/cli.js dashboard --open false --by user`. Start it with the user's whole PATH, because it runs git and the agents' own programs. Stop it when your app stops.
 
 Start `dashboard` here, because `serve` has no pages, and the harness's own app can't use it.
 
@@ -123,6 +123,6 @@ Send an answer only when the user gave it. An operation notes it as the user's o
 
 ## Limits
 
-- **Settings.** A change to a project's settings or checks is refused in another app. It needs the harness's own dashboard, opened by the user. How another app may do it comes with the harness's sign-in.
-- **Versions.** The server reads every project. It changes only those set up with its own version, and says which version a project needs.
+- **Settings.** A server the user started, from the harness's app, a terminal or yours with `--by user`, takes a change of settings or checks that your server passes on as the user's. One an agent started refuses it. The harness does not yet check who is calling, so send such a change only when the user made it.
+- **Versions.** The server reads every project. A change in a project set up with another version is made by that version, which the server starts for it.
 - **Notifications.** The harness sends its own on the computer. When your app sends them, turn the harness's off with `notifications.set`.

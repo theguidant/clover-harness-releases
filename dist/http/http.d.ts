@@ -19,14 +19,15 @@ export interface Serving {
     port: number;
     /** The folder of the dashboard's pages, served at every address that is not the API's. None serves the API alone. */
     pagesDir?: string;
-    /** Whether a person started it. A change from one of its own pages is then that person's (decision-96, decision-148). */
+    /** Whether a person started it. A change from this machine is then that person's (decision-96, decision-148, decision-186). */
     startedByPerson?: boolean;
     /** Stops the server: it takes nothing new, cuts off what only reads, and closes once the changes under way are made. */
     stopping?: AbortSignal;
 }
 /**
  * Serves every operation over HTTP on this machine, as REST with an OpenAPI document, for every project on the machine's
- * list. A call from a program is a program's: setup refuses a change of settings or checks from it, as from an agent
- * (decision-96). A change in a project of another version is made by that version (decision-182).
+ * list. On a server a person started, a call from this machine is that person's, from its own pages or passed on by another
+ * program such as Clover (decision-186). On one an agent started, a call is a program's: setup refuses a change of
+ * settings or checks from it, as from an agent (decision-96). A change in a project of another version is made by that version (decision-182).
  */
 export declare function serveApi(context: Omit<OperationContext, "caller">, { port, pagesDir, startedByPerson, stopping }: Serving): Promise<Server>;

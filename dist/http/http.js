@@ -45,8 +45,9 @@ export async function apiDocument(version) {
 const UPDATE = "projects.update";
 /**
  * Serves every operation over HTTP on this machine, as REST with an OpenAPI document, for every project on the machine's
- * list. A call from a program is a program's: setup refuses a change of settings or checks from it, as from an agent
- * (decision-96). A change in a project of another version is made by that version (decision-182).
+ * list. On a server a person started, a call from this machine is that person's, from its own pages or passed on by another
+ * program such as Clover (decision-186). On one an agent started, a call is a program's: setup refuses a change of
+ * settings or checks from it, as from an agent (decision-96). A change in a project of another version is made by that version (decision-182).
  */
 export async function serveApi(context, { port, pagesDir, startedByPerson = false, stopping }) {
     const { harness } = context;
@@ -86,7 +87,9 @@ export async function serveApi(context, { port, pagesDir, startedByPerson = fals
             response.end(document);
             return;
         }
-        const caller = startedByPerson && sender === "own-page" ? "person" : "program";
+        // A person started this server, so a call from this machine is theirs: from its own pages, or passed on by another
+        // program such as Clover. No check of who is calling yet (decision-186).
+        const caller = startedByPerson ? "person" : "program";
         handler.handle(request, response, { prefix: API_PREFIX, context: { ...context, caller } }).then(({ matched }) => {
             if (matched) {
                 return;
