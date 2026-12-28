@@ -63,6 +63,8 @@ export const OpenQuestion = z.object({
     recommendation: z.string(),
     /** Whether the user put it off. */
     deferred: z.boolean(),
+    /** When it was asked: the decision's date. Nothing when it has none. */
+    date: z.string().nullable(),
 });
 /** A question on a task that nobody answered yet. */
 export const OpenTaskQuestion = z.object({
@@ -74,6 +76,8 @@ export const OpenTaskQuestion = z.object({
     /** The title of its task. */
     title: z.string(),
     question: z.string(),
+    /** When it was asked. Nothing when the comment has no time. */
+    asked: z.string().nullable(),
 });
 /** A task's number and title. */
 export const TaskHead = z.object({ id: z.string(), title: z.string() });

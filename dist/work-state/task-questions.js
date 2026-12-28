@@ -15,7 +15,7 @@ function questionsOnTasks(workState, projectDir) {
 export function openTaskQuestions(workState, projectDir) {
     return questionsOnTasks(workState, projectDir)
         .filter(({ question }) => isOpen(question))
-        .map(({ id, task, title, question }) => ({ id, task, number: question.number, title, question: question.text }));
+        .map(({ id, task, title, question }) => ({ id, task, number: question.number, title, question: question.text, asked: question.time }));
 }
 /** Answers a question on a task in the user's words, and keeps who gave the answer. */
 export function answerTaskQuestion(workState, program, projectDir, { question: id, answer, author }) {

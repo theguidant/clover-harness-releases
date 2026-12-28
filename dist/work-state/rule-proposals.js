@@ -20,13 +20,15 @@ export const RuleProposal = z.object({
     rule: z.string(),
     /** The lines in Corrections it comes from. */
     context: z.string(),
+    /** When it was proposed: the decision's date. Nothing when it has none. */
+    date: z.string().nullable(),
 });
 /** The rules proposed for this project and not yet answered, oldest first. None in a project that keeps no work state. */
 export function ruleProposals(workState, projectDir) {
     return workState
         .decisions(projectDir)
         .filter(({ status, title }) => status === DECISION_STATUS.proposed && title.startsWith(RULE_PROPOSAL_TITLE))
-        .map(({ id, title, decision, context }) => ({ id, about: title.slice(RULE_PROPOSAL_TITLE.length), rule: decision, context }));
+        .map(({ id, title, decision, context, date }) => ({ id, about: title.slice(RULE_PROPOSAL_TITLE.length), rule: decision, context, date }));
 }
 /** A line that starts a numbered item, such as "3. Before saying ...". */
 const NUMBERED = /^\d+\. /;

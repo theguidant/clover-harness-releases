@@ -76,6 +76,7 @@ export const POST = pass;
 | `server` | The address of the harness's server, or of your route to it, without `/api` |
 | `place` | The page (`now`, `tasks` or `settings`) and the project: its folder, or `all` |
 | `onplace` | Called when the user goes to another page or project. Keep the place, for example in your address |
+| `fetch` | Optional. How each call reaches the server, the stream of changes too, for an app whose requests cross a native side of its own. Takes a `Request` and gives a `Response`. The global `fetch` when not given |
 | `onreconnect` | Called when the server answers again after it was gone. It can be another version by then |
 | `brand` | A snippet for the start of the top bar |
 | `appSettings` | A snippet with rows your app adds under This computer, each a `SettingsRow` |
@@ -92,10 +93,14 @@ The app brings:
 
 ```
 GET /api/needs/list?project=/path/of/the/project
-[{ "kind": "question", "id": "decision-12", "title": "Keep the old format?", "text": "Yes, for one release.", "session": null }]
+[{ "kind": "question", "id": "decision-12", "title": "Keep the old format?", "text": "Yes, for one release.", "session": null, "agent": null, "since": "2026-12-28T10:00:00Z", "answers": ["decisions.accept", "decisions.reject", "decisions.defer"] }]
 ```
 
-| Kind | Meaning | Operation that answers it |
+- `session` is the agent's own id of the chat it came up in, and `agent` names that agent, such as `claude-code`. Both are `null` when no chat is known.
+- `since` is when it started waiting. It is `null` where the harness keeps no time, as for a check.
+- `answers` names the operations that answer it. It is empty where the item goes when its agent goes on. A later version can add kinds, each with its `answers`, so read them from the item.
+
+| Kind | Meaning | How its operations are called |
 | --- | --- | --- |
 | `blocked` | A check stopped this chat | None. It goes when the agent goes on |
 | `work` | Work waits for the user, or its agent stopped in the middle of it | `progress.finish` with `by: "user"`, or nothing when the agent goes on |
@@ -125,4 +130,6 @@ Send an answer only when the user gave it. An operation notes it as the user's o
 
 - **Settings.** A server the user started, from the harness's app, a terminal or yours with `--by user`, takes a change of settings or checks that your server passes on as the user's. One an agent started refuses it. The harness does not yet check who is calling, so send such a change only when the user made it.
 - **Versions.** The server reads every project. A change in a project set up with another version is made by that version, which the server starts for it.
-- **Notifications.** The harness sends its own on the computer. When your app sends them, turn the harness's off with `notifications.set`.
+- **Notifications.** The harness sends its own on the computer, for every project on it. When your app sends them, turn the harness's off with `notifications.set` and back on when your app stops. `notifications.news` gives, per project, what a notification tells of: work that waits for the user, failed or stalled lately. Its `key` stays the same for the same news, so tell each key once.
+- **Who started the server.** `/openapi.json` names it in `info["x-started-by"]`: `user` or `agent`.
+- **Versions of the pages.** The pages promise nothing across versions. `info.version` in `/openapi.json` is the server's version, and the pages package carries its release's version in its `package.json`. When they differ, move your pin. A running harness moves itself to a newer version found on the computer, and `onreconnect` tells you when.

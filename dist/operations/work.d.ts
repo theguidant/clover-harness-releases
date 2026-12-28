@@ -64,6 +64,7 @@ export declare const workOperations: {
             context: z.ZodString;
             recommendation: z.ZodString;
             deferred: z.ZodBoolean;
+            date: z.ZodNullable<z.ZodString>;
         }, z.core.$strip>>;
         taskQuestions: z.ZodArray<z.ZodObject<{
             id: z.ZodString;
@@ -71,6 +72,7 @@ export declare const workOperations: {
             number: z.ZodNumber;
             title: z.ZodString;
             question: z.ZodString;
+            asked: z.ZodNullable<z.ZodString>;
         }, z.core.$strip>>;
         userTasks: z.ZodOptional<z.ZodArray<z.ZodString>>;
         corrections: z.ZodArray<z.ZodObject<{
@@ -112,6 +114,7 @@ export declare const ruleOperations: {
         about: z.ZodString;
         rule: z.ZodString;
         context: z.ZodString;
+        date: z.ZodNullable<z.ZodString>;
     }, z.core.$strip>>, Record<never, never>, Record<never, never>>;
     accept: import("@orpc/server").DecoratedProcedure<import("@orpc/server").MergedInitialContext<OperationContext & Record<never, never>, OperationContext, OperationContext>, import("@orpc/server").MergedCurrentContext<OperationContext, Record<never, never>>, z.ZodObject<{
         project: z.ZodString;
@@ -131,6 +134,7 @@ export declare const decisionOperations: {
         context: z.ZodString;
         recommendation: z.ZodString;
         deferred: z.ZodBoolean;
+        date: z.ZodNullable<z.ZodString>;
     }, z.core.$strip>>, Record<never, never>, Record<never, never>>;
     accept: import("@orpc/server").DecoratedProcedure<import("@orpc/server").MergedInitialContext<OperationContext & Record<never, never>, OperationContext, OperationContext>, import("@orpc/server").MergedCurrentContext<OperationContext, Record<never, never>>, z.ZodObject<{
         project: z.ZodString;

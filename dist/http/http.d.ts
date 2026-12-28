@@ -12,8 +12,13 @@ export declare const API_HOST = "127.0.0.1";
 export declare const API_PORT = 4747;
 /** The port a server listens on. */
 export declare function portOf(server: Server): number;
-/** The OpenAPI document of every operation, for the harness version given. */
-export declare function apiDocument(version: string): Promise<unknown>;
+/** Who started a server: a person, whose server takes a change of settings from this machine as theirs, or an agent. */
+type StartedBy = "user" | "agent";
+/**
+ * The OpenAPI document of every operation, for the harness version given. A server adds who started it, in `x-started-by`,
+ * so another app can tell whether a change of settings it passes on will be taken (decision-186).
+ */
+export declare function apiDocument(version: string, startedBy?: StartedBy): Promise<unknown>;
 /** What the server is started with. */
 export interface Serving {
     port: number;
@@ -31,3 +36,4 @@ export interface Serving {
  * settings or checks from it, as from an agent (decision-96). A change in a project of another version is made by that version (decision-182).
  */
 export declare function serveApi(context: Omit<OperationContext, "caller">, { port, pagesDir, startedByPerson, stopping }: Serving): Promise<Server>;
+export {};

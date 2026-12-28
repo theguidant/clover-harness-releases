@@ -5,7 +5,7 @@ import { workDetails } from "../monitor/details.js";
 import { messageOf } from "../errors.js";
 import { dismiss } from "../monitor/dismiss.js";
 import { monitored } from "../monitor/monitor.js";
-import { sendNotices } from "../monitor/notices.js";
+import { News, newsOf, sendNotices } from "../monitor/notices.js";
 import { noticesOn, turnNotices } from "../monitor/notice-setting.js";
 import { Monitored, NotificationSetting, WorkDetails } from "../monitor/shown.js";
 import { addStep, countWork, endWork, moveStep, startWork, waitFor } from "../monitor/reports.js";
@@ -108,6 +108,13 @@ export const notificationOperations = {
         wiring.notifier.send({ title: "Test notification", subtitle: "Clover Harness", text: "Notifications work on this machine." });
         return "Sent a test notification. If none appears, allow notifications for Script Editor in System Settings.";
     }),
+    news: reading
+        .output(z.array(News))
+        .meta({
+        description: "What a notification tells of in the project now: work that waits for the user, failed or stalled lately. For an app that sends its own, with these turned off; the key says when it is the same news",
+    })
+        .input(Project)
+        .handler(({ input, context: { wiring } }) => newsOf(input.project, wiring, Date.now())),
     send: changing
         .output(z.string())
         .meta({ description: "Show a notification for each piece of work in the project that waits for the user, failed or stalled since the last time" })

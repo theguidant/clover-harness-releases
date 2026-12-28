@@ -504,6 +504,17 @@
         }
       }
     },
+    "news": {
+      "~orpc": {
+        "errorMap": {},
+        "meta": {
+          "description": "What a notification tells of in the project now: work that waits for the user, failed or stalled lately. For an app that sends its own, with these turned off; the key says when it is the same news"
+        },
+        "route": {
+          "method": "GET"
+        }
+      }
+    },
     "send": {
       "~orpc": {
         "errorMap": {},

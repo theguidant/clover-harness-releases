@@ -350,6 +350,7 @@ export declare const operations: {
                 waiting: "waiting";
                 idle: "idle";
             }>;
+            lastCheck: import("zod").ZodNullable<import("zod").ZodString>;
             earlier: import("zod").ZodArray<import("zod").ZodString>;
             copies: import("zod").ZodBoolean;
             sideOf: import("zod").ZodNullable<import("zod").ZodString>;
@@ -727,6 +728,13 @@ export declare const operations: {
             on: import("zod").ZodBoolean;
         }, import("zod/v4/core").$strip>, import("zod").ZodString, Record<never, never>, Record<never, never>>;
         test: import("@orpc/server").DecoratedProcedure<import("@orpc/server").MergedInitialContext<OperationContext & Record<never, never>, OperationContext, OperationContext>, import("@orpc/server").MergedCurrentContext<OperationContext, Record<never, never>>, import("@orpc/server").Schema<unknown, unknown>, import("zod").ZodString, Record<never, never>, Record<never, never>>;
+        news: import("@orpc/server").DecoratedProcedure<import("@orpc/server").MergedInitialContext<OperationContext & Record<never, never>, OperationContext, OperationContext>, import("@orpc/server").MergedCurrentContext<OperationContext, Record<never, never>>, import("zod").ZodObject<{
+            project: import("zod").ZodString;
+        }, import("zod/v4/core").$strip>, import("zod").ZodArray<import("zod").ZodObject<{
+            key: import("zod").ZodString;
+            title: import("zod").ZodString;
+            text: import("zod").ZodString;
+        }, import("zod/v4/core").$strip>>, Record<never, never>, Record<never, never>>;
         send: import("@orpc/server").DecoratedProcedure<import("@orpc/server").MergedInitialContext<OperationContext & Record<never, never>, OperationContext, OperationContext>, import("@orpc/server").MergedCurrentContext<OperationContext, Record<never, never>>, import("zod").ZodObject<{
             project: import("zod").ZodString;
         }, import("zod/v4/core").$strip>, import("zod").ZodString, Record<never, never>, Record<never, never>>;
@@ -749,6 +757,9 @@ export declare const operations: {
             title: import("zod").ZodNullable<import("zod").ZodString>;
             text: import("zod").ZodNullable<import("zod").ZodString>;
             session: import("zod").ZodNullable<import("zod").ZodString>;
+            agent: import("zod").ZodNullable<import("zod").ZodString>;
+            since: import("zod").ZodNullable<import("zod").ZodString>;
+            answers: import("zod").ZodArray<import("zod").ZodString>;
         }, import("zod/v4/core").$strip>>, Record<never, never>, Record<never, never>>;
     };
     work: {
@@ -814,6 +825,7 @@ export declare const operations: {
                 context: import("zod").ZodString;
                 recommendation: import("zod").ZodString;
                 deferred: import("zod").ZodBoolean;
+                date: import("zod").ZodNullable<import("zod").ZodString>;
             }, import("zod/v4/core").$strip>>;
             taskQuestions: import("zod").ZodArray<import("zod").ZodObject<{
                 id: import("zod").ZodString;
@@ -821,6 +833,7 @@ export declare const operations: {
                 number: import("zod").ZodNumber;
                 title: import("zod").ZodString;
                 question: import("zod").ZodString;
+                asked: import("zod").ZodNullable<import("zod").ZodString>;
             }, import("zod/v4/core").$strip>>;
             userTasks: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodString>>;
             corrections: import("zod").ZodArray<import("zod").ZodObject<{
@@ -868,6 +881,7 @@ export declare const operations: {
             about: import("zod").ZodString;
             rule: import("zod").ZodString;
             context: import("zod").ZodString;
+            date: import("zod").ZodNullable<import("zod").ZodString>;
         }, import("zod/v4/core").$strip>>, Record<never, never>, Record<never, never>>;
         accept: import("@orpc/server").DecoratedProcedure<import("@orpc/server").MergedInitialContext<OperationContext & Record<never, never>, OperationContext, OperationContext>, import("@orpc/server").MergedCurrentContext<OperationContext, Record<never, never>>, import("zod").ZodObject<{
             project: import("zod").ZodString;
@@ -887,6 +901,7 @@ export declare const operations: {
             context: import("zod").ZodString;
             recommendation: import("zod").ZodString;
             deferred: import("zod").ZodBoolean;
+            date: import("zod").ZodNullable<import("zod").ZodString>;
         }, import("zod/v4/core").$strip>>, Record<never, never>, Record<never, never>>;
         accept: import("@orpc/server").DecoratedProcedure<import("@orpc/server").MergedInitialContext<OperationContext & Record<never, never>, OperationContext, OperationContext>, import("@orpc/server").MergedCurrentContext<OperationContext, Record<never, never>>, import("zod").ZodObject<{
             project: import("zod").ZodString;

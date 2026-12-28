@@ -37,6 +37,7 @@ export declare const SessionView: z.ZodObject<{
         waiting: "waiting";
         idle: "idle";
     }>;
+    lastCheck: z.ZodNullable<z.ZodString>;
     earlier: z.ZodArray<z.ZodString>;
     copies: z.ZodBoolean;
     sideOf: z.ZodNullable<z.ZodString>;

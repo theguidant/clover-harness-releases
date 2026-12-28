@@ -7,12 +7,12 @@ export function isUserTask({ labels }) {
 }
 /** The comment that keeps who finished the task, with what the user said of it. */
 const FINISHED_LINE = /^Done by the user on \d{4}-\d{2}-\d{2}\.(?: Note: (.+))?$/;
-/** The tasks that wait for the user, in the order of their numbers. */
+/** The tasks that wait for the user, in the order of their numbers, with when each was made. */
 export function openUserTasks(workState, projectDir) {
     return workState
         .tasks(projectDir)
         .filter((task) => isUserTask(task) && !workState.done(task.status))
-        .map(({ id, title }) => ({ id, title }));
+        .map(({ id, title, created }) => ({ id, title, created }));
 }
 /** Marks a task of the user done, on their word, and keeps the day and what they said as a comment. */
 export function finishUserTask(workState, program, projectDir, { task, note, day, author }) {

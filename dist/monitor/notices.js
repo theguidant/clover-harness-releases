@@ -8,6 +8,12 @@ import { noticesOn } from "./notice-setting.js";
 /** Something that happened longer ago than this is no news, such as what a computer finds when it wakes up. */
 const NEWS_MS = 15 * 60 * 1000;
 const MINUTE_MS = 60 * 1000;
+/** Something to tell the person. The key stays the same for as long as it is the same news. */
+export const News = z.object({
+    key: z.string().describe("Stays the same for as long as it is the same news, so it is told once"),
+    title: z.string().describe("The work's title"),
+    text: z.string().describe("What happened: what it waits for, why it failed, or how long it gave no sign of life"),
+});
 const turnKey = (session) => `${session} waiting`;
 /** The work that failed. A check of the harness is left out: its agent hears of it and sees to it. So is what the person marked as failed themselves. */
 function failures(works, now) {
@@ -47,6 +53,14 @@ function waits(works, now) {
 const Told = z.array(z.string());
 const toldFile = (projectDir) => stateFile(projectDir, "monitor-notices.json");
 /**
+ * The work in a project that waits for the person, failed or stalled lately: what a notification tells of. Also for an
+ * app that sends its own, with the harness's turned off.
+ */
+export function newsOf(projectDir, wiring, now) {
+    const works = monitored(projectDir, wiring, now);
+    return [...waits(works, now), ...failures(works, now), ...stalls(works, now)];
+}
+/**
  * Tells the person, with a notification, of each piece of work that waits for them, failed or stalled since they were
  * last told. Gives how many were sent.
  */
@@ -54,8 +68,7 @@ export function sendNotices(projectDir, sharedDir, wiring, now = Date.now()) {
     if (!wiring.notifier.available || !noticesOn(sharedDir)) {
         return 0;
     }
-    const works = monitored(projectDir, wiring, now);
-    const news = [...waits(works, now), ...failures(works, now), ...stalls(works, now)];
+    const news = newsOf(projectDir, wiring, now);
     const file = toldFile(projectDir);
     const told = new Set(readNote(file, Told));
     const fresh = news.filter(({ key }) => !told.has(key));

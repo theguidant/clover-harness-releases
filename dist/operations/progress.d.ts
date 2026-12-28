@@ -255,6 +255,13 @@ export declare const notificationOperations: {
         on: z.ZodBoolean;
     }, z.core.$strip>, z.ZodString, Record<never, never>, Record<never, never>>;
     test: import("@orpc/server").DecoratedProcedure<import("@orpc/server").MergedInitialContext<OperationContext & Record<never, never>, OperationContext, OperationContext>, import("@orpc/server").MergedCurrentContext<OperationContext, Record<never, never>>, import("@orpc/contract").Schema<unknown, unknown>, z.ZodString, Record<never, never>, Record<never, never>>;
+    news: import("@orpc/server").DecoratedProcedure<import("@orpc/server").MergedInitialContext<OperationContext & Record<never, never>, OperationContext, OperationContext>, import("@orpc/server").MergedCurrentContext<OperationContext, Record<never, never>>, z.ZodObject<{
+        project: z.ZodString;
+    }, z.core.$strip>, z.ZodArray<z.ZodObject<{
+        key: z.ZodString;
+        title: z.ZodString;
+        text: z.ZodString;
+    }, z.core.$strip>>, Record<never, never>, Record<never, never>>;
     send: import("@orpc/server").DecoratedProcedure<import("@orpc/server").MergedInitialContext<OperationContext & Record<never, never>, OperationContext, OperationContext>, import("@orpc/server").MergedCurrentContext<OperationContext, Record<never, never>>, z.ZodObject<{
         project: z.ZodString;
     }, z.core.$strip>, z.ZodString, Record<never, never>, Record<never, never>>;

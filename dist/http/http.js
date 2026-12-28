@@ -33,11 +33,14 @@ function answer(response, status, message) {
     response.writeHead(status, { "content-type": "application/json" });
     response.end(JSON.stringify({ status, message }));
 }
-/** The OpenAPI document of every operation, for the harness version given. */
-export async function apiDocument(version) {
+/**
+ * The OpenAPI document of every operation, for the harness version given. A server adds who started it, in `x-started-by`,
+ * so another app can tell whether a change of settings it passes on will be taken (decision-186).
+ */
+export async function apiDocument(version, startedBy) {
     const generator = new OpenAPIGenerator({ schemaConverters: [new ZodToJsonSchemaConverter()] });
     return generator.generate(operations, {
-        info: { title: API_TITLE, version },
+        info: { title: API_TITLE, version, ...(startedBy === undefined ? {} : { "x-started-by": startedBy }) },
         servers: [{ url: API_PREFIX }],
     });
 }
@@ -68,7 +71,7 @@ export async function serveApi(context, { port, pagesDir, startedByPerson = fals
             },
         ],
     });
-    const document = JSON.stringify(await apiDocument(harness.version));
+    const document = JSON.stringify(await apiDocument(harness.version, startedByPerson ? "user" : "agent"));
     // Every address that is no file is a page of the one app the pages are, which reads the address itself.
     const pages = pagesDir === undefined ? undefined : sirv(pagesDir, { single: true });
     const reads = new Set();

@@ -71,6 +71,7 @@ export declare const sessionOperations: {
             waiting: "waiting";
             idle: "idle";
         }>;
+        lastCheck: z.ZodNullable<z.ZodString>;
         earlier: z.ZodArray<z.ZodString>;
         copies: z.ZodBoolean;
         sideOf: z.ZodNullable<z.ZodString>;

@@ -9,7 +9,7 @@
   import TasksPage from "./lib/components/tasks/tasks-page.svelte";
   import { Skeleton } from "./lib/components/ui/skeleton/index.js";
   import { TooltipProvider } from "./lib/components/ui/tooltip/index.js";
-  import { harnessAt } from "./lib/harness/client.js";
+  import { harnessAt, type HarnessFetch } from "./lib/harness/client.js";
   import { Dashboard, provideDashboard } from "./lib/harness/dashboard.svelte.js";
   import { PAGES, type Place } from "./lib/rules/pages.js";
   import { m } from "./paraglide/messages.js";
@@ -21,6 +21,8 @@
     place: Place;
     /** The user went to another page or project: the app keeps the place and gives it back as `place`. */
     onplace: (place: Place) => void;
+    /** How each call reaches the server, the stream of changes too. The global fetch when none is given. */
+    fetch?: HarnessFetch;
     /** The server answers again after it was gone. It can be another version of the harness by then. */
     onreconnect?: () => void;
     /** What the app puts first in the bar at the top, such as its name. */
@@ -29,9 +31,9 @@
     appSettings?: Snippet;
   }
 
-  let { server, place, onplace, onreconnect, brand, appSettings }: Props = $props();
+  let { server, place, onplace, fetch, onreconnect, brand, appSettings }: Props = $props();
   const dashboard = new Dashboard(
-    untrack(() => harnessAt(server)),
+    untrack(() => harnessAt(server, fetch)),
     {
       get place() {
         return place;

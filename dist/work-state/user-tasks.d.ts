@@ -6,10 +6,11 @@ export declare const USER_TASK_LABEL = "for-user";
 export declare function isUserTask({ labels }: {
     labels: readonly string[];
 }): boolean;
-/** The tasks that wait for the user, in the order of their numbers. */
+/** The tasks that wait for the user, in the order of their numbers, with when each was made. */
 export declare function openUserTasks(workState: WorkState, projectDir: string): {
     id: string;
     title: string;
+    created: string | null;
 }[];
 /** Marks a task of the user done, on their word, and keeps the day and what they said as a comment. */
 export declare function finishUserTask(workState: WorkState, program: string, projectDir: string, { task, note, day, author }: {

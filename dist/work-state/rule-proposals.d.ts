@@ -13,6 +13,7 @@ export declare const RuleProposal: z.ZodObject<{
     about: z.ZodString;
     rule: z.ZodString;
     context: z.ZodString;
+    date: z.ZodNullable<z.ZodString>;
 }, z.core.$strip>;
 export type RuleProposal = z.infer<typeof RuleProposal>;
 /** The rules proposed for this project and not yet answered, oldest first. None in a project that keeps no work state. */

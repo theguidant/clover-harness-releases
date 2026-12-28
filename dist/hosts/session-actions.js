@@ -36,6 +36,8 @@ export const SessionView = z.object({
         .nullable(),
     /** Whether its agent is working, waiting for the person, stopped by a check, quiet, or done. */
     signal: Signal,
+    /** When its hooks last ran a check: since then a stopped chat has been stopped. Nothing when none ran. */
+    lastCheck: z.string().nullable(),
     /** The earlier session ids of the same conversation, oldest first, such as a chat the host restarted: its runs and claims are this session's too. */
     earlier: z.array(z.string()),
     /** Whether its agent can copy it, so a side chat of it can be opened. */
@@ -92,6 +94,7 @@ function viewOf(projectDir, record, noted, earlier, lastRun, parts, asking) {
                 opens: place?.opens ?? "session",
             },
         signal: signalOf(lastRun, asking.now.getTime(), lastActive === null ? null : Date.parse(lastActive)),
+        lastCheck: lastRun?.time ?? null,
         earlier,
         copies: parts.agentFor(record.agent).copies !== undefined && lastActive !== null,
         sideOf: noted ? (mainOf(projectDir, record.session, parts) ?? null) : null,

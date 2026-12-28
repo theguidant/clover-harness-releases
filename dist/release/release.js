@@ -79,6 +79,12 @@ function asNamed(packageDir, dependencies) {
         }
     }
 }
+/** Gives each package the release carries, such as the pages, the release's version, so what installs it can tell which it is. */
+function versionCarried(packageFiles, version) {
+    for (const file of packageFiles.filter((path) => existsSync(path))) {
+        writeJson(file, { ...readJson(file, z.record(z.string(), z.unknown())), version });
+    }
+}
 /**
  * Writes the folder of a release: all a machine needs to run this version, and nothing of how it is built. It holds
  * what the package file lists as the package, the package file, the libraries the program needs, and the two scripts
@@ -95,6 +101,7 @@ export function releaseFolder({ packageDir, miseStarter, pin, nodeVersion }, tar
     for (const { from, to } of carried) {
         cpSync(from, join(target, to), { recursive: true, dereference: true });
     }
+    versionCarried(files.map((path) => join(target, path, PACKAGE_FILE)), version);
     const packageFile = Object.entries(readJson(join(packageDir, PACKAGE_FILE), z.record(z.string(), z.unknown())));
     writeJson(join(target, PACKAGE_FILE), Object.fromEntries(packageFile.filter(([field]) => !TO_BUILD_IT.has(field))));
     writeText(join(target, MISE_STARTER), miseStarter);

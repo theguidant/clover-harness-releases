@@ -21,7 +21,7 @@ export function openQuestions(workState, projectDir) {
     return workState
         .decisions(projectDir)
         .filter(({ status, title }) => (status === DECISION_STATUS.proposed || status === DECISION_STATUS.deferred) && !title.startsWith(RULE_PROPOSAL_TITLE))
-        .map(({ id, title, status, context, decision }) => ({ id, question: title, context, recommendation: decision, deferred: status === DECISION_STATUS.deferred }));
+        .map(({ id, title, status, context, decision, date }) => ({ id, question: title, context, recommendation: decision, deferred: status === DECISION_STATUS.deferred, date }));
 }
 /** Answers a question: gives its decision the status, and keeps the day and the note below what was recommended. */
 export function answerQuestion(workState, program, projectDir, { decision, answer, note, day }) {

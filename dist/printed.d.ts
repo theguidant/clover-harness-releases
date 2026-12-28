@@ -99,6 +99,7 @@ export declare const OpenQuestion: z.ZodObject<{
     context: z.ZodString;
     recommendation: z.ZodString;
     deferred: z.ZodBoolean;
+    date: z.ZodNullable<z.ZodString>;
 }, z.core.$strip>;
 export type OpenQuestion = z.infer<typeof OpenQuestion>;
 /** A question on a task that nobody answered yet. */
@@ -108,6 +109,7 @@ export declare const OpenTaskQuestion: z.ZodObject<{
     number: z.ZodNumber;
     title: z.ZodString;
     question: z.ZodString;
+    asked: z.ZodNullable<z.ZodString>;
 }, z.core.$strip>;
 export type OpenTaskQuestion = z.infer<typeof OpenTaskQuestion>;
 /** A task's number and title. */
@@ -182,6 +184,7 @@ export declare const Work: z.ZodObject<{
         context: z.ZodString;
         recommendation: z.ZodString;
         deferred: z.ZodBoolean;
+        date: z.ZodNullable<z.ZodString>;
     }, z.core.$strip>>;
     taskQuestions: z.ZodArray<z.ZodObject<{
         id: z.ZodString;
@@ -189,6 +192,7 @@ export declare const Work: z.ZodObject<{
         number: z.ZodNumber;
         title: z.ZodString;
         question: z.ZodString;
+        asked: z.ZodNullable<z.ZodString>;
     }, z.core.$strip>>;
     userTasks: z.ZodOptional<z.ZodArray<z.ZodString>>;
     corrections: z.ZodArray<z.ZodObject<{
