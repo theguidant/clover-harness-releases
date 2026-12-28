@@ -1,6 +1,6 @@
 {
   "name": "clover-harness-pages",
-  "version": "0.37.0",
+  "version": "0.38.0",
   "description": "The dashboard's pages of Clover Harness, for the harness's own dashboard and for any app that shows them.",
   "private": true,
   "type": "module",

@@ -1,5 +1,5 @@
 import { type CombinedItem } from "../contracts/catalog.js";
-/** The file a project writes its own checks in, by hand. Setup reads it and never writes it. */
+/** The file a project writes its own checks in. Setup writes it once, in a project without one, with the ready-made checks that pass. */
 export declare const PROJECT_CHECKS_PATH = ".harness/checks.yaml";
 /**
  * The project's own checks as the file holds them now, each as an item of the project layer: a command on files
@@ -7,6 +7,8 @@ export declare const PROJECT_CHECKS_PATH = ".harness/checks.yaml";
  * A file that cannot be used is told as unusable data, under the file's name.
  */
 export declare function readProjectItems(projectDir: string): CombinedItem[];
+/** The checks a checks file's text holds, each as an item of the project layer. */
+export declare function itemsIn(text: string): CombinedItem[];
 /**
  * The project's own checks for a part that must say what is wrong and go on: setup, the look at the project.
  * It gets the items, or one sentence that says why the file cannot be used and that a person puts it right.

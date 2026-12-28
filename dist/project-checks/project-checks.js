@@ -10,7 +10,7 @@ import { HARNESS_DIR } from "../files/project-files.js";
 import { parseYaml } from "../files/yaml.js";
 import { CHECKS_OPTION } from "../invocation/invocation.js";
 import { unreadableNote } from "../plan/compare.js";
-/** The file a project writes its own checks in, by hand. Setup reads it and never writes it. */
+/** The file a project writes its own checks in. Setup writes it once, in a project without one, with the ready-made checks that pass. */
 export const PROJECT_CHECKS_PATH = `${HARNESS_DIR}/checks.yaml`;
 /**
  * The project's own checks as the file holds them now, each as an item of the project layer: a command on files
@@ -19,9 +19,10 @@ export const PROJECT_CHECKS_PATH = `${HARNESS_DIR}/checks.yaml`;
  */
 export function readProjectItems(projectDir) {
     const text = readTextIfThere(join(projectDir, PROJECT_CHECKS_PATH), PROJECT_CHECKS_PATH);
-    if (text === undefined) {
-        return [];
-    }
+    return text === undefined ? [] : itemsIn(text);
+}
+/** The checks a checks file's text holds, each as an item of the project layer. */
+export function itemsIn(text) {
     return parseYaml(text, ProjectChecks, PROJECT_CHECKS_PATH).checks.map(({ name, reason, files, example, mutation, ...options }) => ({
         name,
         reason,

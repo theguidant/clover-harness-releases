@@ -38,9 +38,15 @@ export declare function readyFor(source: SampleSource): {
     earlier: ReadyCheck["earlier"];
     check: ReturnType<typeof written>;
 }[];
+/** The ready-made checks setup chose for a project: those that passed, and a line on each it left out and why. */
+export interface Chosen {
+    kept: ReadonlySet<string>;
+    leftOut: readonly string[];
+}
 /**
  * A checks file for a project, from the ready-made checks for the tools it has: a start to change, which the project's
- * own scripts and folders may need. It is only printed. Setup takes a checks file in when the user says so (decision-96).
+ * own scripts and folders may need. Printed as it is; setup writes the checks it chose in a project without the file.
+ * A change to the file is taken in when the user says so (decision-96).
  */
-export declare function sampleOf(source: SampleSource, howToTry: string): string;
+export declare function sampleOf(source: SampleSource, howToTry: string, chosen?: Chosen): string;
 export {};

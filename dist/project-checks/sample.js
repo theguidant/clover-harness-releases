@@ -125,11 +125,14 @@ function asYaml(data) {
 }
 /**
  * A checks file for a project, from the ready-made checks for the tools it has: a start to change, which the project's
- * own scripts and folders may need. It is only printed. Setup takes a checks file in when the user says so (decision-96).
+ * own scripts and folders may need. Printed as it is; setup writes the checks it chose in a project without the file.
+ * A change to the file is taken in when the user says so (decision-96).
  */
-export function sampleOf(source, howToTry) {
-    const checks = readyFor(source).map(({ check }) => check);
-    const rules = testRuleLines(source);
+export function sampleOf(source, howToTry, chosen) {
+    const checks = readyFor(source)
+        .map(({ check }) => check)
+        .filter(({ name }) => chosen === undefined || chosen.kept.has(name));
+    const rules = [...testRuleLines(source), ...(chosen?.leftOut ?? []).map((line) => `# Left out: ${line}`)];
     if (checks.length === 0) {
         return ["No ready-made check fits a tool this project has. A check of its own can run any command: its linter, its type check, its tests.", ...rules].join("\n");
     }

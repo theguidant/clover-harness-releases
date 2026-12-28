@@ -9,17 +9,18 @@ import { requireLock } from "../lock/lock.js";
 import { newlySlow } from "../state/told-slow.js";
 import { allowed, defineCheck } from "./check.js";
 /**
- * What an agent is told, when it starts, of a project with tools of its own that the harness runs none of. The agent does
- * everything up to the user's one command, which only the user runs (TASK-114).
+ * What an agent is told, when it starts, of a project with tools of its own that the harness runs none of. Setup adds the
+ * ready-made checks that pass by itself (TASK-115), so these are the ones that did not: the agent fits them to the project,
+ * and only the user takes in a check changed by hand (TASK-114).
  */
 function missingLines(projectDir, moment, { harness, wiring }) {
     const tools = moment !== "session-start" ? [] : toolsWithReadyChecks(projectDir, harness.catalogDir, wiring.versionControl);
     return tools.length === 0
         ? []
         : [
-            `This project has no checks of its own, so the harness runs none of its tools at the finish or at a commit. Ready-made checks fit these: ${tools.join(", ")}.`,
-            `Prepare them now, without asking first: write what ${SAMPLE_AS_TYPED} prints to ${PROJECT_CHECKS_PATH}, change it to fit the project, and run ${TRY_AS_TYPED} until each check passes or fails for a real fault in the code.`,
-            `Then tell the user what each check runs and how long it took, and that only they turn them on, with ${TAKE_CHECKS_AS_TYPED}.`,
+            `This project has no checks of its own, so the harness runs none of its tools at the finish or at a commit. Ready-made checks fit these: ${tools.join(", ")}, and setup added none, since none passed on the project as it is.`,
+            `Fit them now, without asking first: write what ${SAMPLE_AS_TYPED} prints to ${PROJECT_CHECKS_PATH}, change it to fit the project, and run ${TRY_AS_TYPED} until each check passes or fails for a real fault in the code.`,
+            `Then tell the user what each check runs and how long it took, and that only they take in checks changed by hand, with ${TAKE_CHECKS_AS_TYPED}.`,
         ];
 }
 /**

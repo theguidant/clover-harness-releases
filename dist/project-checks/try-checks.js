@@ -9,7 +9,7 @@ import { Unusable } from "../errors.js";
 import { fitTo } from "../files/json.js";
 import { fitsPatterns } from "../files/patterns.js";
 import { SAMPLE_AS_TYPED, TRY_AS_TYPED } from "../invocation/start-script.js";
-import { PROJECT_CHECKS_PATH, readProjectItems } from "./project-checks.js";
+import { itemsIn, PROJECT_CHECKS_PATH, readProjectItems } from "./project-checks.js";
 import { readyFor, sampleOf } from "./sample.js";
 import { eventAt, proveProjectItem, saidIn } from "../explain/examples.js";
 import { languagesOf } from "../explain/languages.js";
@@ -77,6 +77,30 @@ export function tryChecks(projectDir, context) {
         throw new Unusable(PROJECT_CHECKS_PATH, `holds no checks. ${SAMPLE_AS_TYPED} prints a file to start from`);
     }
     return items.map((item) => tryOne(projectDir, item, context));
+}
+/** Why a check that was tried is no use as it is, or nothing when it found the fault of its example and passed on the project. */
+function whyNot({ misses, runs }) {
+    if (misses !== null) {
+        return `it does not find the fault of its example: ${misses}`;
+    }
+    const failed = runs.find(({ said }) => said !== null);
+    return failed === undefined ? undefined : `it does not pass on the project at ${failed.moment}: ${firstLine(failed.said)}`;
+}
+const firstLine = (text) => text?.trim().split("\n")[0] ?? "";
+/**
+ * Tries each ready-made check that fits a project, as `checks try` does, and gives the checks file of those that passed.
+ * Nothing when none fits.
+ */
+export function tryReadyChecks(projectDir, context) {
+    const source = sourceOf(projectDir, context.harness.catalogDir, context.wiring.versionControl);
+    if (readyFor(source).length === 0) {
+        return undefined;
+    }
+    const sample = sampleOf(source, TRY_AS_TYPED);
+    const tried = itemsIn(sample).map((item) => ({ name: item.name, why: whyNot(tryOne(projectDir, item, context)) }));
+    const kept = tried.filter(({ why }) => why === undefined).map(({ name }) => name);
+    const leftOut = tried.flatMap(({ name, why }) => (why === undefined ? [] : [`${name}, since ${why}.`]));
+    return { sample, file: kept.length === 0 ? undefined : sampleOf(source, TRY_AS_TYPED, { kept: new Set(kept), leftOut }), kept, leftOut };
 }
 /** What came of trying a project's checks, for a person or an agent to read. */
 export function triedLines(tried) {

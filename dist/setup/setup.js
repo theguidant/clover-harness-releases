@@ -4,7 +4,10 @@ import { switchedOff, takesProjectChecks } from "../combine/combine.js";
 import { loadCatalog } from "../catalog/catalog.js";
 import { ChoicesAnswer, OffAnswer, OneAnswer, Question } from "../contracts/question.js";
 import { StoredAnswers } from "../contracts/settings.js";
-import { fitTo } from "../files/json.js";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+import { fitTo, writeJson } from "../files/json.js";
+import { readNote, stateFile } from "../state/state-file.js";
 import { requireProject } from "../files/project-files.js";
 import { CHANGE_OPTION, ONLY_THE_USER } from "../invocation/invocation.js";
 import { SETUP_MODE_AS_TYPED, SAMPLE_AS_TYPED } from "../invocation/start-script.js";
@@ -12,8 +15,8 @@ import { lastLock, LOCK_PATH } from "../lock/lock.js";
 import { apply, Change, inTheWay, leftBehindNote } from "../plan/compare.js";
 import { keep, stuck } from "../conditions/condition.js";
 import { differenceFor } from "../plan/plan.js";
-import { olderChecks } from "../project-checks/try-checks.js";
-import { checksDifference, notTakenIn, PROJECT_CHECKS_PATH, projectChecks, projectItemsOf } from "../project-checks/project-checks.js";
+import { olderChecks, sampleFor, tryReadyChecks } from "../project-checks/try-checks.js";
+import { checksDifference, itemsIn, notTakenIn, PROJECT_CHECKS_PATH, projectChecks, projectItemsOf } from "../project-checks/project-checks.js";
 import { AnswerValue, answerOf, askedQuestions, fitStored, questionsFor, resolveAnswers, shownAnswer, } from "../questions/questions.js";
 import { sealedSettings, SETTINGS_PATH } from "../settings/settings.js";
 import { hadWork } from "../setup-mode/setup-commit.js";
@@ -141,12 +144,17 @@ export function setup(projectDir, harness, wiring, request = { given: {}, change
     if ("problem" in written) {
         throw new Error(written.problem);
     }
-    const projectItems = written.items;
     // While the project's own checks are switched off none is on, so there is none to take in. Switching them on takes them in.
     const wanted = takesProjectChecks(catalog, switchedOff(answers));
+    const takenIn = projectItemsOf(previous.lock?.items ?? []);
+    // A project with no checks file gets the ready-made checks that pass, with no command from the user (TASK-115). Only one
+    // that never took checks in, as setup can tell: else a deleted file would swap the user's checks for these unasked.
+    const untouched = previous.problem === undefined && takenIn.length === 0;
+    const ready = wanted && untouched ? readyChecksFor(projectDir, harness, wiring) : undefined;
+    const projectItems = ready?.file === undefined ? written.items : itemsIn(ready.file);
     const switchedOn = wanted && complete !== undefined && !takesProjectChecks(catalog, switchedOff(complete));
-    const newChecks = wanted ? checksDifference(projectItemsOf(previous.lock?.items ?? []), projectItems) : [];
-    if (newChecks.length > 0 && !request.changeChecks && !switchedOn) {
+    const newChecks = wanted ? checksDifference(takenIn, projectItems) : [];
+    if (newChecks.length > 0 && !request.changeChecks && !switchedOn && ready?.file === undefined) {
         // Without a lock it can trust, setup cannot say that the file changed, only that it cannot tell.
         const cannotTell = previous.problem === undefined ? [] : [previous.problem, "So setup cannot tell which checks it took in."];
         throw new Error([...cannotTell, notTakenIn(newChecks), ONLY_THE_USER].join("\n"));
@@ -165,7 +173,13 @@ export function setup(projectDir, harness, wiring, request = { given: {}, change
     if (beyondSetup.length > 0) {
         throw new Error(beyondSetup.join("\n"));
     }
-    const changes = steps.flatMap((step) => apply(projectDir, step));
+    const changes = [
+        ...steps.flatMap((step) => apply(projectDir, step)),
+        ...(ready?.file === undefined ? [] : apply(projectDir, { path: PROJECT_CHECKS_PATH, wanted: ready.file, change: "created" })),
+    ];
+    if (ready !== undefined) {
+        rememberTried(projectDir, ready);
+    }
     const alsoDone = keep(plan.conditions, projectDir);
     wiring.runner.letUnreached(projectDir, lock.setupMode !== undefined);
     return {
@@ -177,11 +191,38 @@ export function setup(projectDir, harness, wiring, request = { given: {}, change
             ...told(previous.problem).map((problem) => `${problem} Setup wrote ${LOCK_PATH} again.`),
             ...told(note),
             ...(fitted === undefined ? [] : answersMoved(fitted, answers)),
-            ...(newChecks.length === 0 ? [] : [`Took in the project's own checks from ${PROJECT_CHECKS_PATH}: ${newChecks.join(", ")}.`]),
+            ...(ready === undefined ? [] : [readyNote(ready)]),
+            ...(newChecks.length === 0 || ready?.file !== undefined ? [] : [`Took in the project's own checks from ${PROJECT_CHECKS_PATH}: ${newChecks.join(", ")}.`]),
             ...olderChecksNote(olderChecks(projectDir, projectItems, harness.catalogDir, wiring.versionControl)),
             ...leftBehind.map(leftBehindNote),
         ],
     };
+}
+/** The ready-made checks setup tried in a project, kept so it tries them again only when they are other ones. */
+const triedFile = (projectDir) => stateFile(projectDir, "ready-checks-tried.json");
+const Tried = z.object({ sample: z.string() });
+/**
+ * The ready-made checks that pass, in a project with no checks file: tried now, unless the same ones were tried before and
+ * none passed. Nothing when the project has the file, none fits, or the same were tried.
+ */
+function readyChecksFor(projectDir, harness, wiring) {
+    // Outside a git repository there are no project files to try them on; setup's condition on the repository asks for one first.
+    const inRepository = wiring.versionControl.uncommittedCount(projectDir) !== undefined;
+    if (!inRepository || existsSync(join(projectDir, PROJECT_CHECKS_PATH))) {
+        return undefined;
+    }
+    const before = readNote(triedFile(projectDir), Tried)?.sample;
+    return before === sampleFor(projectDir, harness.catalogDir, wiring.versionControl) ? undefined : tryReadyChecks(projectDir, { harness, wiring });
+}
+function rememberTried(projectDir, { sample }) {
+    writeJson(triedFile(projectDir), { sample });
+}
+/** What setup says of the ready-made checks it tried: those it added, and why it left the others out. */
+function readyNote({ kept, leftOut }) {
+    const left = leftOut.length === 0 ? "" : ` Left out: ${leftOut.join(" ")}`;
+    return kept.length === 0
+        ? `No ready-made check passed, so none was added.${left}`
+        : `Added the ready-made checks that passed to ${PROJECT_CHECKS_PATH}: ${kept.join(", ")}.${left}`;
 }
 /** What setup says of the project's own checks that are an earlier form of a ready-made one. Only the user changes them. */
 function olderChecksNote(names) {
