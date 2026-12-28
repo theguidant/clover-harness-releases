@@ -1,6 +1,6 @@
 {
   "name": "clover-harness-pages",
-  "version": "0.38.0",
+  "version": "0.39.0",
   "description": "The dashboard's pages of Clover Harness, for the harness's own dashboard and for any app that shows them.",
   "private": true,
   "type": "module",
@@ -29,7 +29,7 @@
     "jscpd": "jscpd src app tests",
     "lint": "npm run eslint && npm run knip && npm run jscpd",
     "package": "svelte-package --input src && node -e \"const fs = require('node:fs'); const to = '../harness/pages-package/'; fs.rmSync(to, { recursive: true, force: true }); for (const from of ['package.json', 'README.md', ...require('./package.json').files]) fs.cpSync(from, to + from, { recursive: true });\"",
-    "test": "vitest run",
+    "test": "npm run --silent messages && vitest run",
     "check": "npm run typecheck && npm run lint && npm test"
   },
   "devDependencies": {

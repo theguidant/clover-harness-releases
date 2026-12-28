@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { sessionViews } from "../hosts/session-actions.js";
 import { monitored } from "../monitor/monitor.js";
-import { needsOf } from "../needs/needs.js";
+import { ANSWERED_BY, needsOf } from "../needs/needs.js";
 import { runProgram } from "../tools/run.js";
 import { openQuestions } from "../work-state/questions.js";
 import { ruleProposals } from "../work-state/rule-proposals.js";
@@ -12,24 +12,13 @@ import { checksOf } from "./work.js";
 const KINDS = ["blocked", "work", "check", "question", "task-question", "user-task", "rule", "report"];
 /** How to call an operation that answers an item: one choice the user can make, such as yes to a question. */
 const Answer = z.object({
+    label: z.string().describe("The word on its button, as the dashboard's pages show it, such as Yes or Mark done"),
     operation: z.string().describe("The operation, by group and name, such as decisions.accept"),
     id: z.string().describe("The input field that takes the item's id"),
     text: z.string().nullable().describe("The input field that takes the user's words. Nothing when it takes none"),
     textNeeded: z.boolean().describe("Whether the user's words are needed, or may be left out"),
     fixed: z.record(z.string(), z.string()).describe("Input fields with the value this choice always sends, such as by: user"),
 });
-const choice = (operation, id, text, fixed = {}, textNeeded = false) => ({ operation, id, text, textNeeded, fixed });
-/** How each kind is answered, one entry per choice. None where nothing answers it but the agent going on. The one table of it. */
-export const ANSWERED_BY = {
-    blocked: [],
-    work: [choice("progress.finish", "id", "note", { by: "user" })],
-    check: [],
-    question: [choice("decisions.accept", "decision", "note"), choice("decisions.reject", "decision", "note"), choice("decisions.defer", "decision", "note")],
-    "task-question": [choice("tasks.answer", "question", "answer", {}, true)],
-    "user-task": [choice("tasks.done", "task", "note")],
-    rule: [choice("rules.accept", "decision", null), choice("rules.reject", "decision", null)],
-    report: [choice("checks.settle", "id", null, { as: "wrong" }), choice("checks.settle", "id", null, { as: "right" })],
-};
 const Waiting = z.object({
     kind: z
         .enum(KINDS)

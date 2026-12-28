@@ -1,3 +1,33 @@
+const choice = (label, operation, id, text, fixed = {}, textNeeded = false) => ({
+    label,
+    operation,
+    id,
+    text,
+    textNeeded,
+    fixed,
+});
+/**
+ * How each kind of need is answered, one entry per choice, in the order the pages show them. None where nothing answers it
+ * but the agent going on. The one table of it: the pages' own words are tied to its labels by a test of theirs (TASK-124).
+ */
+export const ANSWERED_BY = {
+    blocked: [],
+    work: [
+        choice("Done", "progress.finish", "id", "note", { by: "user", as: "done" }),
+        choice("Failed", "progress.finish", "id", "note", { by: "user", as: "failed" }),
+        choice("Cancelled", "progress.finish", "id", "note", { by: "user", as: "cancelled" }),
+    ],
+    check: [],
+    question: [
+        choice("Yes", "decisions.accept", "decision", "note"),
+        choice("No", "decisions.reject", "decision", "note"),
+        choice("Later", "decisions.defer", "decision", "note"),
+    ],
+    "task-question": [choice("Answer", "tasks.answer", "question", "answer", {}, true)],
+    "user-task": [choice("Mark done", "tasks.done", "task", "note")],
+    rule: [choice("Add to AGENTS.md", "rules.accept", "decision", null), choice("Decline", "rules.reject", "decision", null)],
+    report: [choice("Confirm false alarm", "checks.settle", "id", null, { as: "wrong" }), choice("Dismiss report", "checks.settle", "id", null, { as: "right" })],
+};
 /** The states of a check that somebody has to look at. */
 const WRONG = new Set(["broken", "slow", "noisy"]);
 /** Whether a check needs somebody to look at it. */

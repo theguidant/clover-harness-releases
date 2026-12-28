@@ -44,6 +44,28 @@ export type Need<Task extends {
     kind: "report";
     report: ReportedRefusal;
 });
+/** How to call an operation that answers a need: one choice the user can make, such as yes to a question. */
+export interface Answer {
+    /** The word on its button, as the dashboard's pages show it, such as Yes or Mark done. */
+    label: string;
+    /** The operation, by group and name, such as decisions.accept. */
+    operation: string;
+    /** The input field that takes the need's id. */
+    id: string;
+    /** The input field that takes the user's words. Nothing when it takes none. */
+    text: string | null;
+    /** Whether the user's words are needed, or may be left out. */
+    textNeeded: boolean;
+    /** Input fields with the value this choice always sends, such as by: user. */
+    fixed: Readonly<Record<string, string>>;
+}
+/**
+ * How each kind of need is answered, one entry per choice, in the order the pages show them. None where nothing answers it
+ * but the agent going on. The one table of it: the pages' own words are tied to its labels by a test of theirs (TASK-124).
+ */
+export declare const ANSWERED_BY: Readonly<Record<Need<{
+    id: string;
+}>["kind"], readonly Answer[]>>;
 /** Whether a check needs somebody to look at it. */
 export declare const isWrong: ({ status }: Pick<CheckInfo, "status">) => boolean;
 /** What each piece of work stands inside: the work it is a part of, or the sub-agent that reported it. Work that stands by itself is not in it. */

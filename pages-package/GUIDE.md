@@ -98,17 +98,17 @@ The app brings:
 
 ```
 GET /api/needs/list?project=/path/of/the/project
-[{ "kind": "question", "id": "decision-12", "title": "Keep the old format?", "text": "Yes, for one release.", "session": null, "agent": null, "since": "2026-12-28T10:00:00Z", "answers": [{ "operation": "decisions.accept", "id": "decision", "text": "note", "textNeeded": false, "fixed": {} }, ...] }]
+[{ "kind": "question", "id": "decision-12", "title": "Keep the old format?", "text": "Yes, for one release.", "session": null, "agent": null, "since": "2026-12-28T10:00:00Z", "answers": [{ "label": "Yes", "operation": "decisions.accept", "id": "decision", "text": "note", "textNeeded": false, "fixed": {} }, ...] }]
 ```
 
 - `session` is the agent's own id of the chat it came up in, and `agent` names that agent, such as `claude-code`. Both are `null` when no chat is known.
 - `since` is when it started waiting. It is `null` where the harness keeps no time, as for a check.
-- `answers` says how to answer it, one entry per choice the user can make: the `operation`, the input field `id` that takes the item's id, the field `text` that takes the user's words (`null` when none) and whether they are needed (`textNeeded`), and `fixed` fields this choice always sends, such as `by: "user"`. Call the operation with `project`, those fields and `fixed`. It is empty where the item goes when its agent goes on. A later version can add kinds, each with its `answers`, so read them from the item and keep no table of your own.
+- `answers` says how to answer it, one entry per choice the user can make, in the order the pages show them: the `label`, the word on its button as the pages show it, such as `Yes` or `Mark done`; the `operation`; the input field `id` that takes the item's id, the field `text` that takes the user's words (`null` when none) and whether they are needed (`textNeeded`), and `fixed` fields this choice always sends, such as `by: "user"`. Call the operation with `project`, those fields and `fixed`. It is empty where the item goes when its agent goes on. A later version can add kinds, each with its `answers`, so read them from the item and keep no table of your own.
 
 | Kind | Meaning | How its operations are called |
 | --- | --- | --- |
 | `blocked` | A check stopped this chat | None. It goes when the agent goes on |
-| `work` | Work waits for the user, or its agent stopped in the middle of it | `progress.finish` with `by: "user"`, or nothing when the agent goes on |
+| `work` | Work waits for the user, or its agent stopped in the middle of it | `progress.finish` with `by: "user"` and `as: "done"`, `"failed"` or `"cancelled"`, or nothing when the agent goes on |
 | `check` | A check stopped working | None. The page Settings shows why |
 | `question` | A decision to take. `text` is the recommended answer | `decisions.accept`, `decisions.reject` or `decisions.defer`, with an optional `note` |
 | `task-question` | A question on a task. `title` is the task and `text` the question | `tasks.answer`, with the `id` as `question` and the user's words as `answer` |

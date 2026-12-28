@@ -760,6 +760,7 @@ export declare const operations: {
             agent: import("zod").ZodNullable<import("zod").ZodString>;
             since: import("zod").ZodNullable<import("zod").ZodString>;
             answers: import("zod").ZodArray<import("zod").ZodObject<{
+                label: import("zod").ZodString;
                 operation: import("zod").ZodString;
                 id: import("zod").ZodString;
                 text: import("zod").ZodNullable<import("zod").ZodString>;
