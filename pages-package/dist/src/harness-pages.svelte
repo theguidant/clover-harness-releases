@@ -10,7 +10,7 @@
   import { Skeleton } from "./lib/components/ui/skeleton/index.js";
   import { TooltipProvider } from "./lib/components/ui/tooltip/index.js";
   import { harnessAt, type HarnessFetch } from "./lib/harness/client.js";
-  import { Dashboard, provideDashboard } from "./lib/harness/dashboard.svelte.js";
+  import { Dashboard, provideDashboard, RECONNECT_MS, REFRESH_MS } from "./lib/harness/dashboard.svelte.js";
   import type { Place } from "./lib/rules/pages.js";
   import { shortcutOf } from "./lib/rules/shortcuts.js";
   import { m } from "./paraglide/messages.js";
@@ -26,6 +26,10 @@
     fetch?: HarnessFetch;
     /** Whether the pages' keyboard shortcuts are on: Ctrl K or ⌘K for the search, and a page's number. On when not given. */
     shortcuts?: boolean;
+    /** How often what changes by time alone is read again, the projects too, in milliseconds. 15 seconds when not given. */
+    refreshMs?: number;
+    /** How long to wait before a server that is gone is asked again, in milliseconds. 3 seconds when not given. */
+    reconnectMs?: number;
     /** The server answers again after it was gone. It can be another version of the harness by then. */
     onreconnect?: () => void;
     /** What the app puts first in the bar at the top, such as its name. */
@@ -34,7 +38,7 @@
     appSettings?: Snippet;
   }
 
-  let { server, place, onplace, fetch, shortcuts = true, onreconnect, brand, appSettings }: Props = $props();
+  let { server, place, onplace, fetch, shortcuts = true, refreshMs = REFRESH_MS, reconnectMs = RECONNECT_MS, onreconnect, brand, appSettings }: Props = $props();
   const dashboard = new Dashboard(
     untrack(() => harnessAt(server, fetch)),
     {
@@ -43,6 +47,12 @@
       },
       onPlace: (to) => onplace(to),
       onReconnect: () => onreconnect?.(),
+      get refreshMs() {
+        return refreshMs;
+      },
+      get reconnectMs() {
+        return reconnectMs;
+      },
     },
   );
   provideDashboard(dashboard);
@@ -81,7 +91,7 @@
 
 <TooltipProvider delayDuration={250}>
   <div class="flex min-h-full flex-1 flex-col">
-    <PageHeader {brand} onsearch={() => (searching = true)} />
+    <PageHeader {brand} {shortcuts} onsearch={() => (searching = true)} />
     <div class="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-4 px-4 py-8 md:px-6">
       {#if dashboard.connected === false && known.state.kind === "ready"}
         <p role="status" class="rounded-md border border-sig-wait bg-sig-wait-soft px-3 py-2 text-sm">{m.app_connection_lost()}</p>

@@ -10,7 +10,7 @@
   import ProjectPicker from "./project-picker.svelte";
 
   /** The top of every page: what the app puts first, such as its name, then the project shown, the pages and search. */
-  let { brand, onsearch }: { brand: Snippet | undefined; onsearch: () => void } = $props();
+  let { brand, shortcuts, onsearch }: { brand: Snippet | undefined; shortcuts: boolean; onsearch: () => void } = $props();
   const dashboard = useDashboard();
 </script>
 
@@ -18,7 +18,7 @@
   <div class="mx-auto flex max-w-5xl flex-wrap items-center gap-x-4 gap-y-2 px-4 py-2.5 md:px-6">
     {@render brand?.()}
     <ProjectPicker />
-    <nav aria-label={m.app_views()} class="flex items-center gap-0.5 max-sm:-ml-3">
+    <nav aria-label={m.app_views_nav()} class="flex items-center gap-0.5 max-sm:order-last max-sm:-ml-3 max-sm:w-full">
       {#each PAGES as { key, name } (key)}
         <button
           type="button"
@@ -32,7 +32,7 @@
     </nav>
     <Button variant="outline" size="sm" class="ml-auto text-muted-foreground" aria-label={m.app_search()} onclick={onsearch}>
       <Search />
-      <span class="hidden items-center gap-1.5 sm:inline-flex">{m.app_search()} <Kbd>{m.app_search_shortcut()}</Kbd></span>
+      <span class="hidden items-center gap-1.5 sm:inline-flex">{m.app_search()}{#if shortcuts}<Kbd>{m.app_search_shortcut()}</Kbd>{/if}</span>
     </Button>
   </div>
 </header>

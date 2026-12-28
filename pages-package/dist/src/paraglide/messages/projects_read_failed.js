@@ -10,7 +10,7 @@ import { getLocale, experimentalStaticLocale } from '../runtime.js';
 /**
 * | output |
 * | --- |
-* | "Couldn't read the projects. {message}" |
+* | "Couldn't read the projects. {message} Trying again…" |
 *
 * @param {Projects_Read_FailedInputs} inputs
 * @param {{ locale?: "en" }} options
@@ -18,5 +18,5 @@ import { getLocale, experimentalStaticLocale } from '../runtime.js';
 */
 export const projects_read_failed = /** @type {((inputs: Projects_Read_FailedInputs, options?: { locale?: "en" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Projects_Read_FailedInputs, { locale?: "en" }, {}>} */ ((i, options = {}) => {
 	experimentalStaticLocale ?? options.locale ?? getLocale()
-	return /** @type {LocalizedString} */ (`Couldn't read the projects. ${i?.message}`)
+	return /** @type {LocalizedString} */ (`Couldn't read the projects. ${i?.message} Trying again…`)
 });

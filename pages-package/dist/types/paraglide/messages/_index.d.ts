@@ -29,6 +29,7 @@ export * from './app_search_empty.js';
 export * from './app_search_placeholder.js';
 export * from './app_search_shortcut.js';
 export * from './app_views.js';
+export * from './app_views_nav.js';
 export * from './brief_attention_many.js';
 export * from './brief_attention_none.js';
 export * from './brief_attention_one.js';

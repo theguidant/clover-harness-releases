@@ -12,6 +12,10 @@ interface Props {
     fetch?: HarnessFetch;
     /** Whether the pages' keyboard shortcuts are on: Ctrl K or ⌘K for the search, and a page's number. On when not given. */
     shortcuts?: boolean;
+    /** How often what changes by time alone is read again, the projects too, in milliseconds. 15 seconds when not given. */
+    refreshMs?: number;
+    /** How long to wait before a server that is gone is asked again, in milliseconds. 3 seconds when not given. */
+    reconnectMs?: number;
     /** The server answers again after it was gone. It can be another version of the harness by then. */
     onreconnect?: () => void;
     /** What the app puts first in the bar at the top, such as its name. */

@@ -5,11 +5,19 @@ import type { Harness } from "./client.ts";
 import { Project } from "./project.svelte.ts";
 import { Reading } from "./reading.svelte.ts";
 import type { ChangedPart } from "./types.ts";
+/** How often what changes by time alone is read again, such as work that gave no sign of life for long, unless the app chose. */
+export declare const REFRESH_MS = 15000;
+/** How long to wait before the server is asked again to tell of changes, unless the app chose. */
+export declare const RECONNECT_MS = 3000;
 /** The host's side of the pages: what they show, and what to do when the user goes elsewhere or the server is back. */
 export interface Host {
     readonly place: Place;
     readonly onPlace: (place: Place) => void;
     readonly onReconnect: () => void;
+    /** How often what changes by time alone is read again, the projects too, in milliseconds. */
+    readonly refreshMs: number;
+    /** How long to wait before a server that is gone is asked again, in milliseconds. */
+    readonly reconnectMs: number;
 }
 type Listener = (project: string, parts: readonly ChangedPart[]) => void;
 /** All that the pages share: the projects shown and their records, the page, and the side panel. */

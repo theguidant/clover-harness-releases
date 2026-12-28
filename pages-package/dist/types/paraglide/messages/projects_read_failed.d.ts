@@ -7,7 +7,7 @@ export type Projects_Read_FailedInputs = {
 /**
 * | output |
 * | --- |
-* | "Couldn't read the projects. {message}" |
+* | "Couldn't read the projects. {message} Trying again…" |
 *
 * @param {Projects_Read_FailedInputs} inputs
 * @param {{ locale?: "en" }} options

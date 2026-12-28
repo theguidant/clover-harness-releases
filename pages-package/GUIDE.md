@@ -77,7 +77,9 @@ export const POST = pass;
 | `place` | The page (`now`, `tasks` or `settings`) and the project: its folder, or `all` |
 | `onplace` | Called when the user goes to another page or project. Keep the place, for example in your address |
 | `fetch` | Optional. How each call reaches the server, the stream of changes too, for an app whose requests cross a native side of its own. Takes a `Request` and gives a `Response`. The global `fetch` when not given |
-| `shortcuts` | Optional. Whether the pages' keyboard shortcuts are on: Ctrl K or ⌘K for their search, and a page's number. On when not given. Turn them off when your app has shortcuts of its own |
+| `shortcuts` | Optional. Whether the pages' keyboard shortcuts are on: Ctrl K or ⌘K for their search, and a page's number. On when not given. Turn them off when your app has shortcuts of its own; the Search button then shows no key |
+| `refreshMs` | Optional. How often what changes by time alone is read again, the projects too, in milliseconds. 15000 when not given |
+| `reconnectMs` | Optional. How long to wait before a server that is gone is asked again, in milliseconds. 3000 when not given |
 | `onreconnect` | Called when the server answers again after it was gone. It can be another version by then |
 | `brand` | A snippet for the start of the top bar |
 | `appSettings` | A snippet with rows your app adds under This computer, each a `SettingsRow` |

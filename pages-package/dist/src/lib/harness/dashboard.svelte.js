@@ -4,10 +4,10 @@ import { ALL_PROJECTS } from "../rules/pages.js";
 import { Marking } from "./marking.svelte.js";
 import { Project } from "./project.svelte.js";
 import { Reading } from "./reading.svelte.js";
-/** How often what changes by time alone is read again, such as work that gave no sign of life for long. */
-const TICK_MS = 15_000;
-/** How long to wait before the server is asked again to tell of changes. */
-const RETRY_MS = 3000;
+/** How often what changes by time alone is read again, such as work that gave no sign of life for long, unless the app chose. */
+export const REFRESH_MS = 15_000;
+/** How long to wait before the server is asked again to tell of changes, unless the app chose. */
+export const RECONNECT_MS = 3000;
 /** All that the pages share: the projects shown and their records, the page, and the side panel. */
 export class Dashboard {
     harness;
@@ -90,7 +90,7 @@ export class Dashboard {
     followTime() {
         const tick = () => this.#tick();
         void this.known.reread();
-        const timer = setInterval(tick, TICK_MS);
+        const timer = setInterval(tick, this.#host.refreshMs);
         document.addEventListener("visibilitychange", tick);
         return () => {
             clearInterval(timer);
@@ -125,7 +125,7 @@ export class Dashboard {
             }
             if (!isOver()) {
                 this.connected = false;
-                await new Promise((waited) => setTimeout(waited, RETRY_MS));
+                await new Promise((waited) => setTimeout(waited, this.#host.reconnectMs));
             }
         }
     }
