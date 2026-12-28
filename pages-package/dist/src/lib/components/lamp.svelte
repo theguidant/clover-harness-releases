@@ -3,7 +3,7 @@
   import { cn } from "../utils.js";
 
   const LAMP: Record<Signal, string> = {
-    working: "bg-sig-run lamp-lit",
+    working: "bg-sig-run harness-lamp-lit",
     waiting: "bg-sig-wait",
     blocked: "bg-sig-stop",
     idle: "bg-sig-idle",

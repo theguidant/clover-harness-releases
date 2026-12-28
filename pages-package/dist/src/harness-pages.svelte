@@ -11,7 +11,8 @@
   import { TooltipProvider } from "./lib/components/ui/tooltip/index.js";
   import { harnessAt, type HarnessFetch } from "./lib/harness/client.js";
   import { Dashboard, provideDashboard } from "./lib/harness/dashboard.svelte.js";
-  import { PAGES, type Place } from "./lib/rules/pages.js";
+  import type { Place } from "./lib/rules/pages.js";
+  import { shortcutOf } from "./lib/rules/shortcuts.js";
   import { m } from "./paraglide/messages.js";
 
   interface Props {
@@ -23,6 +24,8 @@
     onplace: (place: Place) => void;
     /** How each call reaches the server, the stream of changes too. The global fetch when none is given. */
     fetch?: HarnessFetch;
+    /** Whether the pages' keyboard shortcuts are on: Ctrl K or ⌘K for the search, and a page's number. On when not given. */
+    shortcuts?: boolean;
     /** The server answers again after it was gone. It can be another version of the harness by then. */
     onreconnect?: () => void;
     /** What the app puts first in the bar at the top, such as its name. */
@@ -31,7 +34,7 @@
     appSettings?: Snippet;
   }
 
-  let { server, place, onplace, fetch, onreconnect, brand, appSettings }: Props = $props();
+  let { server, place, onplace, fetch, shortcuts = true, onreconnect, brand, appSettings }: Props = $props();
   const dashboard = new Dashboard(
     untrack(() => harnessAt(server, fetch)),
     {
@@ -63,16 +66,13 @@
   /** Whether a key press is meant for a field that takes text. */
   const isTyping = ({ target }: KeyboardEvent): boolean => target instanceof HTMLElement && (target.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName));
 
-  /** Ctrl K or ⌘K opens the search, and a page's number shows that page. */
   function onkeydown(event: KeyboardEvent): void {
-    if (event.key.toLowerCase() === "k" && (event.metaKey || event.ctrlKey)) {
+    const shortcut = shortcutOf({ key: event.key, meta: event.metaKey, ctrl: event.ctrlKey, alt: event.altKey, typing: isTyping(event) }, shortcuts);
+    if (shortcut?.kind === "search") {
       event.preventDefault();
       searching = !searching;
-      return;
-    }
-    const page = PAGES[Number(event.key) - 1];
-    if (page !== undefined && !isTyping(event) && !event.metaKey && !event.ctrlKey && !event.altKey) {
-      dashboard.go({ page: page.key });
+    } else if (shortcut?.kind === "page") {
+      dashboard.go({ page: shortcut.page });
     }
   }
 </script>
@@ -80,9 +80,9 @@
 <svelte:window {onkeydown} />
 
 <TooltipProvider delayDuration={250}>
-  <div class="flex min-h-svh flex-col">
+  <div class="flex min-h-full flex-1 flex-col">
     <PageHeader {brand} onsearch={() => (searching = true)} />
-    <main class="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-4 px-4 py-8 md:px-6">
+    <div class="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-4 px-4 py-8 md:px-6">
       {#if dashboard.connected === false && known.state.kind === "ready"}
         <p role="status" class="rounded-md border border-sig-wait bg-sig-wait-soft px-3 py-2 text-sm">{m.app_connection_lost()}</p>
       {/if}
@@ -102,7 +102,7 @@
       {:else}
         <SettingsPage {appSettings} />
       {/if}
-    </main>
+    </div>
   </div>
   <Inspector />
   <CommandPalette bind:open={searching} />

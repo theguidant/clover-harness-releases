@@ -31,7 +31,7 @@
 }
 
 /* A lamp that is lit: the working signal breathes slowly so a running agent is seen at a glance. */
-@keyframes lamp {
+@keyframes harness-lamp {
   0%,
   100% {
     box-shadow: 0 0 0 0 color-mix(in oklch, var(--sig-run) 55%, transparent);
@@ -40,17 +40,17 @@
     box-shadow: 0 0 0 5px color-mix(in oklch, var(--sig-run) 0%, transparent);
   }
 }
-.lamp-lit {
-  animation: lamp 2.4s ease-in-out infinite;
+.harness-lamp-lit {
+  animation: harness-lamp 2.4s ease-in-out infinite;
 }
 /* Progress of an unknown length: a piece that travels along the bar. */
-.bar-unknown > [data-slot="progress-indicator"] {
+.harness-bar-unknown > [data-slot="progress-indicator"] {
   width: 30%;
   flex: none;
-  animation: bar-unknown 1.8s ease-in-out infinite;
+  animation: harness-bar-unknown 1.8s ease-in-out infinite;
 }
 
-@keyframes bar-unknown {
+@keyframes harness-bar-unknown {
   from {
     transform: translateX(-100%);
   }
@@ -60,11 +60,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .lamp-lit {
+  .harness-lamp-lit {
     animation: none;
   }
 
-  .bar-unknown > [data-slot="progress-indicator"] {
+  .harness-bar-unknown > [data-slot="progress-indicator"] {
     width: 100%;
     opacity: 0.35;
     animation: none;

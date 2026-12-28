@@ -27,4 +27,4 @@
   const value = $derived(percent ?? (state === "done" ? 100 : null));
 </script>
 
-<Progress {value} aria-label={label} class={cn("h-2", FILL[state], value === null && state === "running" && "bar-unknown", className)} />
+<Progress {value} aria-label={label} class={cn("h-2", FILL[state], value === null && state === "running" && "harness-bar-unknown", className)} />
