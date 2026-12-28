@@ -31,17 +31,27 @@ function workNow(context, projectDir) {
     }
     const tasks = workState.inProgress(projectDir);
     const documents = workState.currentDocuments(projectDir);
+    const named = tasks.slice(TASKS_IN_FULL).map(({ name }) => `- ${name}`);
     return [
-        ...(tasks.length === 0 ? ["No task is in progress."] : ["Tasks in progress:", ...tasks.flatMap(taskLines)]),
+        ...(tasks.length === 0 ? ["No task is in progress."] : ["Tasks in progress:", ...tasks.slice(0, TASKS_IN_FULL).flatMap(taskLines), ...named]),
+        ...(named.length === 0 ? [] : [`The tasks after the first ${String(TASKS_IN_FULL)} are named only: their open criteria and last comments are in each task.`]),
         ...(documents.length === 0 ? [] : ["", "Current documents, true now (records are found by search):", ...documents.map((line) => `- ${line}`)]),
         ...uncommitted(context.wiring.versionControl, projectDir),
     ];
 }
+/*
+ * Claude Code takes at most 10,000 characters at the start of a chat, and the tasks in progress share them with the rest.
+ * So a project with many tasks in progress, or long comments, names the later tasks only and cuts a long comment (TASK-125).
+ */
+const TASKS_IN_FULL = 10;
+const COMMENT_SHOWN = 300;
+/** A last comment as the start of a chat gives it: cut when long, saying where the rest is. */
+const shortened = (text) => (text.length <= COMMENT_SHOWN ? text : `${text.slice(0, COMMENT_SHOWN)}… (the rest is in the task)`);
 /** A task in progress as the agent reads it: its name, then under it each criterion still open and its last comment. */
 function taskLines(task) {
     const under = [
         ...task.openCriteria.map((criterion) => `Open criterion: ${criterion}`),
-        ...(task.lastComment ? [`Last comment${task.lastComment.day === null ? "" : `, ${task.lastComment.day}`}: ${task.lastComment.text}`] : []),
+        ...(task.lastComment ? [`Last comment${task.lastComment.day === null ? "" : `, ${task.lastComment.day}`}: ${shortened(task.lastComment.text)}`] : []),
     ];
     // A comment may run over several lines; each stays under its task.
     return [`- ${task.name}`, ...under.flatMap((line) => line.split("\n")).map((line) => `  ${line}`)];
