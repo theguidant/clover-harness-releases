@@ -759,7 +759,13 @@ export declare const operations: {
             session: import("zod").ZodNullable<import("zod").ZodString>;
             agent: import("zod").ZodNullable<import("zod").ZodString>;
             since: import("zod").ZodNullable<import("zod").ZodString>;
-            answers: import("zod").ZodArray<import("zod").ZodString>;
+            answers: import("zod").ZodArray<import("zod").ZodObject<{
+                operation: import("zod").ZodString;
+                id: import("zod").ZodString;
+                text: import("zod").ZodNullable<import("zod").ZodString>;
+                textNeeded: import("zod").ZodBoolean;
+                fixed: import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodString>;
+            }, import("zod/v4/core").$strip>>;
         }, import("zod/v4/core").$strip>>, Record<never, never>, Record<never, never>>;
     };
     work: {

@@ -10,16 +10,25 @@ import { openUserTasks } from "../work-state/user-tasks.js";
 import { Project, reading } from "./context.js";
 import { checksOf } from "./work.js";
 const KINDS = ["blocked", "work", "check", "question", "task-question", "user-task", "rule", "report"];
-/** The operations that answer each kind, by group and name, such as "decisions.accept". None where nothing answers it but the agent going on. */
+/** How to call an operation that answers an item: one choice the user can make, such as yes to a question. */
+const Answer = z.object({
+    operation: z.string().describe("The operation, by group and name, such as decisions.accept"),
+    id: z.string().describe("The input field that takes the item's id"),
+    text: z.string().nullable().describe("The input field that takes the user's words. Nothing when it takes none"),
+    textNeeded: z.boolean().describe("Whether the user's words are needed, or may be left out"),
+    fixed: z.record(z.string(), z.string()).describe("Input fields with the value this choice always sends, such as by: user"),
+});
+const choice = (operation, id, text, fixed = {}, textNeeded = false) => ({ operation, id, text, textNeeded, fixed });
+/** How each kind is answered, one entry per choice. None where nothing answers it but the agent going on. The one table of it. */
 export const ANSWERED_BY = {
     blocked: [],
-    work: ["progress.finish"],
+    work: [choice("progress.finish", "id", "note", { by: "user" })],
     check: [],
-    question: ["decisions.accept", "decisions.reject", "decisions.defer"],
-    "task-question": ["tasks.answer"],
-    "user-task": ["tasks.done"],
-    rule: ["rules.accept", "rules.reject"],
-    report: ["checks.settle"],
+    question: [choice("decisions.accept", "decision", "note"), choice("decisions.reject", "decision", "note"), choice("decisions.defer", "decision", "note")],
+    "task-question": [choice("tasks.answer", "question", "answer", {}, true)],
+    "user-task": [choice("tasks.done", "task", "note")],
+    rule: [choice("rules.accept", "decision", null), choice("rules.reject", "decision", null)],
+    report: [choice("checks.settle", "id", null, { as: "wrong" }), choice("checks.settle", "id", null, { as: "right" })],
 };
 const Waiting = z.object({
     kind: z
@@ -31,7 +40,7 @@ const Waiting = z.object({
     session: z.string().nullable().describe("The chat it came up in, when that is known: the agent's own id of its session"),
     agent: z.string().nullable().describe("The agent of that chat, such as claude-code. Nothing when the chat is not known"),
     since: z.string().nullable().describe("Since when it waits, as an ISO time. Nothing where the harness keeps no time, as for a check"),
-    answers: z.array(z.string()).describe("The operations that answer it, such as decisions.accept. None where it goes when its agent goes on"),
+    answers: z.array(Answer).describe("How to answer it: one entry per choice, with its operation and the input fields to fill. None where it goes when its agent goes on"),
 });
 /** A need in the few words a list shows, without its agent and the operations that answer it. */
 function shownOf(need) {

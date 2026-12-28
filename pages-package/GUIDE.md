@@ -96,12 +96,12 @@ The app brings:
 
 ```
 GET /api/needs/list?project=/path/of/the/project
-[{ "kind": "question", "id": "decision-12", "title": "Keep the old format?", "text": "Yes, for one release.", "session": null, "agent": null, "since": "2026-12-28T10:00:00Z", "answers": ["decisions.accept", "decisions.reject", "decisions.defer"] }]
+[{ "kind": "question", "id": "decision-12", "title": "Keep the old format?", "text": "Yes, for one release.", "session": null, "agent": null, "since": "2026-12-28T10:00:00Z", "answers": [{ "operation": "decisions.accept", "id": "decision", "text": "note", "textNeeded": false, "fixed": {} }, ...] }]
 ```
 
 - `session` is the agent's own id of the chat it came up in, and `agent` names that agent, such as `claude-code`. Both are `null` when no chat is known.
 - `since` is when it started waiting. It is `null` where the harness keeps no time, as for a check.
-- `answers` names the operations that answer it. It is empty where the item goes when its agent goes on. A later version can add kinds, each with its `answers`, so read them from the item.
+- `answers` says how to answer it, one entry per choice the user can make: the `operation`, the input field `id` that takes the item's id, the field `text` that takes the user's words (`null` when none) and whether they are needed (`textNeeded`), and `fixed` fields this choice always sends, such as `by: "user"`. Call the operation with `project`, those fields and `fixed`. It is empty where the item goes when its agent goes on. A later version can add kinds, each with its `answers`, so read them from the item and keep no table of your own.
 
 | Kind | Meaning | How its operations are called |
 | --- | --- | --- |
