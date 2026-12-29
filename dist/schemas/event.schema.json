@@ -157,11 +157,15 @@
                 "command": {
                   "type": "string",
                   "minLength": 1
+                },
+                "background": {
+                  "type": "boolean"
                 }
               },
               "required": [
                 "kind",
-                "command"
+                "command",
+                "background"
               ],
               "additionalProperties": false
             },

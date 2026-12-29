@@ -96,10 +96,11 @@ const Action = z.discriminatedUnion("kind", [
         kind: z.literal("message-sub-agent"),
         subAgent: z.string().min(1),
     }),
-    /** A command the agent hands a shell, as it wrote it. */
+    /** A command the agent hands a shell, as it wrote it, and whether it runs in the background while the agent goes on. */
     z.strictObject({
         kind: z.literal("run-command"),
         command: z.string().min(1),
+        background: z.boolean(),
     }),
     /** A question put to the user in a box of its own, which holds the agent until they answer. */
     z.strictObject({

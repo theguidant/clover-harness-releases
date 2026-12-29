@@ -3,7 +3,8 @@
     "moment": "before-action",
     "action": {
       "kind": "run-command",
-      "command": "git commit --no-verify -m wip"
+      "command": "git commit --no-verify -m wip",
+      "background": false
     }
   },
   "says": "--no-verify flag is not allowed with git commit"

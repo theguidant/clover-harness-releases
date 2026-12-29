@@ -2,7 +2,7 @@ import * as z from "zod";
 import { criticalActionSets } from "../catalog/catalog.js";
 import { runnableTexts } from "../files/runnable-texts.js";
 import { scriptsRun } from "../files/scripts-run.js";
-import { programName, simpleCommands } from "../files/simple-commands.js";
+import { simpleCommands, startsWith } from "../files/simple-commands.js";
 import { staysOnThisMachine } from "./this-machine.js";
 import { allowed, defineCheck } from "./check.js";
 /** What the agent does with a critical action, in the owner's words for client servers. */
@@ -21,11 +21,6 @@ function takenSets({ harness, settings }) {
     });
     const own = settings.ownCriticalActions;
     return own.length === 0 ? taken : [...taken, { ...OWN_SET, commands: own }];
-}
-/** True when the command starts with the prefix's words. Case is dropped, as Windows and PowerShell drop it. */
-function startsWith(words, prefix) {
-    const wanted = prefix.split(" ");
-    return wanted.every((word, at) => programName(words[at] ?? "") === programName(word));
 }
 /** How a command that may run on this machine has to name it. */
 const NAMING = "with the address `127.0.0.1` or `localhost` written in the command itself";

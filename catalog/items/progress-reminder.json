@@ -3,18 +3,43 @@
   "kind": "rule",
   "label": "Steps on the dashboard",
   "feature": "agents",
-  "summary": "Has agents put the steps of their work on the dashboard, and reminds them when they did not.",
-  "reason": "The user wants to see how far running work is without reading a chat, as a percentage worked out from its steps (decision-157). Only the agent knows its steps, so it has to name them. From 23 to 27 December, in four projects, agents named steps in 55 of 82 turns of 30 tool calls or more and in 14 of 82 turns of 10 to 29, and those that did named them at about the 16th call. So the rule asks for steps before the work, and the reminder comes after 8 calls and once more after 15 more. It goes by what the monitor holds, since agents also report through other tools and scripts.",
+  "summary": "Has agents put the steps of their work on the dashboard, reminds them when they did not, and nudges them when a download or an install runs in the foreground.",
+  "reason": "The user wants to see how far running work is without reading a chat, as a percentage worked out from its steps (decision-157). Only the agent knows its steps, so it has to name them. From 23 to 27 December, in four projects, agents named steps in 55 of 82 turns of 30 tool calls or more and in 14 of 82 turns of 10 to 29, and those that did named them at about the 16th call. So the rule asks for steps before the work, and the reminder comes after 8 calls and once more after 15 more. It goes by what the monitor holds, since agents also report through other tools and scripts. A download or an install run in the foreground shows on the monitor only as the agent's current call, with no bar, as on 29 December, when a silent curl loop fetched 215 MB of models. Some such commands do not fit the background, so the agent is only nudged, at the first and then at every fifth, and chooses itself (the user's words: 'just remind or nudge').",
   "example": "An agent works for an hour on a new sign-in page. The monitor shows a moving bar without a percentage, so the user opens the chat and reads back to learn how far it is.",
-  "moments": ["each-prompt", "before-action"],
+  "moments": [
+    "each-prompt",
+    "before-action"
+  ],
   "judgedBy": "code",
   "run": {
     "check": "progress-reminder",
     "options": {
       "skill": "progress",
       "rules": "rules/progress.txt",
-      "remindAfter": [8, 15],
-      "quietAfter": 30
+      "remindAfter": [
+        8,
+        15
+      ],
+      "quietAfter": 30,
+      "longCommands": [
+        "curl",
+        "wget",
+        "git clone",
+        "npm install",
+        "npm ci",
+        "pnpm install",
+        "yarn install",
+        "bun install",
+        "pip install",
+        "uv sync",
+        "poetry install",
+        "brew install",
+        "docker pull",
+        "docker build",
+        "huggingface-cli download",
+        "hf download"
+      ],
+      "longEvery": 5
     }
   }
 }

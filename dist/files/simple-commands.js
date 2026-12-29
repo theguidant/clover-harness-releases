@@ -1,7 +1,27 @@
 /** Signs that end one command and start the next, outside quotes. A `$(` ends a word at its `(`. */
 const BETWEEN = new Set([";", "&", "|", "\n", "(", ")", "`"]);
 /** Words before the program that only change how it runs: they are passed over to reach the program. */
-const WRAPPERS = new Set(["sudo", "env", "nohup", "time", "command", "exec", "nice"]);
+const WRAPPERS = new Set([
+    "sudo",
+    "env",
+    "nohup",
+    "time",
+    "command",
+    "exec",
+    "nice",
+]);
+/** The shell's own words that come before a command, in a loop, a condition or a group: passed over to reach the program. */
+const BEFORE_COMMAND = new Set([
+    "do",
+    "then",
+    "else",
+    "elif",
+    "if",
+    "while",
+    "until",
+    "!",
+    "{",
+]);
 /** Shells that run the text after `-c`, such as `bash -lc "..."`, or the file they are handed. */
 export const SHELLS = new Set(["sh", "bash", "zsh", "ksh", "dash"]);
 /** PowerShell, which runs the text after `-Command` or `-c`. */
@@ -10,7 +30,9 @@ const POWERSHELLS = new Set(["pwsh", "powershell"]);
 const SUBSTITUTION = /\$\(([^)]*)\)|`([^`]*)`/g;
 /** A program as it is named: without its folder and without `.exe`. Windows and PowerShell ignore case, so case is dropped. */
 export function programName(word) {
-    return (word.split(/[/\\]/).pop() ?? word).replace(/\.exe$/i, "").toLowerCase();
+    return (word.split(/[/\\]/).pop() ?? word)
+        .replace(/\.exe$/i, "")
+        .toLowerCase();
 }
 function piecesOf(text) {
     const commands = [[]];
@@ -18,7 +40,9 @@ function piecesOf(text) {
     let quoted = "";
     const endWord = () => {
         if (word !== undefined) {
-            commands.at(-1)?.push(quoted === "" ? { word } : { word, doubleQuoted: quoted });
+            commands
+                .at(-1)
+                ?.push(quoted === "" ? { word } : { word, doubleQuoted: quoted });
         }
         word = undefined;
         quoted = "";
@@ -51,8 +75,10 @@ function fromProgram(words) {
     let at = 0;
     while (at < words.length) {
         const word = words[at] ?? "";
-        const isWrapper = WRAPPERS.has(programName(word));
-        if (!isWrapper && !/^[A-Za-z_][A-Za-z0-9_]*=/.test(word) && !word.startsWith("-")) {
+        const isWrapper = WRAPPERS.has(programName(word)) || BEFORE_COMMAND.has(word);
+        if (!isWrapper &&
+            !/^[A-Za-z_][A-Za-z0-9_]*=/.test(word) &&
+            !word.startsWith("-")) {
             break;
         }
         at += 1;
@@ -94,7 +120,14 @@ function insideContainer(words) {
         action = pastOptions(words, action + 1);
     }
     const starts = words[action] === "exec" || words[action] === "run";
-    return starts ? fromProgram(words.slice(pastOptions(words, action + 1) + 1)) : [];
+    return starts
+        ? fromProgram(words.slice(pastOptions(words, action + 1) + 1))
+        : [];
+}
+/** True when the command starts with the prefix's words. Case is dropped, as Windows and PowerShell drop it. */
+export function startsWith(words, prefix) {
+    const wanted = prefix.split(" ");
+    return wanted.every((word, at) => programName(words[at] ?? "") === programName(word));
 }
 /**
  * Every simple command a command line runs, each as its words from the program on: split at `;`, `&&`, `||`, `|`, line ends and

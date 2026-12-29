@@ -21,7 +21,7 @@ const ToolMessage = z.object({
 const StartInput = z.object({ subagent_type: z.string().min(1).optional(), model: z.string().min(1).optional() });
 const MessageInput = z.object({ to: z.string().min(1) });
 const SkillInput = z.object({ skill: z.string().min(1) });
-const ShellInput = z.object({ command: z.string().min(1) });
+const ShellInput = z.object({ command: z.string().min(1), run_in_background: z.boolean().optional() });
 const WatchInput = z.object({ command: z.string().min(1).optional() });
 /** A notebook's edit names the file in a field of its own. */
 const EditInput = z.union([z.object({ file_path: z.string().min(1) }), z.object({ notebook_path: z.string().min(1) })]);
@@ -50,11 +50,13 @@ function actionOf(message, projectDir) {
             return { kind: "ask-user" };
         case SKILL_TOOL:
             return { kind: "load-skill", skill: fitTo(message.tool_input, SkillInput, `${SOURCE}, loading a skill`).skill };
-        case SHELL_TOOL:
-            return { kind: "run-command", command: fitTo(message.tool_input, ShellInput, `${SOURCE}, running a shell command`).command };
+        case SHELL_TOOL: {
+            const { command, run_in_background: background = false } = fitTo(message.tool_input, ShellInput, `${SOURCE}, running a shell command`);
+            return { kind: "run-command", command, background };
+        }
         case WATCH_TOOL: {
             const { command } = fitTo(message.tool_input, WatchInput, `${SOURCE}, watching in the background`);
-            return command === undefined ? { kind: "use-tool", tool: message.tool_name } : { kind: "run-command", command };
+            return command === undefined ? { kind: "use-tool", tool: message.tool_name } : { kind: "run-command", command, background: true };
         }
         default:
             return EDIT_TOOLS.includes(message.tool_name)

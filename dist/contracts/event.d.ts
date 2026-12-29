@@ -37,6 +37,7 @@ export declare const NeutralEvent: z.ZodDiscriminatedUnion<[z.ZodObject<{
     }, z.core.$strict>, z.ZodObject<{
         kind: z.ZodLiteral<"run-command">;
         command: z.ZodString;
+        background: z.ZodBoolean;
     }, z.core.$strict>, z.ZodObject<{
         kind: z.ZodLiteral<"ask-user">;
     }, z.core.$strict>, z.ZodObject<{
