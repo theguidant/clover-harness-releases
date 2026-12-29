@@ -10,7 +10,7 @@ import { getLocale, experimentalStaticLocale } from '../runtime.js';
 /**
 * | output |
 * | --- |
-* | "Rule added to AGENTS.md." |
+* | "Rule added to this project." |
 *
 * @param {Owner_Proposal_AcceptedInputs} inputs
 * @param {{ locale?: "en" }} options
@@ -19,5 +19,5 @@ import { getLocale, experimentalStaticLocale } from '../runtime.js';
 export const owner_proposal_accepted = /** @type {((inputs?: Owner_Proposal_AcceptedInputs, options?: { locale?: "en" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Owner_Proposal_AcceptedInputs, { locale?: "en" }, {}>} */ ((inputs = {}, options = {}) => {
 	void inputs;
 	experimentalStaticLocale ?? options.locale ?? getLocale()
-	return /** @type {LocalizedString} */ ("Rule added to AGENTS.md.")
+	return /** @type {LocalizedString} */ ("Rule added to this project.")
 });

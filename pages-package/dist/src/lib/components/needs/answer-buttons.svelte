@@ -15,8 +15,8 @@
   import { Button } from "../ui/button/index.js";
   import { Answering } from "../../harness/answering.svelte.js";
 
-  /** Two answers to something that waits for the owner, the first one the one it asks for. They stay off once one is given. */
-  let { choices }: { choices: readonly [Choice, Choice] } = $props();
+  /** The answers to something that waits for the owner, the first one the one it asks for. They stay off once one is given. */
+  let { choices }: { choices: readonly [Choice, ...Choice[]] } = $props();
   const answering = new Answering();
 </script>
 

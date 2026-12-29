@@ -113,7 +113,7 @@ GET /api/needs/list?project=/path/of/the/project
 | `question` | A decision to take. `text` is the recommended answer | `decisions.accept`, `decisions.reject` or `decisions.defer`, with an optional `note` |
 | `task-question` | A question on a task. `title` is the task and `text` the question | `tasks.answer`, with the `id` as `question` and the user's words as `answer` |
 | `user-task` | A task only the user can do | `tasks.done`, with an optional `note` |
-| `rule` | A rule an agent proposed | `rules.accept` or `rules.reject` |
+| `rule` | A rule an agent proposed | `rules.accept` with `for: "project"` or `for: "every-project"`, or `rules.reject` |
 | `report` | A refusal an agent called wrong. `text` is its reason | `checks.settle` with `as: "wrong"` or `as: "right"` |
 
 `projects.list` gives the projects; ask only for those with `present: true`. To open an item from your own list, show the pages with `place` set to `now` and that project. The item stands at the top with its buttons.

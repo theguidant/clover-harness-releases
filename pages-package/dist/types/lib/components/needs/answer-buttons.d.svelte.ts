@@ -8,7 +8,7 @@ export interface Choice {
     send: (harness: Harness, project: string) => Promise<unknown>;
 }
 type $$ComponentProps = {
-    choices: readonly [Choice, Choice];
+    choices: readonly [Choice, ...Choice[]];
 };
 declare const AnswerButtons: import("svelte").Component<$$ComponentProps, {}, "">;
 type AnswerButtons = ReturnType<typeof AnswerButtons>;

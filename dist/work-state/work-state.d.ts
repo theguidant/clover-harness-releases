@@ -61,6 +61,8 @@ export interface WorkState {
     taskLabels(projectDir: string, files: readonly string[]): TaskLabels[];
     /** The arguments of the tool's command that adds a label to a task, for the agent to read. */
     addLabelArgs(task: string, label: string): string[];
+    /** The arguments of the tool's command that makes a task with a title, a description and labels. */
+    createTaskArgs(title: string, description: string, labels: readonly string[]): string[];
     /** The task whose status a run of the tool with these arguments sets. Nothing for a run that sets no task's status. */
     statusChangeOf(args: readonly string[]): string | undefined;
     /** The same arguments, with this name for who makes the change where the tool keeps one and they name nobody. The name is asked for only then. */

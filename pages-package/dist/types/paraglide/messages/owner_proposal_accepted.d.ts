@@ -5,7 +5,7 @@ export type Owner_Proposal_AcceptedInputs = {};
 /**
 * | output |
 * | --- |
-* | "Rule added to AGENTS.md." |
+* | "Rule added to this project." |
 *
 * @param {Owner_Proposal_AcceptedInputs} inputs
 * @param {{ locale?: "en" }} options

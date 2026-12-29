@@ -1,7 +1,7 @@
 import { HARNESS_DIR, WRITTEN_BY } from "../files/project-files.js";
 import { SHARED_FOLDER_VARIABLE } from "../files/shared-folder.js";
 import { FETCH, fetchLines } from "./fetch.js";
-import { BEFORE_DONE_WORD, CHECKS_COMMAND, CHECKS_OPTION, DONE_WORD, INSTALL_COMMAND, REPORT_WORD, SAMPLE_WORD, sayToStderr, SETUP_COMMAND, shellWord, TASKS_COMMAND, TRY_WORD } from "./invocation.js";
+import { BEFORE_DONE_WORD, CHECKS_COMMAND, CHECKS_OPTION, DONE_WORD, INSTALL_COMMAND, REPORT_WORD, RULES_COMMAND, SAMPLE_WORD, sayToStderr, SETUP_COMMAND, shellWord, SYNC_WORD, TASKS_COMMAND, TRY_WORD } from "./invocation.js";
 import { inScript, notThere } from "./place.js";
 export function indented(lines) {
     return lines.map((line) => `  ${line}`);
@@ -34,6 +34,8 @@ export const SAMPLE_AS_TYPED = `\`sh ${START_SCRIPT} ${CHECKS_COMMAND} ${SAMPLE_
 export const TRY_AS_TYPED = `\`sh ${START_SCRIPT} ${CHECKS_COMMAND} ${TRY_WORD}\``;
 export const TAKE_CHECKS_AS_TYPED = `\`sh ${START_SCRIPT} ${SETUP_COMMAND} --${CHECKS_OPTION}\``;
 export const SETUP_AS_TYPED = `\`sh ${START_SCRIPT} ${SETUP_COMMAND}\``;
+/** The command that adds the user's rules for every project that this project lacks, as an agent types it (TASK-99). */
+export const RULES_SYNC_AS_TYPED = `\`sh ${START_SCRIPT} ${RULES_COMMAND} ${SYNC_WORD}\``;
 /** The command that shows the setup mode, as a message names it. */
 export const SETUP_MODE_AS_TYPED = `\`sh ${START_SCRIPT} setup-mode\``;
 /** The checks report as a message names it, typed in the project's folder. */

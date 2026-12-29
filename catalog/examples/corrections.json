@@ -1,0 +1,9 @@
+{
+  "event": {
+    "moment": "session-start"
+  },
+  "shared": {
+    "rules-for-every-project.json": "{\"rules\": [{\"about\": \"list every open task\", \"rule\": \"List every open task before saying none is left, because a quick sweep misses work.\"}]}\n"
+  },
+  "says": "This project lacks 1 of the user's rules for every project: list every open task."
+}

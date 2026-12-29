@@ -19,10 +19,14 @@ export type RuleProposal = z.infer<typeof RuleProposal>;
 /** The rules proposed for this project and not yet answered, oldest first. None in a project that keeps no work state. */
 export declare function ruleProposals(workState: WorkState, projectDir: string): RuleProposal[];
 /**
- * The rules file with the rule added as the last of the project's own rules, numbered after them. The heading is added
- * at the end of the file when the project has no rules of its own yet. Nothing else in the file changes.
+ * The rules file with the rule added as the last rule under a heading, numbered after the others there. When the file has
+ * no such heading yet, it is added before the heading named next, or at the end of the file. Nothing else changes.
  */
-export declare function withProjectRule(text: string, rule: string): string;
+export declare function withRuleUnder(text: string, headingLine: string, rule: string, nextHeading?: string): string;
+/** The rules file with the rule added as the last of the project's own rules, numbered after them. */
+export declare const withProjectRule: (text: string, rule: string) => string;
+/** The proposal with this number, or an error that lists the ones there are. */
+export declare function proposalOf(workState: WorkState, projectDir: string, id: string): RuleProposal;
 /**
  * Accepts a proposed rule: marks its decision accepted, then adds the rule to the project's rules in the rules file.
  * The decision goes first, so a rule is never added twice when the tool cannot mark it.

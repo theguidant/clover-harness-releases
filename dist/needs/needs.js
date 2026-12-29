@@ -25,7 +25,11 @@ export const ANSWERED_BY = {
     ],
     "task-question": [choice("Answer", "tasks.answer", "question", "answer", {}, true)],
     "user-task": [choice("Mark done", "tasks.done", "task", "note")],
-    rule: [choice("Add to AGENTS.md", "rules.accept", "decision", null), choice("Decline", "rules.reject", "decision", null)],
+    rule: [
+        choice("Add to this project", "rules.accept", "decision", null, { for: "project" }),
+        choice("Add to every project", "rules.accept", "decision", null, { for: "every-project" }),
+        choice("Decline", "rules.reject", "decision", null),
+    ],
     report: [choice("Confirm false alarm", "checks.settle", "id", null, { as: "wrong" }), choice("Dismiss report", "checks.settle", "id", null, { as: "right" })],
 };
 /** The states of a check that somebody has to look at. */

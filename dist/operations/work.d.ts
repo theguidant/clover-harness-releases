@@ -119,10 +119,17 @@ export declare const ruleOperations: {
     accept: import("@orpc/server").DecoratedProcedure<import("@orpc/server").MergedInitialContext<OperationContext & Record<never, never>, OperationContext, OperationContext>, import("@orpc/server").MergedCurrentContext<OperationContext, Record<never, never>>, z.ZodObject<{
         project: z.ZodString;
         decision: z.ZodString;
+        for: z.ZodDefault<z.ZodEnum<{
+            project: "project";
+            "every-project": "every-project";
+        }>>;
     }, z.core.$strip>, z.ZodString, Record<never, never>, Record<never, never>>;
     reject: import("@orpc/server").DecoratedProcedure<import("@orpc/server").MergedInitialContext<OperationContext & Record<never, never>, OperationContext, OperationContext>, import("@orpc/server").MergedCurrentContext<OperationContext, Record<never, never>>, z.ZodObject<{
         project: z.ZodString;
         decision: z.ZodString;
+    }, z.core.$strip>, z.ZodString, Record<never, never>, Record<never, never>>;
+    sync: import("@orpc/server").DecoratedProcedure<import("@orpc/server").MergedInitialContext<OperationContext & Record<never, never>, OperationContext, OperationContext>, import("@orpc/server").MergedCurrentContext<OperationContext, Record<never, never>>, z.ZodObject<{
+        project: z.ZodString;
     }, z.core.$strip>, z.ZodString, Record<never, never>, Record<never, never>>;
 };
 export declare const decisionOperations: {
@@ -168,6 +175,12 @@ export declare const taskOperations: {
         project: z.ZodString;
         question: z.ZodString;
         answer: z.ZodString;
+    }, z.core.$strip>, z.ZodString, Record<never, never>, Record<never, never>>;
+    add: import("@orpc/server").DecoratedProcedure<import("@orpc/server").MergedInitialContext<OperationContext & Record<never, never>, OperationContext, OperationContext>, import("@orpc/server").MergedCurrentContext<OperationContext, Record<never, never>>, z.ZodObject<{
+        project: z.ZodString;
+        to: z.ZodString;
+        title: z.ZodString;
+        description: z.ZodString;
     }, z.core.$strip>, z.ZodString, Record<never, never>, Record<never, never>>;
 };
 /** Every check of the project with how it does, its false alarms counted from Corrections. */

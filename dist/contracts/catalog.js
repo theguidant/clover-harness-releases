@@ -138,10 +138,13 @@ export const CriticalActionSet = z.strictObject({
  * `event` is the event the item's check is run on, without the project folder and the agent's name and session, which the
  * harness fills in. `files` are the files of the project it runs in, by their place in it, with their text: a check that
  * reads a commit or a folder keeps every file it needs here. `says` is a piece of what the check must say about the fault,
- * so a check that only fails to run, or finds something else, does not count as firing.
+ * so a check that only fails to run, or finds something else, does not count as firing. `shared` are the files of the
+ * harness's shared folder on the machine, for a check that reads one there, such as the user's rules for every project:
+ * the example gets a shared folder of its own, and the machine's stays as it is.
  */
 export const CheckExample = z.strictObject({
     event: z.looseObject({ moment: Moment }),
     files: ExampleFiles.default({}),
+    shared: ExampleFiles.optional(),
     says: z.string().min(1),
 });

@@ -61,6 +61,9 @@ function buildExampleProject(versionControl, dir, projectDir, example) {
         copyInto(dir, projectDir, record);
     }
     writeFiles(dir, example.files);
+    if (example.shared !== undefined) {
+        writeFiles(join(dir, EXAMPLE_SHARED), example.shared);
+    }
     versionControl.startRepository(dir, false);
 }
 /**
@@ -84,6 +87,8 @@ function buildProjectCopy(versionControl, dir, projectDir, example) {
     // Staged, as a commit sees them: a check that asks which files the project holds finds them all.
     versionControl.startRepository(dir, true);
 }
+/** The folder that stands for the harness's shared folder in an example's project, for an example that brings files of it. */
+const EXAMPLE_SHARED = ".example-shared";
 /** Runs an item's check on an event in the folder an example was built in, and judges what it said. */
 function judge(item, event, says, context, settings, today) {
     const checked = fitTo(event, NeutralEvent, `The event of the faulty example of ${item.name}`);
@@ -128,7 +133,11 @@ function proveCatalogItem(projectDir, item, context, today) {
     const asAProject = { ...context, harness: { ...context.harness, cliFile: keptProgram(sharedDir, version) } };
     return inExampleFolder((dir) => {
         buildExampleProject(context.wiring.versionControl, dir, projectDir, example);
-    }, (dir) => judge(item, { ...example.event, projectDir: dir, ...senderAt(example.event.moment, settings) }, example.says, asAProject, settings, today));
+    }, (dir) => {
+        const shared = example.shared === undefined ? {} : { sharedDir: join(dir, EXAMPLE_SHARED) };
+        const inThisFolder = { ...asAProject, harness: { ...asAProject.harness, ...shared } };
+        return judge(item, { ...example.event, projectDir: dir, ...senderAt(example.event.moment, settings) }, example.says, inThisFolder, settings, today);
+    });
 }
 /** The moments a project's check can be proved at, the one with the fewest parts to its event first. */
 const PROVED_AT = ["at-commit", "before-done", "on-finish", "after-edit"];

@@ -617,7 +617,7 @@
       "~orpc": {
         "errorMap": {},
         "meta": {
-          "description": "Add a proposed rule to the project's rules in AGENTS.md, and mark its decision accepted"
+          "description": "Add a proposed rule to the project's rules in AGENTS.md, or to your rules for every project and this project's copy, and mark its decision accepted"
         },
         "route": {
           "method": "POST"
@@ -629,6 +629,17 @@
         "errorMap": {},
         "meta": {
           "description": "Mark a proposed rule's decision rejected"
+        },
+        "route": {
+          "method": "POST"
+        }
+      }
+    },
+    "sync": {
+      "~orpc": {
+        "errorMap": {},
+        "meta": {
+          "description": "Add your rules for every project that this project lacks to its AGENTS.md, on your yes. A rule edited in this project stays as it is"
         },
         "route": {
           "method": "POST"
@@ -710,6 +721,17 @@
         "errorMap": {},
         "meta": {
           "description": "Answer a question on a task in the user's words"
+        },
+        "route": {
+          "method": "POST"
+        }
+      }
+    },
+    "add": {
+      "~orpc": {
+        "errorMap": {},
+        "meta": {
+          "description": "Add a task to another project on this machine, with that project's own harness, labelled with the project it came from"
         },
         "route": {
           "method": "POST"

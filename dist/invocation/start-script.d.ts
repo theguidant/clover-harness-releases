@@ -31,6 +31,8 @@ export declare const SAMPLE_AS_TYPED = "`sh .harness/harness.sh checks sample`";
 export declare const TRY_AS_TYPED = "`sh .harness/harness.sh checks try`";
 export declare const TAKE_CHECKS_AS_TYPED = "`sh .harness/harness.sh setup --change-checks`";
 export declare const SETUP_AS_TYPED = "`sh .harness/harness.sh setup`";
+/** The command that adds the user's rules for every project that this project lacks, as an agent types it (TASK-99). */
+export declare const RULES_SYNC_AS_TYPED = "`sh .harness/harness.sh rules sync`";
 /** The command that shows the setup mode, as a message names it. */
 export declare const SETUP_MODE_AS_TYPED = "`sh .harness/harness.sh setup-mode`";
 /** The checks report as a message names it, typed in the project's folder. */

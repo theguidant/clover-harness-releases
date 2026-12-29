@@ -167,7 +167,9 @@ export type CriticalActionSet = z.infer<typeof CriticalActionSet>;
  * `event` is the event the item's check is run on, without the project folder and the agent's name and session, which the
  * harness fills in. `files` are the files of the project it runs in, by their place in it, with their text: a check that
  * reads a commit or a folder keeps every file it needs here. `says` is a piece of what the check must say about the fault,
- * so a check that only fails to run, or finds something else, does not count as firing.
+ * so a check that only fails to run, or finds something else, does not count as firing. `shared` are the files of the
+ * harness's shared folder on the machine, for a check that reads one there, such as the user's rules for every project:
+ * the example gets a shared folder of its own, and the machine's stays as it is.
  */
 export declare const CheckExample: z.ZodObject<{
     event: z.ZodObject<{
@@ -185,6 +187,7 @@ export declare const CheckExample: z.ZodObject<{
         }>;
     }, z.core.$loose>;
     files: z.ZodDefault<z.ZodRecord<z.ZodString, z.ZodString>>;
+    shared: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodString>>;
     says: z.ZodString;
 }, z.core.$strict>;
 export type CheckExample = z.infer<typeof CheckExample>;

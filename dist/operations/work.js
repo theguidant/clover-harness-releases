@@ -12,9 +12,12 @@ import { ChecksRead, OpenQuestion, PrintedCommit, Run, RulesText, TaskHead, Work
 import { commitsOf } from "../version-control/commits.js";
 import { checksCalledWrong, correctionLines, noteFalseAlarm, objectionsTo } from "../work-state/corrections.js";
 import { acceptRule, rejectRule, RuleProposal, ruleProposals } from "../work-state/rule-proposals.js";
+import { acceptForEveryProject, RuleScope, syncRules } from "../work-state/every-project-rules.js";
 import { answerQuestion, openQuestions } from "../work-state/questions.js";
 import { answerTaskQuestion } from "../work-state/task-questions.js";
 import { finishUserTask, openUserTasks } from "../work-state/user-tasks.js";
+import { addTaskElsewhere } from "../work-state/task-elsewhere.js";
+import { runProgram } from "../tools/run.js";
 import { workOf } from "../work-state/work.js";
 import { changing, Project, reading } from "./context.js";
 /** The program of the tool the project keeps its work in, such as Backlog.md. */
@@ -67,14 +70,21 @@ export const ruleOperations = {
         .handler(({ input, context }) => ruleProposals(context.wiring.workState, input.project)),
     accept: changing
         .output(z.string())
-        .meta({ description: `Add a proposed rule to the project's rules in ${RULES_FILE}, and mark its decision accepted` })
-        .input(Decision)
-        .handler(({ input, context }) => acceptRule(context.wiring.workState, workProgram(context), input.project, input.decision)),
+        .meta({ description: `Add a proposed rule to the project's rules in ${RULES_FILE}, or to your rules for every project and this project's copy, and mark its decision accepted` })
+        .input(Decision.extend({ for: RuleScope.default("project").describe("project: this project alone. every-project: your rules for every project, which other projects take at a sync") }))
+        .handler(({ input, context }) => input.for === "project"
+        ? acceptRule(context.wiring.workState, workProgram(context), input.project, input.decision)
+        : acceptForEveryProject(context.wiring.workState, workProgram(context), input.project, input.decision, context.harness.sharedDir)),
     reject: changing
         .output(z.string())
         .meta({ description: "Mark a proposed rule's decision rejected" })
         .input(Decision)
         .handler(({ input, context }) => rejectRule(context.wiring.workState, workProgram(context), input.project, input.decision)),
+    sync: changing
+        .output(z.string())
+        .meta({ description: `Add your rules for every project that this project lacks to its ${RULES_FILE}, on your yes. A rule edited in this project stays as it is` })
+        .input(Project)
+        .handler(({ input, context }) => syncRules(context.harness.sharedDir, input.project)),
 };
 /** The operation that gives a question one answer. */
 function answering(answer, description) {
@@ -126,6 +136,15 @@ export const taskOperations = {
         const author = userOf(input.project, context);
         return answerTaskQuestion(context.wiring.workState, workProgram(context), input.project, { question: input.question, answer: input.answer, author });
     }),
+    add: changing
+        .output(z.string())
+        .meta({ description: "Add a task to another project on this machine, with that project's own harness, labelled with the project it came from" })
+        .input(Project.extend({
+        to: z.string().min(1).describe("The other project: its name, as the projects on this machine list it, or its folder"),
+        title: oneLine.describe("The task's title"),
+        description: z.string().trim().min(1).describe("Why it is needed, and where it was found"),
+    }))
+        .handler(({ input, context }) => addTaskElsewhere({ sharedDir: context.harness.sharedDir, projectDir: input.project }, input, context.wiring.workState, runProgram, context.env)),
 };
 /** Every check of the project with how it does, its false alarms counted from Corrections. */
 export function checksOf(projectDir, { wiring }) {

@@ -1,6 +1,6 @@
 {
   "name": "clover-harness",
-  "version": "0.40.0",
+  "version": "0.41.0",
   "description": "Company layer of Clover Harness: the catalog, the setup command and the hook entry.",
   "private": true,
   "type": "module",

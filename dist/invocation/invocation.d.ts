@@ -74,6 +74,7 @@ export declare const RULES_COMMAND = "rules";
 export declare const PROPOSALS_WORD = "proposals";
 export declare const ACCEPT_WORD = "accept";
 export declare const REJECT_WORD = "reject";
+export declare const SYNC_WORD = "sync";
 /** The command that lists the questions waiting for the user; its answers are the words above and the one that puts a question off. */
 export declare const DECISIONS_COMMAND = "decisions";
 export declare const OPEN_WORD = "open";
@@ -87,7 +88,7 @@ export declare const ANSWER_WORD = "answer";
 export declare const SERVE_COMMAND = "serve";
 /** The command that serves the dashboard too and opens it. */
 export declare const DASHBOARD_COMMAND = "dashboard";
-/** The command that puts the dashboard's app among the user's applications and opens it. */
+/** The command that puts the dashboard's app in /Applications and opens it. */
 export declare const APP_COMMAND = "app";
 /** The word after the person's own command that puts the newest release on the machine and in every project on it; also the command that runs setup in every project. */
 export declare const UPDATE_WORD = "update";

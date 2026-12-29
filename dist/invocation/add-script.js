@@ -64,7 +64,7 @@ export function harnessCommand(releases, place) {
             `  ${COMMAND_NAME} ${ADD_WORD}        adds the newest release of Clover Harness to the project in this folder`,
             `  ${COMMAND_NAME} ${UPDATE_WORD}     puts the newest release on this machine, for the dashboard and the app, and in every project on it`,
             `  ${COMMAND_NAME} ${DASHBOARD_COMMAND}  opens the dashboard of every project in the browser`,
-            `  ${COMMAND_NAME} ${APP_COMMAND}        puts the dashboard among your applications and opens it`,
+            `  ${COMMAND_NAME} ${APP_COMMAND}        puts the dashboard's app in /Applications and opens it`,
         ].map((line) => sayToStderr(line)))),
         "    exit 2",
         "    ;;",

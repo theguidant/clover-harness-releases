@@ -16,7 +16,7 @@ import { COMMITS_SHOWN } from "../version-control/commits.js";
 import { RULES_FILE } from "../conditions/rules-file.js";
 import { runHook } from "../hooks/entry.js";
 import { runGitCheck, runReady, runUnreached } from "../hooks/git-entry.js";
-import { ACCEPT_WORD, DECISIONS_COMMAND, DEFER_WORD, ANSWER_WORD, DONE_WORD, OPEN_WORD, ADD_WORD, AGENT_OPTION, CHECK_COMMAND, CHECK_UNREACHED_COMMAND, HOME_OPTION, CHECKS_COMMAND, COMMITS_COMMAND, DOC_WORD, GIT_HOOK_COMMAND, HOOK_COMMAND, HOSTS_COMMAND, JSON_OPTION, MCP_COMMAND, OPENAPI_COMMAND, MOMENT_OPTION, PROJECT_OPTION, PROJECTS_COMMAND, UPDATE_WORD, PROPOSALS_WORD, READY_COMMAND, REJECT_WORD, RELEASES_COMMAND, REPORT_WORD, RULES_COMMAND, RUNS_WORD, APP_COMMAND, DASHBOARD_COMMAND, DEFAULTS_OPTION, SERVE_COMMAND, SESSION_OPTION, AWAY_COMMAND, LOGS_COMMAND, SIDE_COMMAND, PROGRESS_COMMAND, SESSIONS_COMMAND, SETUP_COMMAND, STOP_COMMAND, TEXT_WORD, TASKS_COMMAND, TOOL_COMMAND, TRANSCRIPT_WORD, WORK_COMMAND, WRONG_WORD, BEFORE_DONE_WORD, DISPUTE_WORD, SAMPLE_WORD, SETTLE_WORD, TRY_WORD, } from "../invocation/invocation.js";
+import { ACCEPT_WORD, DECISIONS_COMMAND, DEFER_WORD, ANSWER_WORD, DONE_WORD, OPEN_WORD, ADD_WORD, SYNC_WORD, AGENT_OPTION, CHECK_COMMAND, CHECK_UNREACHED_COMMAND, HOME_OPTION, CHECKS_COMMAND, COMMITS_COMMAND, DOC_WORD, GIT_HOOK_COMMAND, HOOK_COMMAND, HOSTS_COMMAND, JSON_OPTION, MCP_COMMAND, OPENAPI_COMMAND, MOMENT_OPTION, PROJECT_OPTION, PROJECTS_COMMAND, UPDATE_WORD, PROPOSALS_WORD, READY_COMMAND, REJECT_WORD, RELEASES_COMMAND, REPORT_WORD, RULES_COMMAND, RUNS_WORD, APP_COMMAND, DASHBOARD_COMMAND, DEFAULTS_OPTION, SERVE_COMMAND, SESSION_OPTION, AWAY_COMMAND, LOGS_COMMAND, SIDE_COMMAND, PROGRESS_COMMAND, SESSIONS_COMMAND, SETUP_COMMAND, STOP_COMMAND, TEXT_WORD, TASKS_COMMAND, TOOL_COMMAND, TRANSCRIPT_WORD, WORK_COMMAND, WRONG_WORD, BEFORE_DONE_WORD, DISPUTE_WORD, SAMPLE_WORD, SETTLE_WORD, TRY_WORD, } from "../invocation/invocation.js";
 import { endingOf, runProgram, withNodeFirst } from "../tools/run.js";
 import { earlierSessions } from "../hosts/conversations.js";
 import { agentNameIn, ownersIn } from "../hosts/owners.js";
@@ -30,7 +30,8 @@ import { projectAround } from "../lock/project-folder.js";
 import { runnerProblems } from "../verify/verify.js";
 import { wasBlocked } from "../state/blocked-finishes.js";
 import { noteStopping } from "../state/stopping.js";
-import { openApp } from "../dashboard/app.js";
+import { APPLICATIONS_DIR, openApp } from "../dashboard/app.js";
+import { RuleScope } from "../work-state/every-project-rules.js";
 import { openInBrowser, runInPlace, servingAt, serveDashboard, successorOf } from "../dashboard/dashboard.js";
 import { API_HOST, API_PORT, API_PREFIX, apiDocument, DOCUMENT_PATH, portOf, serveApi } from "../http/http.js";
 import { mcpServer } from "../mcp/mcp.js";
@@ -582,7 +583,10 @@ const commands = {
         }),
         [ACCEPT_WORD]: command
             .meta({ description: `add a proposed rule to the project's rules in ${RULES_FILE}, and mark its decision accepted` })
-            .input(Where.extend({ decision: positional("the decision that proposes the rule") }))
+            .input(Where.extend({
+            decision: positional("the decision that proposes the rule"),
+            for: RuleScope.default("project").describe("every-project puts it in your rules for every project too, which other projects take at a sync"),
+        }))
             .handler(async ({ input, context }) => {
             printLine(context, await operationsOf(context).rules.accept(inProject(context.io, input)));
         }),
@@ -591,6 +595,12 @@ const commands = {
             .input(Where.extend({ decision: positional("the decision that proposes the rule") }))
             .handler(async ({ input, context }) => {
             printLine(context, await operationsOf(context).rules.reject(inProject(context.io, input)));
+        }),
+        [SYNC_WORD]: command
+            .meta({ description: `add your rules for every project that this project lacks to its ${RULES_FILE}, on your yes` })
+            .input(Where)
+            .handler(async ({ input, context }) => {
+            printLine(context, await operationsOf(context).rules.sync(inProject(context.io, input)));
         }),
     },
     [DECISIONS_COMMAND]: {
@@ -622,6 +632,16 @@ const commands = {
             .input(Where.extend({ question: positional("the question, such as TASK-12#2"), answer: positional("what the user answered") }))
             .handler(async ({ input, context }) => {
             printLine(context, await operationsOf(context).tasks.answer(inProject(context.io, input)));
+        }),
+        [ADD_WORD]: command
+            .meta({ description: "add a task to another project on this machine, with that project's own harness" })
+            .input(Where.extend({
+            title: positional("the task's title"),
+            to: z.string().min(1).describe("the other project: its name, as the projects on this machine list it, or its folder"),
+            description: z.string().min(1).describe("why it is needed, and where it was found"),
+        }))
+            .handler(async ({ input, context }) => {
+            printLine(context, await operationsOf(context).tasks.add(inProject(context.io, input)));
         }),
     },
     [CHECKS_COMMAND]: {
@@ -745,11 +765,11 @@ const commands = {
         }
     }),
     [APP_COMMAND]: command
-        .meta({ description: "put the dashboard's app among your applications and open it (macOS)" })
+        .meta({ description: "put the dashboard's app in /Applications and open it (macOS)" })
         .handler(({ context }) => {
         const { io } = context;
         const { packageDir, homeDir } = io.harness();
-        const app = openApp({ packageDir, homeDir, platform: process.platform }, runProgram, io.env);
+        const app = openApp({ packageDir, homeDir, applicationsDir: APPLICATIONS_DIR, platform: process.platform }, runProgram, io.env);
         printLine(context, `The app is at ${app}.`);
     }),
     [OPENAPI_COMMAND]: command

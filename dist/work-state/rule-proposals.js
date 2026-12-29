@@ -43,15 +43,19 @@ function numbered(rule, number) {
         .join("\n");
 }
 /**
- * The rules file with the rule added as the last of the project's own rules, numbered after them. The heading is added
- * at the end of the file when the project has no rules of its own yet. Nothing else in the file changes.
+ * The rules file with the rule added as the last rule under a heading, numbered after the others there. When the file has
+ * no such heading yet, it is added before the heading named next, or at the end of the file. Nothing else changes.
  */
-export function withProjectRule(text, rule) {
+export function withRuleUnder(text, headingLine, rule, nextHeading) {
     const lines = text.split("\n");
-    const heading = lines.indexOf(PROJECT_RULES_HEADING);
+    const heading = lines.indexOf(headingLine);
+    const nextAt = nextHeading === undefined ? -1 : lines.indexOf(nextHeading);
+    if (heading === -1 && nextAt !== -1) {
+        return [...lines.slice(0, nextAt), headingLine, "", numbered(rule, 1), "", ...lines.slice(nextAt)].join("\n");
+    }
     if (heading === -1) {
         const before = text === "" ? "" : text.endsWith("\n") ? "\n" : "\n\n";
-        return `${text}${before}${PROJECT_RULES_HEADING}\n\n${numbered(rule, 1)}\n`;
+        return `${text}${before}${headingLine}\n\n${numbered(rule, 1)}\n`;
     }
     const next = lines.findIndex((line, index) => index > heading && (line.startsWith("## ") || line.startsWith("<!-- ")));
     const end = next === -1 ? lines.length : next;
@@ -62,8 +66,10 @@ export function withProjectRule(text, rule) {
     const added = lastFilled === -1 ? ["", numbered(rule, count + 1)] : [numbered(rule, count + 1)];
     return [...lines.slice(0, at), ...added, ...lines.slice(at)].join("\n");
 }
+/** The rules file with the rule added as the last of the project's own rules, numbered after them. */
+export const withProjectRule = (text, rule) => withRuleUnder(text, PROJECT_RULES_HEADING, rule);
 /** The proposal with this number, or an error that lists the ones there are. */
-function proposalOf(workState, projectDir, id) {
+export function proposalOf(workState, projectDir, id) {
     const proposals = ruleProposals(workState, projectDir);
     const found = proposals.find((proposal) => proposal.id === id);
     if (found === undefined) {

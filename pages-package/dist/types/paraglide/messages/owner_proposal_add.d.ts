@@ -5,7 +5,7 @@ export type Owner_Proposal_AddInputs = {};
 /**
 * | output |
 * | --- |
-* | "Add to AGENTS.md" |
+* | "Add to this project" |
 *
 * @param {Owner_Proposal_AddInputs} inputs
 * @param {{ locale?: "en" }} options

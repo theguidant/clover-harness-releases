@@ -239,6 +239,7 @@ export function backlogMd(run = runProgram, env = process.env, nodeFile = proces
         },
         taskLabels: taskLabelsIn,
         addLabelArgs: (task, label) => ["task", "edit", task, "--add-label", label],
+        createTaskArgs: (title, description, labels) => ["task", "create", title, "--description", description, ...labels.flatMap((label) => ["--label", label])],
         statusChangeOf(args) {
             const [noun, verb, task, ...rest] = args;
             const setsStatus = rest.some((arg) => STATUS_OPTIONS.includes(arg) || arg.startsWith(`${LONG_STATUS}=`));
