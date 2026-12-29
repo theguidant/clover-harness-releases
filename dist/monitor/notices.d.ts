@@ -3,6 +3,7 @@ import type { Wiring } from "../wiring.js";
 /** Something to tell the person. The key stays the same for as long as it is the same news. */
 export declare const News: z.ZodObject<{
     key: z.ZodString;
+    item: z.ZodString;
     title: z.ZodString;
     text: z.ZodString;
 }, z.core.$strip>;

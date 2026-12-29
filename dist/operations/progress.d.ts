@@ -259,6 +259,7 @@ export declare const notificationOperations: {
         project: z.ZodString;
     }, z.core.$strip>, z.ZodArray<z.ZodObject<{
         key: z.ZodString;
+        item: z.ZodString;
         title: z.ZodString;
         text: z.ZodString;
     }, z.core.$strip>>, Record<never, never>, Record<never, never>>;

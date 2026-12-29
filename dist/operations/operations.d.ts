@@ -732,6 +732,7 @@ export declare const operations: {
             project: import("zod").ZodString;
         }, import("zod/v4/core").$strip>, import("zod").ZodArray<import("zod").ZodObject<{
             key: import("zod").ZodString;
+            item: import("zod").ZodString;
             title: import("zod").ZodString;
             text: import("zod").ZodString;
         }, import("zod/v4/core").$strip>>, Record<never, never>, Record<never, never>>;
