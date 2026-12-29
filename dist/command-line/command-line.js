@@ -32,7 +32,7 @@ import { wasBlocked } from "../state/blocked-finishes.js";
 import { noteStopping } from "../state/stopping.js";
 import { APPLICATIONS_DIR, openApp } from "../dashboard/app.js";
 import { RuleScope } from "../work-state/every-project-rules.js";
-import { openInBrowser, runInPlace, servingAt, serveDashboard, successorOf } from "../dashboard/dashboard.js";
+import { openInBrowser, replaceProcess, runInPlace, servingAt, serveDashboard, successorOf } from "../dashboard/dashboard.js";
 import { API_HOST, API_PORT, API_PREFIX, apiDocument, DOCUMENT_PATH, portOf, serveApi } from "../http/http.js";
 import { mcpServer } from "../mcp/mcp.js";
 import { failureText } from "../operations/context.js";
@@ -731,7 +731,7 @@ const commands = {
         const startedByPerson = io.ask !== undefined || input.by === "user";
         const handOver = async (to, open) => {
             const args = [DASHBOARD_COMMAND, "--port", String(input.port), "--open", String(open), "--by", startedByPerson ? "user" : "agent"];
-            context.ending.code = await runInPlace(to, args, io.env);
+            context.ending.code = await runInPlace(to, args, io.env, replaceProcess);
         };
         const newest = successorOf(harness, io.env);
         if (newest !== undefined) {
@@ -766,10 +766,10 @@ const commands = {
     }),
     [APP_COMMAND]: command
         .meta({ description: "put the dashboard's app in /Applications and open it (macOS)" })
-        .handler(({ context }) => {
+        .handler(async ({ context }) => {
         const { io } = context;
         const { packageDir, homeDir } = io.harness();
-        const app = openApp({ packageDir, homeDir, applicationsDir: APPLICATIONS_DIR, platform: process.platform }, runProgram, io.env);
+        const app = await openApp({ packageDir, homeDir, applicationsDir: APPLICATIONS_DIR, platform: process.platform }, runProgram, io.env);
         printLine(context, `The app is at ${app}.`);
     }),
     [OPENAPI_COMMAND]: command

@@ -63,8 +63,27 @@ export function successorOf(harness, env) {
 }
 /** The signals that end a server: a person's Ctrl+C, and the app or the system that stops it. */
 const ENDINGS = ["SIGINT", "SIGTERM", "SIGHUP"];
-/** Runs another version in the place of this program: it has this one's input and output, ends when this one is told to, and gives its exit code. */
-export function runInPlace({ node, program }, args, env) {
+/** This system's way to hand a process to another program, when it has one. */
+export const replaceProcess = process.execve?.bind(process);
+/** Waits until what was written to a stream has gone out. Writes to a pipe are not made at once on macOS. */
+function written(stream) {
+    return new Promise((done) => {
+        stream.write("", () => {
+            done();
+        });
+    });
+}
+/**
+ * Runs another version in the place of this program. Where the system can, it takes over this very process, so no chain
+ * of earlier versions waits behind it, and macOS still holds the app or the terminal that started it as the one whose
+ * folder access it has. Elsewhere it runs as a child that has this one's input and output, ends when this one is told
+ * to, and gives its exit code.
+ */
+export async function runInPlace({ node, program }, args, env, replace) {
+    if (replace !== undefined) {
+        await Promise.all([written(process.stdout), written(process.stderr)]);
+        replace(node, [node, program, ...args], env);
+    }
     return new Promise((ended, failed) => {
         const running = spawn(node, [program, ...args], { env, stdio: "inherit" });
         const endings = ENDINGS.map((signal) => ({ signal, pass: () => running.kill(signal) }));

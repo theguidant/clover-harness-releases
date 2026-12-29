@@ -14,7 +14,8 @@ export interface AppPlace {
 }
 /**
  * Puts the app of this version in the Applications folder Finder shows, in the place of an earlier one, takes away the copy
- * an earlier version put in the home's own Applications folder, and opens it. Gives where it is. It comes with a release
+ * an earlier version put in the home's own Applications folder, and opens it. Gives where it is. A copy that runs, from
+ * either place, quits first and stops the server it started, so the new one starts its own. It comes with a release
  * that git fetched, so macOS does not hold it as a download from the internet.
  */
-export declare function openApp({ packageDir, homeDir, applicationsDir, platform }: AppPlace, run: RunProgram, env: Readonly<Record<string, string>>): string;
+export declare function openApp({ packageDir, homeDir, applicationsDir, platform }: AppPlace, run: RunProgram, env: Readonly<Record<string, string>>): Promise<string>;
