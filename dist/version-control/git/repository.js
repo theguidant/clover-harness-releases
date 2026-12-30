@@ -151,9 +151,15 @@ export const gitRepository = (projectDir) => {
     };
 };
 /** Makes an empty folder a repository, with every file in it staged when `staged` is set: for a check's example. */
-export function startRepositoryIn(dir, staged) {
+/** Who commits in an example's repository: nobody, at an address that reaches no one (RFC 2606). The commit is the harness's scratch and never leaves the folder, so it is not signed. */
+const EXAMPLE_COMMITTER = ["-c", "user.name=Clover Harness", "-c", "user.email=examples@clover-harness.invalid", "-c", "commit.gpgsign=false"];
+export function startRepositoryIn(dir, files) {
     must(gitIn(dir, ["init", "--quiet"]), "start a repository for the example");
-    if (staged) {
+    if (files === "committed") {
         must(gitIn(dir, ["add", "--all"]), "stage the files of the example's project");
+        must(gitIn(dir, [...EXAMPLE_COMMITTER, "commit", "--quiet", "--allow-empty", "--message", "The project as it is"]), "commit the files of the example's project");
     }
+}
+export function stageIn(dir, files) {
+    must(gitIn(dir, ["add", "--", ...files]), "stage the example's files");
 }

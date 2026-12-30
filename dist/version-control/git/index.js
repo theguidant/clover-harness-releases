@@ -1,6 +1,6 @@
 import { changedFiles, committedTextIn, ignoredFoldersIn, projectFilesIn, uncommittedCountIn } from "./changed.js";
 import { commitsIn, filesOf, heldAt, linesOf, recentCommitsIn } from "./commits.js";
-import { addWorkFolderIn, gitRepository, mainFolderOf, otherWorkFoldersIn, historyFoldersIn, ownHead, remoteUrlIn, startRepositoryIn, userNameIn, withoutPointing } from "./repository.js";
+import { addWorkFolderIn, gitRepository, mainFolderOf, otherWorkFoldersIn, historyFoldersIn, ownHead, remoteUrlIn, stageIn, startRepositoryIn, userNameIn, withoutPointing } from "./repository.js";
 import { forEveryFolder, indexedFile, indexNamedIn, stagedFiles } from "./staged.js";
 /** git, as the project's version control. */
 export const git = {
@@ -30,4 +30,5 @@ export const git = {
     historyFolders: historyFoldersIn,
     ownCommit: ownHead,
     startRepository: startRepositoryIn,
+    stage: stageIn,
 };

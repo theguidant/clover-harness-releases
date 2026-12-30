@@ -88,6 +88,11 @@ export interface VersionControl {
     historyFolders(projectDir: string): string[];
     /** The commit a folder stands on when it is a repository of its own, such as a clone. */
     ownCommit(dir: string): string | undefined;
-    /** Makes an empty folder a repository, with its files staged when `staged` is set: for a check's example. */
-    startRepository(dir: string, staged: boolean): void;
+    /**
+     * Makes a folder a repository for a check's example: with its files left out, or committed, so that what is written
+     * into it afterwards is the change, as a commit sees it.
+     */
+    startRepository(dir: string, files: "left-out" | "committed"): void;
+    /** Stages these files of a repository, as an agent's change about to be committed. */
+    stage(dir: string, files: readonly string[]): void;
 }

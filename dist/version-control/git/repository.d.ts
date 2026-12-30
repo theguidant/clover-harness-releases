@@ -46,6 +46,6 @@ export declare function ownHead(dir: string): string | undefined;
  * or over one that git refuses to read.
  */
 export declare const gitRepository: Condition;
-/** Makes an empty folder a repository, with every file in it staged when `staged` is set: for a check's example. */
-export declare function startRepositoryIn(dir: string, staged: boolean): void;
+export declare function startRepositoryIn(dir: string, files: "left-out" | "committed"): void;
+export declare function stageIn(dir: string, files: readonly string[]): void;
 export {};

@@ -64,7 +64,7 @@ function buildExampleProject(versionControl, dir, projectDir, example) {
     if (example.shared !== undefined) {
         writeFiles(join(dir, EXAMPLE_SHARED), example.shared);
     }
-    versionControl.startRepository(dir, false);
+    versionControl.startRepository(dir, "left-out");
 }
 /**
  * Makes the project a project's own check runs in on its example: a copy of the project's files as they are now, those
@@ -83,9 +83,12 @@ function buildProjectCopy(versionControl, dir, projectDir, example) {
         mkdirSync(dirname(join(dir, folder)), { recursive: true });
         symlinkSync(join(projectDir, folder), join(dir, folder));
     }
+    // The project as it is is committed, and the example's files are the change, staged, as a commit sees them: a check that
+    // asks which files the project holds finds them all, and one that asks what changed, such as vitest --changed, finds
+    // only the example. With everything uncommitted it ran the whole test suite for each check (TASK-132).
+    versionControl.startRepository(dir, "committed");
     writeFiles(dir, example.files);
-    // Staged, as a commit sees them: a check that asks which files the project holds finds them all.
-    versionControl.startRepository(dir, true);
+    versionControl.stage(dir, Object.keys(example.files));
 }
 /** The folder that stands for the harness's shared folder in an example's project, for an example that brings files of it. */
 const EXAMPLE_SHARED = ".example-shared";
