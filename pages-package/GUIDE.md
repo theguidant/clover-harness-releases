@@ -115,6 +115,7 @@ GET /api/needs/list?project=/path/of/the/project
 | `user-task` | A task only the user can do | `tasks.done`, with an optional `note` |
 | `rule` | A rule an agent proposed | `rules.accept` with `for: "project"` or `for: "every-project"`, or `rules.reject` |
 | `report` | A refusal an agent called wrong. `text` is its reason | `checks.settle` with `as: "wrong"` or `as: "right"` |
+| `checks-change` | A change an agent made to the checks file. `title` names each check and how it changed, `text` is the agent's reason; `checks.change` gives each changed field | `checks.accept` or `checks.reject` with `change`. Accept works only for a person |
 
 `projects.list` gives the projects; ask only for those with `present: true`. To open an item from your own list, show the pages with `place` set to `now` and that project. The item stands at the top with its buttons.
 

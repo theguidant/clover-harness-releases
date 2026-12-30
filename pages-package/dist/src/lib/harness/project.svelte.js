@@ -16,6 +16,7 @@ export class Project {
     #proposals = this.#record(["work"], () => this.#harness.rules.proposals({ project: this.dir }), (reason) => m.brief_proposals_failed({ reason }));
     #runs = this.#record(["checks"], () => this.#harness.checks.runs({ project: this.dir }), (said) => m.server_read_failed_check_log({ said }), CHECKS_REST_MS);
     #checks = this.#record(["checks", "work", "setup"], () => this.#harness.checks.report({ project: this.dir }), (said) => m.server_read_failed_checks({ said }), CHECKS_REST_MS);
+    #checksChange = this.#record(["setup", "activity"], () => this.#harness.checks.change({ project: this.dir }), (said) => m.server_read_failed_checks_change({ said }));
     #commits = this.#record(["commits"], () => this.#harness.commits.list({ project: this.dir }), (said) => m.server_read_failed_commits({ said }));
     #rules = this.#record(["setup"], () => this.#harness.rules.text({ project: this.dir }), (said) => m.server_read_failed_rules({ said }));
     #sessions = this.#record(["activity"], () => this.#harness.sessions.list({ project: this.dir }), (said) => m.server_read_failed_sessions({ said }));
@@ -48,6 +49,7 @@ export class Project {
             taskQuestions: work?.taskQuestions ?? [],
             userTasks: tasks.filter(({ id }) => work?.userTasks?.includes(id)),
             proposals: this.#proposals.value ?? [],
+            checksChange: this.#checksChange.value ?? null,
             corrections: work?.corrections ?? [],
             commits: this.#commits.value ?? [],
             sessions: this.#sessions.value ?? [],

@@ -5,6 +5,7 @@
   import { sessionWithId } from "../../rules/derive.js";
   import BlockedRow from "./blocked-row.svelte";
   import CheckNeedRow from "./check-need-row.svelte";
+  import ChecksChangeRow from "./checks-change-row.svelte";
   import QuestionRow from "./question-row.svelte";
   import ReportRow from "./report-row.svelte";
   import RuleRow from "./rule-row.svelte";
@@ -33,6 +34,8 @@
   <UserTaskRow task={need.task} />
 {:else if need.kind === "rule"}
   <RuleRow proposal={need.proposal} />
-{:else}
+{:else if need.kind === "report"}
   <ReportRow report={need.report} />
+{:else}
+  <ChecksChangeRow change={need.change} />
 {/if}

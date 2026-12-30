@@ -1,7 +1,7 @@
 import { HARNESS_DIR, WRITTEN_BY } from "../files/project-files.js";
 import { SHARED_FOLDER_VARIABLE } from "../files/shared-folder.js";
 import { FETCH, fetchLines } from "./fetch.js";
-import { BEFORE_DONE_WORD, CHECKS_COMMAND, CHECKS_OPTION, DONE_WORD, INSTALL_COMMAND, REPORT_WORD, RULES_COMMAND, SAMPLE_WORD, sayToStderr, SETUP_COMMAND, shellWord, SYNC_WORD, TASKS_COMMAND, TRY_WORD } from "./invocation.js";
+import { BEFORE_DONE_WORD, CHECKS_COMMAND, PROPOSE_WORD, DONE_WORD, INSTALL_COMMAND, REPORT_WORD, RULES_COMMAND, SAMPLE_WORD, sayToStderr, SETUP_COMMAND, shellWord, SYNC_WORD, TASKS_COMMAND, TRY_WORD } from "./invocation.js";
 import { inScript, notThere } from "./place.js";
 export function indented(lines) {
     return lines.map((line) => `  ${line}`);
@@ -32,7 +32,8 @@ export const startCommand = `sh ${shellWord(START_SCRIPT)}`;
 /** How a checks file is printed for a project, how the one it has is tried, and how the user takes it in, as they are typed. */
 export const SAMPLE_AS_TYPED = `\`sh ${START_SCRIPT} ${CHECKS_COMMAND} ${SAMPLE_WORD}\``;
 export const TRY_AS_TYPED = `\`sh ${START_SCRIPT} ${CHECKS_COMMAND} ${TRY_WORD}\``;
-export const TAKE_CHECKS_AS_TYPED = `\`sh ${START_SCRIPT} ${SETUP_COMMAND} --${CHECKS_OPTION}\``;
+/** How an agent says why it changed the checks file, for the user who accepts the change on the dashboard (TASK-131). */
+export const PROPOSE_AS_TYPED = `\`sh ${START_SCRIPT} ${CHECKS_COMMAND} ${PROPOSE_WORD} "<why>"\``;
 export const SETUP_AS_TYPED = `\`sh ${START_SCRIPT} ${SETUP_COMMAND}\``;
 /** The command that adds the user's rules for every project that this project lacks, as an agent types it (TASK-99). */
 export const RULES_SYNC_AS_TYPED = `\`sh ${START_SCRIPT} ${RULES_COMMAND} ${SYNC_WORD}\``;

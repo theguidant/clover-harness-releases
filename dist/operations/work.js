@@ -8,7 +8,9 @@ import { sampleFor, TriedCheck, tryChecks } from "../project-checks/try-checks.j
 import { requireLock } from "../lock/lock.js";
 import { openReport, reportRefusal, settleReport } from "../log/reported-refusals.js";
 import { runsIn } from "../log/runs.js";
-import { ChecksRead, OpenQuestion, PrintedCommit, Run, RulesText, TaskHead, Work, WorkDocument } from "../printed.js";
+import { loadCatalog } from "../catalog/catalog.js";
+import { changeSettled, changeShown, declineChange, proposeChange, waitingChange } from "../project-checks/checks-change.js";
+import { ChecksChange, ChecksRead, OpenQuestion, PrintedCommit, Run, RulesText, TaskHead, Work, WorkDocument } from "../printed.js";
 import { commitsOf } from "../version-control/commits.js";
 import { checksCalledWrong, correctionLines, noteFalseAlarm, objectionsTo } from "../work-state/corrections.js";
 import { acceptRule, rejectRule, RuleProposal, ruleProposals } from "../work-state/rule-proposals.js";
@@ -20,6 +22,7 @@ import { addTaskElsewhere } from "../work-state/task-elsewhere.js";
 import { runProgram } from "../tools/run.js";
 import { workOf } from "../work-state/work.js";
 import { changing, Project, reading } from "./context.js";
+import { runSetup } from "./setup.js";
 /** The program of the tool the project keeps its work in, such as Backlog.md. */
 function workProgram({ harness, wiring }) {
     return wiring.toolSource(harness.sharedDir).programOf(wiring.workState.tool);
@@ -209,6 +212,37 @@ export const checkOperations = {
         .handler(({ input, context: { wiring, env } }) => {
         const { id } = reportRefusal(input.project, input.check, input.reason, agentIn(wiring.agents, env)?.session ?? null);
         return `Reported as ${id}. The user sees it on the dashboard and says whether the check was wrong. Until then the refusal stands: go on another way, or ask the user.`;
+    }),
+    change: reading
+        .output(ChecksChange.nullable())
+        .meta({ description: "The change to the project's checks file that waits for the user to accept or decline, check by check, with why the agent made it. Nothing when none waits" })
+        .input(Project)
+        .handler(({ input, context: { harness } }) => waitingChange(input.project, loadCatalog(harness.catalogDir))),
+    propose: changing
+        .output(z.string())
+        .meta({ description: "For an agent that changed the checks file: say why, for the user who accepts or declines it on the dashboard" })
+        .input(Project.extend({ why: oneLine.describe("Why the checks file changed, in one sentence the user can judge") }))
+        .handler(({ input, context: { harness, wiring, env } }) => {
+        const change = proposeChange(input.project, loadCatalog(harness.catalogDir), input.why, agentIn(wiring.agents, env)?.session ?? null);
+        return `Noted as ${change.id}. The user sees the change on the dashboard, under For you, and accepts or declines it there. Until then each commit is refused: tell the user it waits for them on the dashboard, and make no task for it.`;
+    }),
+    accept: changing
+        .output(z.string())
+        .meta({ description: "The user takes in the change to the checks file they were shown. An agent cannot accept a change (decision-96)" })
+        .input(Project.extend({ change: z.string().min(1).describe("The change's name, such as c-1a2b3c4d5e6f, as checks.change gives it") }))
+        .handler(({ input, context }) => {
+        const shown = changeShown(input.project, loadCatalog(context.harness.catalogDir), input.change);
+        runSetup({ project: input.project, changeChecks: true }, context);
+        changeSettled(input.project);
+        return `Took in the change to the checks: ${shown.checks.map(({ name, change }) => `${change} ${name}`).join(", ")}.`;
+    }),
+    reject: changing
+        .output(z.string())
+        .meta({ description: "The user declines the change to the checks file they were shown: the file goes back to the checks setup took in" })
+        .input(Project.extend({ change: z.string().min(1).describe("The change's name, such as c-1a2b3c4d5e6f, as checks.change gives it") }))
+        .handler(({ input, context: { harness, wiring } }) => {
+        declineChange(input.project, loadCatalog(harness.catalogDir), input.change, wiring.versionControl);
+        return "Declined. The checks file holds the checks setup took in again.";
     }),
     settle: changing
         .output(z.string())

@@ -39,6 +39,9 @@ export declare const WRONG_WORD = "wrong";
 /** The word by which an agent reports a refusal it holds for wrong, and the one that answers such a report. */
 export declare const DISPUTE_WORD = "dispute";
 export declare const SETTLE_WORD = "settle";
+/** The words of the checks command for a change to the checks file: the one that waits, and why an agent made it. Accept and reject come below. */
+export declare const CHANGE_WORD = "change";
+export declare const PROPOSE_WORD = "propose";
 /** The word of the checks command that prints a checks file for a project, and the one that tries the checks a project wrote. */
 export declare const SAMPLE_WORD = "sample";
 export declare const TRY_WORD = "try";

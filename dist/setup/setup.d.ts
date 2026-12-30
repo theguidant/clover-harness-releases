@@ -18,8 +18,8 @@ export declare const SetupReport: z.ZodObject<{
         change: z.ZodEnum<{
             created: "created";
             updated: "updated";
-            repaired: "repaired";
             removed: "removed";
+            repaired: "repaired";
         }>;
     }, z.core.$strip>>;
     alsoDone: z.ZodArray<z.ZodString>;

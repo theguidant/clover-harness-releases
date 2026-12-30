@@ -1,6 +1,6 @@
 import type { SessionView } from "../hosts/session-actions.js";
 import type { Monitored } from "../monitor/shown.js";
-import type { CheckInfo, OpenQuestion, OpenTaskQuestion, ReportedRefusal } from "../printed.js";
+import type { CheckInfo, ChecksChange, OpenQuestion, OpenTaskQuestion, ReportedRefusal } from "../printed.js";
 import type { RuleProposal } from "../work-state/rule-proposals.js";
 /** The records of a project that can hold something for the user, as the operations give them. */
 export interface NeedRecords<Task extends {
@@ -13,6 +13,8 @@ export interface NeedRecords<Task extends {
     taskQuestions: readonly OpenTaskQuestion[];
     userTasks: readonly Task[];
     proposals: readonly RuleProposal[];
+    /** The change to the checks file that waits for the user to take it in, when there is one. */
+    checksChange: ChecksChange | null;
 }
 /** One thing that waits for the user. A chat that finished its turn is quiet and is none. */
 export type Need<Task extends {
@@ -43,6 +45,9 @@ export type Need<Task extends {
 } | {
     kind: "report";
     report: ReportedRefusal;
+} | {
+    kind: "checks-change";
+    change: ChecksChange;
 });
 /** How to call an operation that answers a need: one choice the user can make, such as yes to a question. */
 export interface Answer {
@@ -75,4 +80,4 @@ export declare function stuckIn(works: readonly Monitored[]): Monitored[];
 /** Everything in a project that waits for the user, what stops an agent first. A question they put off does not wait. */
 export declare function needsOf<Task extends {
     id: string;
-}>({ sessions, works, checks, questions, taskQuestions, userTasks, proposals }: NeedRecords<Task>): Need<Task>[];
+}>({ sessions, works, checks, questions, taskQuestions, userTasks, proposals, checksChange }: NeedRecords<Task>): Need<Task>[];

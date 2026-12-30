@@ -7,6 +7,7 @@ import { z } from "zod";
 import { knownLanguages, loadCatalog } from "../catalog/catalog.js";
 import { isOff, switchedOff } from "../combine/combine.js";
 import { notYetChecked } from "../hooks/before-done.js";
+import { changeLines } from "../project-checks/checks-change.js";
 import { triedLines } from "../project-checks/try-checks.js";
 import { logsText } from "../app-logs/app-logs.js";
 import { AwayMode } from "../state/away.js";
@@ -16,7 +17,7 @@ import { COMMITS_SHOWN } from "../version-control/commits.js";
 import { RULES_FILE } from "../conditions/rules-file.js";
 import { runHook } from "../hooks/entry.js";
 import { runGitCheck, runReady, runUnreached } from "../hooks/git-entry.js";
-import { ACCEPT_WORD, DECISIONS_COMMAND, DEFER_WORD, ANSWER_WORD, DONE_WORD, OPEN_WORD, ADD_WORD, SYNC_WORD, AGENT_OPTION, CHECK_COMMAND, CHECK_UNREACHED_COMMAND, HOME_OPTION, CHECKS_COMMAND, COMMITS_COMMAND, DOC_WORD, GIT_HOOK_COMMAND, HOOK_COMMAND, HOSTS_COMMAND, JSON_OPTION, MCP_COMMAND, OPENAPI_COMMAND, MOMENT_OPTION, PROJECT_OPTION, PROJECTS_COMMAND, UPDATE_WORD, PROPOSALS_WORD, READY_COMMAND, REJECT_WORD, RELEASES_COMMAND, REPORT_WORD, RULES_COMMAND, RUNS_WORD, APP_COMMAND, DASHBOARD_COMMAND, DEFAULTS_OPTION, SERVE_COMMAND, SESSION_OPTION, AWAY_COMMAND, LOGS_COMMAND, SIDE_COMMAND, PROGRESS_COMMAND, SESSIONS_COMMAND, SETUP_COMMAND, STOP_COMMAND, TEXT_WORD, TASKS_COMMAND, TOOL_COMMAND, TRANSCRIPT_WORD, WORK_COMMAND, WRONG_WORD, BEFORE_DONE_WORD, DISPUTE_WORD, SAMPLE_WORD, SETTLE_WORD, TRY_WORD, } from "../invocation/invocation.js";
+import { ACCEPT_WORD, DECISIONS_COMMAND, DEFER_WORD, ANSWER_WORD, DONE_WORD, OPEN_WORD, ADD_WORD, SYNC_WORD, AGENT_OPTION, CHECK_COMMAND, CHECK_UNREACHED_COMMAND, HOME_OPTION, CHECKS_COMMAND, COMMITS_COMMAND, DOC_WORD, GIT_HOOK_COMMAND, HOOK_COMMAND, HOSTS_COMMAND, JSON_OPTION, MCP_COMMAND, OPENAPI_COMMAND, MOMENT_OPTION, PROJECT_OPTION, PROJECTS_COMMAND, UPDATE_WORD, PROPOSALS_WORD, READY_COMMAND, REJECT_WORD, RELEASES_COMMAND, REPORT_WORD, RULES_COMMAND, RUNS_WORD, APP_COMMAND, DASHBOARD_COMMAND, DEFAULTS_OPTION, SERVE_COMMAND, SESSION_OPTION, AWAY_COMMAND, LOGS_COMMAND, SIDE_COMMAND, PROGRESS_COMMAND, SESSIONS_COMMAND, SETUP_COMMAND, STOP_COMMAND, TEXT_WORD, TASKS_COMMAND, TOOL_COMMAND, TRANSCRIPT_WORD, WORK_COMMAND, WRONG_WORD, BEFORE_DONE_WORD, CHANGE_WORD, DISPUTE_WORD, PROPOSE_WORD, SAMPLE_WORD, SETTLE_WORD, TRY_WORD, } from "../invocation/invocation.js";
 import { endingOf, runProgram, withNodeFirst } from "../tools/run.js";
 import { earlierSessions } from "../hosts/conversations.js";
 import { agentNameIn, ownersIn } from "../hosts/owners.js";
@@ -694,6 +695,31 @@ const commands = {
             .input(Where.extend({ check: positional("the check that refused"), reason: positional("why the refusal is wrong, in one sentence") }))
             .handler(async ({ input, context }) => {
             printLine(context, await operationsOf(context).checks.dispute(inProject(context.io, input)));
+        }),
+        [CHANGE_WORD]: command
+            .meta({ description: "print the change to the checks file that waits for the user, check by check, with why the agent made it" })
+            .input(Where)
+            .handler(async ({ input, context }) => {
+            const change = await operationsOf(context).checks.change(inProject(context.io, input));
+            printLines(context, change === null ? ["No change to the checks file waits."] : changeLines(change));
+        }),
+        [PROPOSE_WORD]: command
+            .meta({ description: "for an agent that changed the checks file: say why, for the user who accepts or rejects it on the dashboard" })
+            .input(Where.extend({ why: positional("why the checks file changed, in one sentence the user can judge") }))
+            .handler(async ({ input, context }) => {
+            printLine(context, await operationsOf(context).checks.propose(inProject(context.io, input)));
+        }),
+        [ACCEPT_WORD]: command
+            .meta({ description: "the user takes in the change to the checks file they were shown" })
+            .input(Where.extend({ change: positional("the change's name, such as c-1a2b3c4d5e6f") }))
+            .handler(async ({ input, context }) => {
+            printLine(context, await operationsOf(context).checks.accept(inProject(context.io, input)));
+        }),
+        [REJECT_WORD]: command
+            .meta({ description: "the user rejects the change to the checks file they were shown: the file goes back to the checks setup took in" })
+            .input(Where.extend({ change: positional("the change's name, such as c-1a2b3c4d5e6f") }))
+            .handler(async ({ input, context }) => {
+            printLine(context, await operationsOf(context).checks.reject(inProject(context.io, input)));
         }),
         [SETTLE_WORD]: command
             .meta({ description: "the user's answer to a refusal an agent reported: the check was wrong, or it was right" })

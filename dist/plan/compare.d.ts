@@ -6,8 +6,8 @@ import type { PlannedFile } from "../files/project-files.js";
 export declare const Change: z.ZodEnum<{
     created: "created";
     updated: "updated";
-    repaired: "repaired";
     removed: "removed";
+    repaired: "repaired";
 }>;
 export type Change = z.infer<typeof Change>;
 /** One file next to how it must be. No text is wanted when the file must not be there. */

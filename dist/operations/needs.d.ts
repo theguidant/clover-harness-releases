@@ -12,6 +12,7 @@ export declare const needOperations: {
             blocked: "blocked";
             "task-question": "task-question";
             "user-task": "user-task";
+            "checks-change": "checks-change";
         }>;
         id: z.ZodString;
         title: z.ZodNullable<z.ZodString>;

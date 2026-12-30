@@ -305,6 +305,39 @@ export declare const checkOperations: {
         check: z.ZodString;
         reason: z.ZodString;
     }, z.core.$strip>, z.ZodString, Record<never, never>, Record<never, never>>;
+    change: import("@orpc/server").DecoratedProcedure<import("@orpc/server").MergedInitialContext<OperationContext & Record<never, never>, OperationContext, OperationContext>, import("@orpc/server").MergedCurrentContext<OperationContext, Record<never, never>>, z.ZodObject<{
+        project: z.ZodString;
+    }, z.core.$strip>, z.ZodNullable<z.ZodObject<{
+        id: z.ZodString;
+        checks: z.ZodArray<z.ZodObject<{
+            name: z.ZodString;
+            change: z.ZodEnum<{
+                added: "added";
+                removed: "removed";
+                changed: "changed";
+            }>;
+            fields: z.ZodArray<z.ZodObject<{
+                field: z.ZodString;
+                was: z.ZodNullable<z.ZodString>;
+                now: z.ZodNullable<z.ZodString>;
+            }, z.core.$strip>>;
+        }, z.core.$strip>>;
+        why: z.ZodNullable<z.ZodString>;
+        session: z.ZodNullable<z.ZodString>;
+        since: z.ZodString;
+    }, z.core.$strip>>, Record<never, never>, Record<never, never>>;
+    propose: import("@orpc/server").DecoratedProcedure<import("@orpc/server").MergedInitialContext<OperationContext & Record<never, never>, OperationContext, OperationContext>, import("@orpc/server").MergedCurrentContext<OperationContext, Record<never, never>>, z.ZodObject<{
+        project: z.ZodString;
+        why: z.ZodString;
+    }, z.core.$strip>, z.ZodString, Record<never, never>, Record<never, never>>;
+    accept: import("@orpc/server").DecoratedProcedure<import("@orpc/server").MergedInitialContext<OperationContext & Record<never, never>, OperationContext, OperationContext>, import("@orpc/server").MergedCurrentContext<OperationContext, Record<never, never>>, z.ZodObject<{
+        project: z.ZodString;
+        change: z.ZodString;
+    }, z.core.$strip>, z.ZodString, Record<never, never>, Record<never, never>>;
+    reject: import("@orpc/server").DecoratedProcedure<import("@orpc/server").MergedInitialContext<OperationContext & Record<never, never>, OperationContext, OperationContext>, import("@orpc/server").MergedCurrentContext<OperationContext, Record<never, never>>, z.ZodObject<{
+        project: z.ZodString;
+        change: z.ZodString;
+    }, z.core.$strip>, z.ZodString, Record<never, never>, Record<never, never>>;
     settle: import("@orpc/server").DecoratedProcedure<import("@orpc/server").MergedInitialContext<OperationContext & Record<never, never>, OperationContext, OperationContext>, import("@orpc/server").MergedCurrentContext<OperationContext, Record<never, never>>, z.ZodObject<{
         project: z.ZodString;
         id: z.ZodString;

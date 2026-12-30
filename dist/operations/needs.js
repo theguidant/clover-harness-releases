@@ -1,7 +1,9 @@
 import { z } from "zod";
 import { sessionViews } from "../hosts/session-actions.js";
 import { monitored } from "../monitor/monitor.js";
+import { loadCatalog } from "../catalog/catalog.js";
 import { ANSWERED_BY, needsOf } from "../needs/needs.js";
+import { waitingChange } from "../project-checks/checks-change.js";
 import { runProgram } from "../tools/run.js";
 import { openQuestions } from "../work-state/questions.js";
 import { ruleProposals } from "../work-state/rule-proposals.js";
@@ -9,7 +11,7 @@ import { openTaskQuestions } from "../work-state/task-questions.js";
 import { openUserTasks } from "../work-state/user-tasks.js";
 import { Project, reading } from "./context.js";
 import { checksOf } from "./work.js";
-const KINDS = ["blocked", "work", "check", "question", "task-question", "user-task", "rule", "report"];
+const KINDS = ["blocked", "work", "check", "question", "task-question", "user-task", "rule", "report", "checks-change"];
 /** How to call an operation that answers an item: one choice the user can make, such as yes to a question. */
 const Answer = z.object({
     label: z.string().describe("The word on its button, as the dashboard's pages show it, such as Yes or Mark done"),
@@ -22,8 +24,8 @@ const Answer = z.object({
 const Waiting = z.object({
     kind: z
         .enum(KINDS)
-        .describe("blocked: a chat a check stopped. work: work that can't go on without the user. check: a check that stopped working. question: a decision to answer. task-question: a question on a task, to answer in words. user-task: a task only the user can do. rule: a proposed rule. report: a refusal an agent called wrong. A later version can add kinds"),
-    id: z.string().describe("What the operation that answers it takes: the session, the work, the check, the decision, the question on a task, the task or the report"),
+        .describe("blocked: a chat a check stopped. work: work that can't go on without the user. check: a check that stopped working. question: a decision to answer. task-question: a question on a task, to answer in words. user-task: a task only the user can do. rule: a proposed rule. report: a refusal an agent called wrong. checks-change: a change to the checks file to accept or decline. A later version can add kinds"),
+    id: z.string().describe("What the operation that answers it takes: the session, the work, the check, the decision, the question on a task, the task, the report or the change to the checks"),
     title: z.string().nullable().describe("Its name. Nothing for a chat without a title"),
     text: z.string().nullable().describe("What it says: what the work waits for, the check's state, the recommended answer, the question on the task, the rule, or the agent's reason"),
     session: z.string().nullable().describe("The chat it came up in, when that is known: the agent's own id of its session"),
@@ -51,6 +53,8 @@ function shownOf(need) {
             return { kind, id, title: need.proposal.about, text: need.proposal.rule, session: null, since: need.proposal.date };
         case "report":
             return { kind, id, title: need.report.check, text: need.report.reason, session: need.report.session, since: need.report.time };
+        case "checks-change":
+            return { kind, id, title: need.change.checks.map(({ name, change }) => `${change} ${name}`).join(", "), text: need.change.why, session: need.change.session, since: need.change.since };
     }
 }
 /** A need as the list gives it: in a few words, with the agent of its chat and the operations that answer it. */
@@ -76,6 +80,7 @@ export const needOperations = {
             taskQuestions: openTaskQuestions(wiring.workState, project),
             userTasks: openUserTasks(wiring.workState, project),
             proposals: ruleProposals(wiring.workState, project),
+            checksChange: waitingChange(project, loadCatalog(context.harness.catalogDir)),
         }).map((need) => shown(need, agentOf));
     }),
 };

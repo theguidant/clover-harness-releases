@@ -31,6 +31,7 @@ export const ANSWERED_BY = {
         choice("Decline", "rules.reject", "decision", null),
     ],
     report: [choice("Confirm false alarm", "checks.settle", "id", null, { as: "wrong" }), choice("Dismiss report", "checks.settle", "id", null, { as: "right" })],
+    "checks-change": [choice("Accept", "checks.accept", "change", null), choice("Decline", "checks.reject", "change", null)],
 };
 /** The states of a check that somebody has to look at. */
 const WRONG = new Set(["broken", "slow", "noisy"]);
@@ -50,7 +51,7 @@ export function stuckIn(works) {
     return works.filter(({ id, kind, state, ended, dismissed, waitsFor }) => kind === "work" && ended === null && !dismissed && !holders.has(id) && (state === "stalled" || (state === "waiting" && waitsFor?.on !== "other")));
 }
 /** Everything in a project that waits for the user, what stops an agent first. A question they put off does not wait. */
-export function needsOf({ sessions, works, checks, questions, taskQuestions, userTasks, proposals }) {
+export function needsOf({ sessions, works, checks, questions, taskQuestions, userTasks, proposals, checksChange }) {
     return [
         ...sessions.filter(({ signal }) => signal === "blocked").map((session) => ({ id: session.session, kind: "blocked", session })),
         ...stuckIn(works).map((work) => ({ id: work.id, kind: "work", work })),
@@ -60,5 +61,6 @@ export function needsOf({ sessions, works, checks, questions, taskQuestions, use
         ...userTasks.map((task) => ({ id: task.id, kind: "user-task", task })),
         ...proposals.map((proposal) => ({ id: proposal.id, kind: "rule", proposal })),
         ...checks.flatMap(({ reported }) => reported).map((report) => ({ id: report.id, kind: "report", report })),
+        ...(checksChange === null ? [] : [{ id: checksChange.id, kind: "checks-change", change: checksChange }]),
     ];
 }

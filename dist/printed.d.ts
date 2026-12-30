@@ -323,6 +323,34 @@ export declare const CheckInfo: z.ZodObject<{
 }, z.core.$strip>;
 export type CheckInfo = z.infer<typeof CheckInfo>;
 /** Each check, and the time each moment's checks may take together. */
+/** One value of a check that differs between what setup took in and the checks file now, as one line of JSON. */
+export declare const ChangedField: z.ZodObject<{
+    field: z.ZodString;
+    was: z.ZodNullable<z.ZodString>;
+    now: z.ZodNullable<z.ZodString>;
+}, z.core.$strip>;
+export type ChangedField = z.infer<typeof ChangedField>;
+/** A change to the project's checks file that waits for the user to accept or decline it (TASK-131). */
+export declare const ChecksChange: z.ZodObject<{
+    id: z.ZodString;
+    checks: z.ZodArray<z.ZodObject<{
+        name: z.ZodString;
+        change: z.ZodEnum<{
+            added: "added";
+            removed: "removed";
+            changed: "changed";
+        }>;
+        fields: z.ZodArray<z.ZodObject<{
+            field: z.ZodString;
+            was: z.ZodNullable<z.ZodString>;
+            now: z.ZodNullable<z.ZodString>;
+        }, z.core.$strip>>;
+    }, z.core.$strip>>;
+    why: z.ZodNullable<z.ZodString>;
+    session: z.ZodNullable<z.ZodString>;
+    since: z.ZodString;
+}, z.core.$strip>;
+export type ChecksChange = z.infer<typeof ChecksChange>;
 export declare const ChecksRead: z.ZodObject<{
     checks: z.ZodArray<z.ZodObject<{
         name: z.ZodString;

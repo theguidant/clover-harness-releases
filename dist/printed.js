@@ -175,6 +175,16 @@ export const CheckInfo = z.object({
     status: CheckStatus,
 });
 /** Each check, and the time each moment's checks may take together. */
+/** One value of a check that differs between what setup took in and the checks file now, as one line of JSON. */
+export const ChangedField = z.object({ field: z.string(), was: z.string().nullable(), now: z.string().nullable() });
+/** A change to the project's checks file that waits for the user to accept or decline it (TASK-131). */
+export const ChecksChange = z.object({
+    id: z.string().describe("The change's name: the file as it is now, so accepting takes in only what was shown"),
+    checks: z.array(z.object({ name: z.string(), change: z.enum(["added", "removed", "changed"]), fields: z.array(ChangedField) })),
+    why: z.string().nullable().describe("Why the agent changed it, when it said"),
+    session: z.string().nullable().describe("The chat of the agent that said why"),
+    since: z.string().describe("When the file was last changed"),
+});
 export const ChecksRead = z.object({ checks: z.array(CheckInfo), budgets: z.record(z.string(), z.number()) });
 /** Whether a session's agent is working, waiting for the person, stopped by a check, quiet, or done. */
 export const Signal = z.enum(["working", "waiting", "blocked", "idle", "ended"]);

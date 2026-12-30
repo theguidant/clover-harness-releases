@@ -52,6 +52,19 @@ function everyQuestionAnswered(input, context) {
         ].join("\n"));
     }
 }
+/** A run of setup, as the operation and accepting a change to the checks make it. */
+export function runSetup(given, context) {
+    const input = SetupInput.parse(given);
+    onlyAPersonAccepts(input, context);
+    everyQuestionAnswered(input, context);
+    const { harness, wiring } = context;
+    const report = setup(input.project, harness, wiring, requestOf(input));
+    // The global view of the interface lists every project set up on this machine (TASK-63.7).
+    registerProject(harness.sharedDir, input.project, new Date(), wiring.versionControl.mainFolder(input.project));
+    // Each run of setup proves the checks again on their faulty examples, so a change of the checks or of the harness is proved too.
+    proveExamples(input.project, requireLock(input.project).items, { harness, wiring });
+    return report;
+}
 export const setupOperations = {
     questions: reading
         .output(z.array(AskedQuestion))
@@ -66,17 +79,7 @@ export const setupOperations = {
         .output(SetupReport)
         .meta({ description: "Put every harness file of the project right; changes nothing that is already right" })
         .input(SetupInput)
-        .handler(({ input, context }) => {
-        onlyAPersonAccepts(input, context);
-        everyQuestionAnswered(input, context);
-        const { harness, wiring } = context;
-        const report = setup(input.project, harness, wiring, requestOf(input));
-        // The global view of the interface lists every project set up on this machine (TASK-63.7).
-        registerProject(harness.sharedDir, input.project, new Date(), wiring.versionControl.mainFolder(input.project));
-        // Each run of setup proves the checks again on their faulty examples, so a change of the checks or of the harness is proved too.
-        proveExamples(input.project, requireLock(input.project).items, { harness, wiring });
-        return report;
-    }),
+        .handler(({ input, context }) => runSetup(input, context)),
     verify: reading
         .output(z.object({ right: z.boolean(), problems: z.array(z.string()), version: z.string() }))
         .meta({ description: "Whether setup would change anything: each problem, and the version of the harness that runs here" })

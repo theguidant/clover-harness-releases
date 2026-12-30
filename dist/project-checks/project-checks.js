@@ -8,7 +8,7 @@ import { readTextIfThere } from "../files/json.js";
 import { Unusable } from "../errors.js";
 import { HARNESS_DIR } from "../files/project-files.js";
 import { parseYaml } from "../files/yaml.js";
-import { CHECKS_OPTION } from "../invocation/invocation.js";
+import { PROPOSE_AS_TYPED } from "../invocation/start-script.js";
 import { unreadableNote } from "../plan/compare.js";
 /** The file a project writes its own checks in. Setup writes it once, in a project without one, with the ready-made checks that pass. */
 export const PROJECT_CHECKS_PATH = `${HARNESS_DIR}/checks.yaml`;
@@ -78,5 +78,5 @@ export function checksDifference(taken, written) {
  */
 export function notTakenIn(difference) {
     return (`${PROJECT_CHECKS_PATH} holds other checks than setup took in: ${difference.join(", ")}. ` +
-        `To take the change in, the user runs setup with --${CHECKS_OPTION}. To drop it, put the file back as it was.`);
+        `The user accepts or declines it on the dashboard, under For you. An agent says why with ${PROPOSE_AS_TYPED}, tells the user the change waits for them there, and makes no task for it. To drop the change, put the file back as it was.`);
 }

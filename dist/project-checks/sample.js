@@ -138,7 +138,7 @@ export function sampleOf(source, howToTry, chosen) {
     }
     return [
         `# This project's own checks, for ${PROJECT_CHECKS_PATH}. The harness runs them when an agent finishes and at a commit.`,
-        "# Setup takes a change to this file in only when the user runs it with --change-checks.",
+        "# Setup takes a change to this file in only once the user accepts it, on the dashboard or with setup --change-checks.",
         `# Change what does not fit, leave out what is not wanted, then try them: ${howToTry}`,
         ...rules,
         asYaml({ checks }),

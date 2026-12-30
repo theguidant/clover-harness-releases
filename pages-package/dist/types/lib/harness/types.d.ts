@@ -17,6 +17,8 @@ export type RuleProposal = Given["rules"]["proposals"][number];
 export type LogEvent = Given["checks"]["runs"][number];
 export type RunResult = LogEvent["result"];
 export type CheckInfo = Given["checks"]["report"]["checks"][number];
+/** A change to the checks file that waits for the owner, as the harness gives it. */
+export type ChecksChange = NonNullable<Given["checks"]["change"]>;
 export type CheckStatus = CheckInfo["status"];
 export type SessionView = Given["sessions"]["list"][number];
 export type Signal = SessionView["signal"];
@@ -52,6 +54,8 @@ export interface ProjectData {
     userTasks: Task[];
     /** The rules proposed for the project and not yet answered. */
     proposals: RuleProposal[];
+    /** The change to the checks file that waits for the owner, when there is one. */
+    checksChange: ChecksChange | null;
     corrections: Work["corrections"];
     commits: Commit[];
     sessions: SessionView[];

@@ -828,6 +828,50 @@
         }
       }
     },
+    "change": {
+      "~orpc": {
+        "errorMap": {},
+        "meta": {
+          "description": "The change to the project's checks file that waits for the user to accept or decline, check by check, with why the agent made it. Nothing when none waits"
+        },
+        "route": {
+          "method": "GET"
+        }
+      }
+    },
+    "propose": {
+      "~orpc": {
+        "errorMap": {},
+        "meta": {
+          "description": "For an agent that changed the checks file: say why, for the user who accepts or declines it on the dashboard"
+        },
+        "route": {
+          "method": "POST"
+        }
+      }
+    },
+    "accept": {
+      "~orpc": {
+        "errorMap": {},
+        "meta": {
+          "description": "The user takes in the change to the checks file they were shown. An agent cannot accept a change (decision-96)"
+        },
+        "route": {
+          "method": "POST"
+        }
+      }
+    },
+    "reject": {
+      "~orpc": {
+        "errorMap": {},
+        "meta": {
+          "description": "The user declines the change to the checks file they were shown: the file goes back to the checks setup took in"
+        },
+        "route": {
+          "method": "POST"
+        }
+      }
+    },
     "settle": {
       "~orpc": {
         "errorMap": {},

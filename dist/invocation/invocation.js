@@ -32,8 +32,9 @@ export function optionOf(question) {
  * Who may give the two options above, said the same way wherever one of them is named. They accept a change to what
  * the project is set up with, and accepting is the user's: an agent that changed a setting or a check cannot approve it.
  */
-export const ONLY_THE_USER = `Only the user runs setup with --${CHANGE_OPTION} or --${CHECKS_OPTION}, in a terminal they type in: ` +
-    "setup refuses those options anywhere else. For those an agent gives the user the command and waits.";
+export const ONLY_THE_USER = "Only the user accepts a change of settings or checks: on the dashboard, a change to the checks under For you and a " +
+    `setting on the Settings page, or with setup and --${CHANGE_OPTION} or --${CHECKS_OPTION} in a terminal they type in. ` +
+    "Setup refuses those options anywhere else. An agent tells the user what waits for them there, makes no task for it, and waits.";
 /** The command that reports how each check of the project fares, by its log (decision-122), and the word after it. */
 export const CHECKS_COMMAND = "checks";
 export const REPORT_WORD = "report";
@@ -42,6 +43,9 @@ export const WRONG_WORD = "wrong";
 /** The word by which an agent reports a refusal it holds for wrong, and the one that answers such a report. */
 export const DISPUTE_WORD = "dispute";
 export const SETTLE_WORD = "settle";
+/** The words of the checks command for a change to the checks file: the one that waits, and why an agent made it. Accept and reject come below. */
+export const CHANGE_WORD = "change";
+export const PROPOSE_WORD = "propose";
 /** The word of the checks command that prints a checks file for a project, and the one that tries the checks a project wrote. */
 export const SAMPLE_WORD = "sample";
 export const TRY_WORD = "try";

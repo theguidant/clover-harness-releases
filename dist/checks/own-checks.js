@@ -2,7 +2,7 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import * as z from "zod";
 import { toolsWithReadyChecks } from "../project-checks/try-checks.js";
-import { SAMPLE_AS_TYPED, TAKE_CHECKS_AS_TYPED, TRY_AS_TYPED } from "../invocation/start-script.js";
+import { PROPOSE_AS_TYPED, SAMPLE_AS_TYPED, TRY_AS_TYPED } from "../invocation/start-script.js";
 import { PROJECT_CHECKS_PATH, projectItemsOf } from "../project-checks/project-checks.js";
 import { slowItems, slowTold } from "../explain/checks-report.js";
 import { requireLock } from "../lock/lock.js";
@@ -20,7 +20,7 @@ function missingLines(projectDir, moment, { harness, wiring }) {
         : [
             `This project has no checks of its own, so the harness runs none of its tools at the finish or at a commit. Ready-made checks fit these: ${tools.join(", ")}, and setup added none, since none passed on the project as it is.`,
             `Fit them now, without asking first: write what ${SAMPLE_AS_TYPED} prints to ${PROJECT_CHECKS_PATH}, change it to fit the project, and run ${TRY_AS_TYPED} until each check passes or fails for a real fault in the code.`,
-            `Then tell the user what each check runs and how long it took, and that only they take in checks changed by hand, with ${TAKE_CHECKS_AS_TYPED}.`,
+            `Then say why with ${PROPOSE_AS_TYPED}, naming what each check runs and how long it took, and tell the user the change waits for them on the dashboard, under For you.`,
         ];
 }
 /**

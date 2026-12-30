@@ -29,7 +29,8 @@ export declare const startCommand: string;
 /** How a checks file is printed for a project, how the one it has is tried, and how the user takes it in, as they are typed. */
 export declare const SAMPLE_AS_TYPED = "`sh .harness/harness.sh checks sample`";
 export declare const TRY_AS_TYPED = "`sh .harness/harness.sh checks try`";
-export declare const TAKE_CHECKS_AS_TYPED = "`sh .harness/harness.sh setup --change-checks`";
+/** How an agent says why it changed the checks file, for the user who accepts the change on the dashboard (TASK-131). */
+export declare const PROPOSE_AS_TYPED = "`sh .harness/harness.sh checks propose \"<why>\"`";
 export declare const SETUP_AS_TYPED = "`sh .harness/harness.sh setup`";
 /** The command that adds the user's rules for every project that this project lacks, as an agent types it (TASK-99). */
 export declare const RULES_SYNC_AS_TYPED = "`sh .harness/harness.sh rules sync`";

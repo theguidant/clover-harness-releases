@@ -165,8 +165,8 @@ export declare const operations: {
                 change: import("zod").ZodEnum<{
                     created: "created";
                     updated: "updated";
-                    repaired: "repaired";
                     removed: "removed";
+                    repaired: "repaired";
                 }>;
             }, import("zod/v4/core").$strip>>;
             alsoDone: import("zod").ZodArray<import("zod").ZodString>;
@@ -753,6 +753,7 @@ export declare const operations: {
                 blocked: "blocked";
                 "task-question": "task-question";
                 "user-task": "user-task";
+                "checks-change": "checks-change";
             }>;
             id: import("zod").ZodString;
             title: import("zod").ZodNullable<import("zod").ZodString>;
@@ -1077,6 +1078,39 @@ export declare const operations: {
             project: import("zod").ZodString;
             check: import("zod").ZodString;
             reason: import("zod").ZodString;
+        }, import("zod/v4/core").$strip>, import("zod").ZodString, Record<never, never>, Record<never, never>>;
+        change: import("@orpc/server").DecoratedProcedure<import("@orpc/server").MergedInitialContext<OperationContext & Record<never, never>, OperationContext, OperationContext>, import("@orpc/server").MergedCurrentContext<OperationContext, Record<never, never>>, import("zod").ZodObject<{
+            project: import("zod").ZodString;
+        }, import("zod/v4/core").$strip>, import("zod").ZodNullable<import("zod").ZodObject<{
+            id: import("zod").ZodString;
+            checks: import("zod").ZodArray<import("zod").ZodObject<{
+                name: import("zod").ZodString;
+                change: import("zod").ZodEnum<{
+                    added: "added";
+                    removed: "removed";
+                    changed: "changed";
+                }>;
+                fields: import("zod").ZodArray<import("zod").ZodObject<{
+                    field: import("zod").ZodString;
+                    was: import("zod").ZodNullable<import("zod").ZodString>;
+                    now: import("zod").ZodNullable<import("zod").ZodString>;
+                }, import("zod/v4/core").$strip>>;
+            }, import("zod/v4/core").$strip>>;
+            why: import("zod").ZodNullable<import("zod").ZodString>;
+            session: import("zod").ZodNullable<import("zod").ZodString>;
+            since: import("zod").ZodString;
+        }, import("zod/v4/core").$strip>>, Record<never, never>, Record<never, never>>;
+        propose: import("@orpc/server").DecoratedProcedure<import("@orpc/server").MergedInitialContext<OperationContext & Record<never, never>, OperationContext, OperationContext>, import("@orpc/server").MergedCurrentContext<OperationContext, Record<never, never>>, import("zod").ZodObject<{
+            project: import("zod").ZodString;
+            why: import("zod").ZodString;
+        }, import("zod/v4/core").$strip>, import("zod").ZodString, Record<never, never>, Record<never, never>>;
+        accept: import("@orpc/server").DecoratedProcedure<import("@orpc/server").MergedInitialContext<OperationContext & Record<never, never>, OperationContext, OperationContext>, import("@orpc/server").MergedCurrentContext<OperationContext, Record<never, never>>, import("zod").ZodObject<{
+            project: import("zod").ZodString;
+            change: import("zod").ZodString;
+        }, import("zod/v4/core").$strip>, import("zod").ZodString, Record<never, never>, Record<never, never>>;
+        reject: import("@orpc/server").DecoratedProcedure<import("@orpc/server").MergedInitialContext<OperationContext & Record<never, never>, OperationContext, OperationContext>, import("@orpc/server").MergedCurrentContext<OperationContext, Record<never, never>>, import("zod").ZodObject<{
+            project: import("zod").ZodString;
+            change: import("zod").ZodString;
         }, import("zod/v4/core").$strip>, import("zod").ZodString, Record<never, never>, Record<never, never>>;
         settle: import("@orpc/server").DecoratedProcedure<import("@orpc/server").MergedInitialContext<OperationContext & Record<never, never>, OperationContext, OperationContext>, import("@orpc/server").MergedCurrentContext<OperationContext, Record<never, never>>, import("zod").ZodObject<{
             project: import("zod").ZodString;
