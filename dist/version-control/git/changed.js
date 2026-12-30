@@ -55,7 +55,11 @@ export function projectFilesIn(projectDir) {
     const listed = must(gitTextIn(projectDir, ["ls-files", "--cached", "--others", "--exclude-standard", "-z"]), "list the project's files");
     return listed.split("\0").filter((file) => file !== "");
 }
-/** Of these top-level folders, there or not, the ones git ignores. git says that none is by a no without a word. */
+/**
+ * Of these top-level folders, there or not, the ones another copy of the project does not have: those git ignores, and
+ * those that hold files, every one of them ignored and none held by git, such as a folder of caches whose code was taken
+ * out. git says that none is ignored by a no without a word. An empty folder is not among them: it is new.
+ */
 export function ignoredFoldersIn(projectDir, names) {
     if (names.length === 0) {
         return [];
@@ -65,5 +69,11 @@ export function ignoredFoldersIn(projectDir, names) {
         must(listed, "tell which folders it ignores");
     }
     const ignored = new Set(listed.out.split("\n"));
-    return names.filter((name) => ignored.has(`${name}/`));
+    const rest = names.filter((name) => !ignored.has(`${name}/`));
+    const holding = (args, what) => rest.length === 0
+        ? new Set()
+        : new Set(must(gitTextIn(projectDir, ["ls-files", "-z", ...args, "--", ...rest.map((name) => `${name}/`)]), what).split("\0").flatMap((path) => path.split("/").slice(0, 1)));
+    const kept = holding(["--cached", "--others", "--exclude-standard"], "list the files it holds or would take in");
+    const onlyIgnored = holding(["--others", "--ignored", "--exclude-standard", "--directory"], "list the files it ignores");
+    return names.filter((name) => ignored.has(`${name}/`) || (!kept.has(name) && onlyIgnored.has(name)));
 }

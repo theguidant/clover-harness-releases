@@ -15,5 +15,9 @@ export declare function committedTextIn(projectDir: string, file: string): strin
 export declare function uncommittedCountIn(projectDir: string): number | undefined;
 /** Every file git holds or would take in, those it ignores left out. */
 export declare function projectFilesIn(projectDir: string): string[];
-/** Of these top-level folders, there or not, the ones git ignores. git says that none is by a no without a word. */
+/**
+ * Of these top-level folders, there or not, the ones another copy of the project does not have: those git ignores, and
+ * those that hold files, every one of them ignored and none held by git, such as a folder of caches whose code was taken
+ * out. git says that none is ignored by a no without a word. An empty folder is not among them: it is new.
+ */
 export declare function ignoredFoldersIn(projectDir: string, names: readonly string[]): string[];

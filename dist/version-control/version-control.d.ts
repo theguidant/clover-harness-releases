@@ -66,7 +66,7 @@ export interface VersionControl {
     addWorkFolder(projectDir: string, folder: string, branch: string): void;
     /** Every file the project holds or would take in, ignored ones left out. */
     projectFiles(projectDir: string): string[];
-    /** Of these top-level folders, by name, there or not, the ones the project keeps out of version control. */
+    /** Of these top-level folders, by name, there or not, the ones the project keeps out of version control: ignored themselves, or holding only files it ignores. */
     ignoredFolders(projectDir: string, names: readonly string[]): string[];
     /**
      * The files the commit being made holds anew or changed that fit the patterns. `stagingArea` is what the tool named to

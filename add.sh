@@ -1,5 +1,5 @@
 #!/bin/sh
-# Adds version 0.44.0 of Clover Harness to the project in whose folder it is run. It moves the folder it is
+# Adds version 0.45.0 of Clover Harness to the project in whose folder it is run. It moves the folder it is
 # in to the version's place on this machine, fetches the Node the harness runs on, and starts the harness's setup.
 # What is on the machine already is left as it is. It is part of a release: a change to it is made in the harness.
 case "$0" in
@@ -42,31 +42,31 @@ if [ ! -e "$harness_shared" ] && [ -d "$harness_earlier" ] && [ ! -L "$harness_e
     exit 1
   fi
 fi
-if [ -d "$harness_shared"/"harness/0.44.0" ] && [ ! -f "$harness_shared"/"harness/0.44.0/dist/cli.js" ]; then
-  printf '%s %s.\n' 'Clover Harness cannot be added: version 0.44.0 is on this machine in part only: its folder holds no program. Remove that folder, then try again. It is' "$harness_shared"/"harness/0.44.0" >&2
+if [ -d "$harness_shared"/"harness/0.45.0" ] && [ ! -f "$harness_shared"/"harness/0.45.0/dist/cli.js" ]; then
+  printf '%s %s.\n' 'Clover Harness cannot be added: version 0.45.0 is on this machine in part only: its folder holds no program. Remove that folder, then try again. It is' "$harness_shared"/"harness/0.45.0" >&2
   exit 1
 fi
-if [ ! -f "$harness_shared"/"harness/0.44.0/dist/cli.js" ]; then
-  harness_part="$harness_shared"/"harness/0.44.0".$$.part
+if [ ! -f "$harness_shared"/"harness/0.45.0/dist/cli.js" ]; then
+  harness_part="$harness_shared"/"harness/0.45.0".$$.part
   # A run that was stopped leaves its folder behind. One under this run's own number is in the way, and is taken away.
   rm -rf "$harness_part"
-  if ! mkdir -p "$harness_shared"/"harness" || ! mv "$harness_copy" "$harness_part" || ! mv "$harness_part" "$harness_shared"/"harness/0.44.0"; then
-    printf '%s %s.\n' 'Clover Harness cannot be added: version 0.44.0 could not be put at its place on this machine. What went wrong is said above. Its place is' "$harness_shared"/"harness/0.44.0" >&2
+  if ! mkdir -p "$harness_shared"/"harness" || ! mv "$harness_copy" "$harness_part" || ! mv "$harness_part" "$harness_shared"/"harness/0.45.0"; then
+    printf '%s %s.\n' 'Clover Harness cannot be added: version 0.45.0 could not be put at its place on this machine. What went wrong is said above. Its place is' "$harness_shared"/"harness/0.45.0" >&2
     exit 1
   fi
-  printf '%s\n' 'Version 0.44.0 of Clover Harness is on this machine now.' >&2
-elif [ "$harness_real" != "$(CDPATH= cd -- "$harness_shared"/"harness/0.44.0" && pwd -P)" ]; then
-  printf '%s\n' 'Version 0.44.0 of Clover Harness is on this machine already.' >&2
+  printf '%s\n' 'Version 0.45.0 of Clover Harness is on this machine now.' >&2
+elif [ "$harness_real" != "$(CDPATH= cd -- "$harness_shared"/"harness/0.45.0" && pwd -P)" ]; then
+  printf '%s\n' 'Version 0.45.0 of Clover Harness is on this machine already.' >&2
 fi
 if [ ! -x "$harness_shared"/"data/installs/node/22.24.0/bin/node" ]; then
   printf '%s\n' 'Fetching the Node Clover Harness runs on. This happens once on a machine and can take a few minutes.' >&2
-  if ! sh "$harness_shared"/"harness/0.44.0"/"starters/node.sh" "$harness_shared" >&2; then
+  if ! sh "$harness_shared"/"harness/0.45.0"/"starters/node.sh" "$harness_shared" >&2; then
     printf '%s\n' 'Clover Harness cannot be added: the Node it runs on could not be fetched. What went wrong is said above. Put that right, then try again.' >&2
     exit 1
   fi
 fi
-if [ ! -x "$harness_shared"/"data/installs/node/22.24.0/bin/node" ] || [ ! -f "$harness_shared"/"harness/0.44.0/dist/cli.js" ]; then
-  printf '%s %s.\n' 'Clover Harness cannot be added: version 0.44.0 of its program, or the Node that runs it, is not on this machine, also after it was fetched. It is looked for in' "$harness_shared" >&2
+if [ ! -x "$harness_shared"/"data/installs/node/22.24.0/bin/node" ] || [ ! -f "$harness_shared"/"harness/0.45.0/dist/cli.js" ]; then
+  printf '%s %s.\n' 'Clover Harness cannot be added: version 0.45.0 of its program, or the Node that runs it, is not on this machine, also after it was fetched. It is looked for in' "$harness_shared" >&2
   exit 1
 fi
 case "${XDG_BIN_HOME:-}" in
@@ -96,11 +96,11 @@ case "${1:-}" in
       /*) harness_shared="$XDG_DATA_HOME"/clover-harness ;;
       *) harness_shared="$HOME"/.local/share/clover-harness ;;
     esac
-    if [ ! -x "$harness_shared"/"data/installs/node/22.24.0/bin/node" ] || [ ! -f "$harness_shared"/"harness/0.44.0/dist/cli.js" ]; then
-      printf '\''%s\n'\'' '\''Clover Harness cannot run: version 0.44.0 of its program, or the Node that runs it, is not on this machine. Run harness update, then try again.'\'' >&2
+    if [ ! -x "$harness_shared"/"data/installs/node/22.24.0/bin/node" ] || [ ! -f "$harness_shared"/"harness/0.45.0/dist/cli.js" ]; then
+      printf '\''%s\n'\'' '\''Clover Harness cannot run: version 0.45.0 of its program, or the Node that runs it, is not on this machine. Run harness update, then try again.'\'' >&2
       exit 1
     fi
-    exec "$harness_shared"/"data/installs/node/22.24.0/bin/node" "$harness_shared"/"harness/0.44.0/dist/cli.js" "$@"
+    exec "$harness_shared"/"data/installs/node/22.24.0/bin/node" "$harness_shared"/"harness/0.45.0/dist/cli.js" "$@"
     ;;
   *)
     printf '\''%s\n'\'' '\''Usage:'\'' >&2
@@ -125,7 +125,7 @@ else
 fi
 case "${1:-}" in
   --every-project | --machine-only)
-    exec "$harness_shared"/"data/installs/node/22.24.0/bin/node" "$harness_shared"/"harness/0.44.0/dist/cli.js" projects update
+    exec "$harness_shared"/"data/installs/node/22.24.0/bin/node" "$harness_shared"/"harness/0.45.0/dist/cli.js" projects update
     ;;
 esac
-exec "$harness_shared"/"data/installs/node/22.24.0/bin/node" "$harness_shared"/"harness/0.44.0/dist/cli.js" setup "$@"
+exec "$harness_shared"/"data/installs/node/22.24.0/bin/node" "$harness_shared"/"harness/0.45.0/dist/cli.js" setup "$@"
