@@ -19,7 +19,8 @@ export declare function claimsIn<Time extends string | null>(comments: readonly 
  * before it starts, and so is one that marks a task Done before it has what decision-78 asks. After a run that leaves a task in progress, a claim names this session, unless its last claim already
  * does. After a run that marks a task Done, the end report is added to its final summary and given back to be shown.
  * The first claim comes after a comment that keeps the task's criteria as they are then, so the end report can list those
- * changed later (TASK-134). A run that adds comments putting work off with no task named is refused before it starts.
+ * changed later (TASK-134). A run that adds comments putting work off with no task named is refused before it starts, and
+ * so is one that starts a task or marks it Done while an item of its source is covered by no criterion (TASK-135).
  * Any other run goes through as it is. `testFiles` are the patterns of the files that hold tests, for the end report.
  * `owners` are the user and the agent, who both runs put among the task's owners (decision-78).
  * `notYetChecked` says which checks a task still has to pass before it is Done, or nothing when it passed them all.

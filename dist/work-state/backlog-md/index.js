@@ -265,6 +265,11 @@ export function backlogMd(run = runProgram, env = process.env, nodeFile = proces
                 comments: valuesOf(rest, [COMMENT]),
             };
         },
+        startingOf(args) {
+            const [noun, verb, task, ...rest] = args;
+            const status = valuesOf(rest, STATUS_OPTIONS).at(-1);
+            return noun === "task" && verb === "edit" && task !== undefined && status !== undefined && sameWord(status, IN_PROGRESS) ? task : undefined;
+        },
         addedComments(args) {
             const [noun, verb, task, ...rest] = args;
             return noun === "task" && verb === "edit" && task !== undefined ? valuesOf(rest, [COMMENT]) : [];

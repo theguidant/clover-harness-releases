@@ -3,6 +3,7 @@ import { dirname } from "node:path";
 import { keptNode, keptProgram, releaseTag, versionDir } from "../invocation/place.js";
 import { nodeVersionIn } from "../package.js";
 import { gitIn } from "../version-control/git/repository.js";
+import { OVER_NETWORK } from "../invocation/over-network.js";
 /** A version as the harness numbers it: major, minor and patch. */
 const VERSION = /^(\d+)\.(\d+)\.(\d+)$/;
 /** A version's three numbers, or nothing for a name that is no version. */
@@ -50,7 +51,7 @@ export function newerOnMachine({ sharedDir, version }) {
  * git is asked never to prompt, so a repository that wants a password fails at once.
  */
 export function newestRelease(releases) {
-    const listed = gitIn(".", ["ls-remote", "--tags", "--refs", releases], { GIT_TERMINAL_PROMPT: "0" });
+    const listed = gitIn(".", [...OVER_NETWORK, "ls-remote", "--tags", "--refs", releases], { GIT_TERMINAL_PROMPT: "0" });
     if (!listed.ok) {
         return { newest: null, problem: `git could not list the releases at ${releases}: ${listed.out}` };
     }

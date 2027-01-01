@@ -5,6 +5,7 @@ import * as z from "zod";
 import { readJson, writeJson, writeText } from "../files/json.js";
 import { changedPaths } from "../version-control/git/changed.js";
 import { commitAt, gitIn, must } from "../version-control/git/repository.js";
+import { OVER_NETWORK } from "../invocation/over-network.js";
 import { ADD_SCRIPT, addScript } from "../invocation/add-script.js";
 import { NODE_STARTER, RELEASES_BRANCH, releaseTag, sourceTag } from "../invocation/place.js";
 import { MISE_STARTER, nodeStarter } from "../tools/node-starter.js";
@@ -176,7 +177,7 @@ export function publish(folder, version, address) {
     const branch = `refs/heads/${RELEASES_BRANCH}`;
     const work = mkdtempSync(join(tmpdir(), "harness-release-"));
     try {
-        const listed = gitIn(work, ["ls-remote", "--refs", "--", address, branch, tag]);
+        const listed = gitIn(work, [...OVER_NETWORK, "ls-remote", "--refs", "--", address, branch, tag]);
         if (!listed.ok) {
             throw new Error(`The repository of the releases ${address} could not be read:\n${listed.out}`);
         }
@@ -186,23 +187,23 @@ export function publish(folder, version, address) {
         }
         did(work, version, ["init", "--quiet"]);
         if (there.includes(branch)) {
-            did(work, version, ["fetch", "--quiet", "--depth", "1", "--", address, branch]);
+            did(work, version, ["fetch", "--quiet", "--depth", "1", "--", address, branch], { network: true });
             did(work, version, ["reset", "--quiet", "--soft", "FETCH_HEAD"]);
         }
         cpSync(folder, work, { recursive: true });
         // Forced, so that a rule of the machine's own git to ignore a folder everywhere leaves nothing out of a release.
         did(work, version, ["add", "--all", "--force"]);
-        did(work, version, ["commit", "--quiet", "--message", `Version ${version}`], AS_RELEASES);
-        did(work, version, ["push", "--quiet", "--atomic", "--", address, `HEAD:${branch}`, `HEAD:${tag}`]);
+        did(work, version, ["commit", "--quiet", "--message", `Version ${version}`], { pointing: AS_RELEASES });
+        did(work, version, ["push", "--quiet", "--atomic", "--", address, `HEAD:${branch}`, `HEAD:${tag}`], { network: true });
         return must(gitIn(work, ["rev-parse", "HEAD"]), "name the commit of the release");
     }
     finally {
         rmSync(work, { recursive: true, force: true });
     }
 }
-/** One step of git in the folder a release is committed from, named by its first word when it fails. */
-function did(dir, version, step, pointing = {}) {
-    const answer = gitIn(dir, step, pointing);
+/** One step of git in the folder a release is committed from, named by its first word when it fails. A step over the network gives up when it stalls. */
+function did(dir, version, step, { network = false, pointing = {} } = {}) {
+    const answer = gitIn(dir, network ? [...OVER_NETWORK, ...step] : step, pointing);
     if (!answer.ok) {
         throw new Error(`Version ${version} could not be released. git ${step[0]} said:\n${answer.out}`);
     }

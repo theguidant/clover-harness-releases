@@ -1,6 +1,7 @@
 import { closingRefusal } from "./done-gate.js";
 import { endReport, startedWithText } from "./end-report.js";
 import { putOffRefusal } from "./put-off.js";
+import { uncoveredRefusal } from "./source-items.js";
 /** The comment that says which session holds a task (decision-128), naming the session and the machine as decision-78 does. */
 function claimText({ session, machine }, referencesBefore) {
     const before = referencesBefore === 0 ? "" : `, with ${String(referencesBefore)} earlier reference${referencesBefore === 1 ? "" : "s"}`;
@@ -53,7 +54,8 @@ function keepOwners(workState, program, projectDir, task, { owners }, now) {
  * before it starts, and so is one that marks a task Done before it has what decision-78 asks. After a run that leaves a task in progress, a claim names this session, unless its last claim already
  * does. After a run that marks a task Done, the end report is added to its final summary and given back to be shown.
  * The first claim comes after a comment that keeps the task's criteria as they are then, so the end report can list those
- * changed later (TASK-134). A run that adds comments putting work off with no task named is refused before it starts.
+ * changed later (TASK-134). A run that adds comments putting work off with no task named is refused before it starts, and
+ * so is one that starts a task or marks it Done while an item of its source is covered by no criterion (TASK-135).
  * Any other run goes through as it is. `testFiles` are the patterns of the files that hold tests, for the end report.
  * `owners` are the user and the agent, who both runs put among the task's owners (decision-78).
  * `notYetChecked` says which checks a task still has to pass before it is Done, or nothing when it passed them all.
@@ -77,6 +79,12 @@ export function runForSession({ workState, versionControl }, program, projectDir
         };
     }
     const closing = workState.closingOf(args);
+    const uncovered = before.done || (closing === undefined && workState.startingOf(args) === undefined)
+        ? undefined
+        : uncoveredRefusal(before, workState.addedComments(args), workState.closingOptions.comment);
+    if (uncovered !== undefined) {
+        return { refused: uncovered };
+    }
     const refusal = closing === undefined || before.done ? undefined : (closingRefusal(versionControl, projectDir, { ...before, has: { ...before.has, references: gotReference(before) } }, closing, workState.closingOptions) ?? notYetChecked(before));
     if (refusal !== undefined) {
         return { refused: refusal };

@@ -2,6 +2,7 @@ import { EARLIER_COMMAND_MARK } from "../earlier-names.js";
 import { earlierFolderLines, nodeLines, partOnlyLines, stillMissingLines } from "./fetch.js";
 import { APP_COMMAND, DASHBOARD_COMMAND, PROJECTS_COMMAND, sayToStderr, SETUP_COMMAND, shellLiteral, UPDATE_WORD } from "./invocation.js";
 import { keptInScript, notThere, RELEASES_BRANCH } from "./place.js";
+import { OVER_NETWORK } from "./over-network.js";
 import { folderFromScript, indented, refuse } from "./start-script.js";
 /** The script in the folder of a release that adds its version of the harness to a project. */
 export const ADD_SCRIPT = "add.sh";
@@ -190,7 +191,7 @@ export function addScript(version, node, releases) {
 }
 /** Clones the newest release into a new folder of its own, runs the script above from there with these words after it, and removes the folder. */
 function fromNewest(releases, words) {
-    return `(d=$(mktemp -d) && trap 'rm -rf "$d"' EXIT && git clone --quiet --depth 1 --branch ${RELEASES_BRANCH} -- ${shellLiteral(releases)} "$d"/harness && sh "$d"/harness/${ADD_SCRIPT}${words === "" ? "" : ` ${words}`})`;
+    return `(d=$(mktemp -d) && trap 'rm -rf "$d"' EXIT && git ${OVER_NETWORK.join(" ")} clone --quiet --depth 1 --branch ${RELEASES_BRANCH} -- ${shellLiteral(releases)} "$d"/harness && sh "$d"/harness/${ADD_SCRIPT}${words === "" ? "" : ` ${words}`})`;
 }
 /**
  * The one line a person copies to add the harness to a project, run in the project's folder. It is one group of

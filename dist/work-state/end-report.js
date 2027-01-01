@@ -38,6 +38,33 @@ export function openCriterionReasons(comments) {
 /** How the agent writes down what it assumed where the task does not say what the result should be (doc-69). */
 export const ASSUMPTION_FORM = "Assumption: <what you assumed>";
 export const ASSUMPTION_LINE = /^Assumption: (.+)$/;
+/** How the agent lists an item of the spec, scratch or mockup a task is made from, by its number: "Item <number>: <what it asks>" (TASK-135). */
+const ITEM_LINE = /^Item (\d+): (.+)$/;
+/** How the agent says why an item is left out of the task, by its number. */
+export const DROPPED_ITEM_FORM = "Dropped item <number>: <why>";
+export const DROPPED_ITEM_LINE = /^Dropped item (\d+): (.+)$/;
+/** How a criterion names the items it covers, at its end: "(items 1, 3)", or "(item 2)". */
+export const COVERS_FORM = "(items 1, 3)";
+const COVERS = /\(items? (\d+(?:\s*,\s*\d+)*)\)\s*$/;
+/** The items listed on a task, in the order of their numbers. A newer line for the same number replaces an older one. */
+export function sourceItems(task, comments = []) {
+    const all = { comments: [...task.comments, ...comments.map((text) => ({ text }))] };
+    const dropped = latestIn(all, DROPPED_ITEM_LINE);
+    const covering = task.criteria.map(({ text }) => (COVERS.exec(text)?.[1] ?? "").split(",").map((number) => number.trim()));
+    return [...latestIn(all, ITEM_LINE)]
+        .map(([number, text]) => ({
+        number,
+        text,
+        criteria: covering.flatMap((numbers, index) => (numbers.includes(number) ? [index + 1] : [])),
+        dropped: dropped.get(number),
+    }))
+        .toSorted((one, other) => Number(one.number) - Number(other.number));
+}
+/** An item as the end report shows it: with its criteria, why it was dropped, or that nothing covers it. */
+function itemLine({ number, text, criteria, dropped }) {
+    const state = dropped === undefined ? (criteria.length === 0 ? "Covered by no criterion" : `Criteria: ${criteria.join(", ")}`) : `Dropped: ${dropped}`;
+    return `- Item ${number}: ${text}. ${state}`;
+}
 /** The first line of the comment that keeps a task's criteria as they were when it was started (TASK-134). */
 const STARTED_WITH = "Criteria when the task was started:";
 /** The comment that keeps a task's criteria as they were when it was started, one line each after a dash. */
@@ -178,6 +205,7 @@ export function endReport(versionControl, projectDir, task, sessions, testFiles)
         ...criteria.filter((criterion) => criterion.proof === undefined).map((criterion) => `No proof named: ${criterion.text}`),
     ];
     const assumed = linesIn(task, ASSUMPTION_LINE).flatMap(([assumption]) => (assumption === undefined ? [] : [`- Assumed: ${assumption}`]));
+    const items = sourceItems(task);
     const sourced = [...latestIn(task, SOURCE_LINE)].map(([fact, source]) => `Source of ${fact}: ${source}. Not checked by a program.`);
     return [
         END_REPORT_HEADING,
@@ -186,6 +214,7 @@ export function endReport(versionControl, projectDir, task, sessions, testFiles)
         `${task.id} - ${task.title}`,
         criteria.length === 0 ? "No acceptance criteria." : criteria.map(({ checked, text, proof }) => `- [${checked ? "x" : " "}] ${text}${proof === undefined ? "" : `. Proof: ${proof}`}`).join("\n"),
         ...(assumed.length === 0 ? [] : [assumed.join("\n")]),
+        ...(items.length === 0 ? [] : [items.map(itemLine).join("\n")]),
         "### Done",
         listOr(commits.map(({ commit }) => `\`${commit.hash}\` ${commit.subject}`), `No commit's message starts with ${task.id}.`),
         "### Proof",

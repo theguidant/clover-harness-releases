@@ -1,6 +1,6 @@
-import { ASSUMPTION_LINE, OPEN_CRITERION_LINE } from "./end-report.js";
-/** The lines of a task's record that can put work off: what the agent assumed, and why a criterion stays open. */
-const RECORD_LINES = [ASSUMPTION_LINE, OPEN_CRITERION_LINE];
+import { ASSUMPTION_LINE, DROPPED_ITEM_LINE, OPEN_CRITERION_LINE } from "./end-report.js";
+/** The lines of a task's record that can put work off: what the agent assumed, why a criterion stays open, and why an item is dropped. */
+const RECORD_LINES = [ASSUMPTION_LINE, OPEN_CRITERION_LINE, DROPPED_ITEM_LINE];
 /** Words by which a line puts work off to another time or another task. */
 const PUT_OFF = /\b(later|follow-?ups?|for now|not yet|in (the )?future|another task|a separate task|a task of its own|next version)\b/i;
 /**
@@ -21,6 +21,6 @@ export function putOffRefusal(comments, namesTask, example) {
     return [
         "These lines put work off and name no task, so the work would be lost once this task is Done:",
         ...lines.map((line) => `- ${line}`),
-        `Make a task for each, and name its number in the line, such as ${example}. Work left out for good says so and why, with no word of putting it off.`,
+        `Make a task for each, and name its number in the line, such as ${example}. Work left out for good says so and why, with no word of putting it off. A line that puts nothing off says it in other words.`,
     ].join("\n");
 }

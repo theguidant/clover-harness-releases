@@ -3,6 +3,7 @@ import { SHARED_FOLDER_VARIABLE } from "../files/shared-folder.js";
 import { sayToStderr, shellLiteral, shellWord } from "./invocation.js";
 import { NODE_STARTER, notThere } from "./place.js";
 import { sshSetting } from "./ssh-setting.js";
+import { OVER_NETWORK } from "./over-network.js";
 /** The name of the script's function that fetches what is missing. When it cannot, it says one sentence and gives 1. */
 export const FETCH = "harness_fetch";
 function indented(lines) {
@@ -82,7 +83,7 @@ export function fetchLines(place, found, cannotRun) {
     const { program, versionDir } = found;
     const part = '"$harness_part"';
     const failed = (text, ...added) => [sayToStderr(`${cannotRun} ${text}`, ...added), "return 1"];
-    const clone = `git -c advice.detachedHead=false clone --quiet --depth 1 --branch ${shellLiteral(tag)} -- ${shellLiteral(source)} ${part}`;
+    const clone = `git ${OVER_NETWORK.join(" ")} -c advice.detachedHead=false clone --quiet --depth 1 --branch ${shellLiteral(tag)} -- ${shellLiteral(source)} ${part}`;
     const notFetched = failed(`version ${place.version} could not be fetched from ${source}. What git said is above. Check the network connection and that git may read that repository, then try again.`);
     // A machine with an SSH key and no other sign-in is refused at an HTTPS address. One setting of git puts that right.
     const ssh = sshSetting(source);

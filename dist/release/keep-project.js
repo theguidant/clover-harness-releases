@@ -11,6 +11,7 @@ import { installedHarness } from "../package.js";
 import { shownAnswer } from "../questions/questions.js";
 import { SETTINGS_PATH } from "../settings/settings.js";
 import { gitIn, must } from "../version-control/git/repository.js";
+import { OVER_NETWORK } from "../invocation/over-network.js";
 /**
  * For the harness's developers: keeps the harness files of a project set up with a released version, as
  * tests/old-projects/<version>.json. A test moves each of them to the version of the day, so no version is released that
@@ -78,7 +79,7 @@ try {
     for (const part of BORROWED.filter((name) => existsSync(join(sharedDir, name)))) {
         symlinkSync(join(sharedDir, part), join(trialDir, part));
     }
-    must(gitIn(work, ["clone", "--quiet", "--depth", "1", "--branch", releaseTag(version), own.releases, kept]), `fetch version ${version}`);
+    must(gitIn(work, [...OVER_NETWORK, "clone", "--quiet", "--depth", "1", "--branch", releaseTag(version), own.releases, kept]), `fetch version ${version}`);
     const program = keptProgram(trialDir, version);
     const project = join(work, "project");
     mkdirSync(project);

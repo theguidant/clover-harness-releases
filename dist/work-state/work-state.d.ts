@@ -69,6 +69,8 @@ export interface WorkState {
     signed(args: readonly string[], author: () => string): string[];
     /** The task a run of the tool with these arguments marks Done, and what the run gives it on the way. Nothing for any other run. */
     closingOf(args: readonly string[]): Closing | undefined;
+    /** The task a run of the tool with these arguments sets in progress. Nothing for any other run. */
+    startingOf(args: readonly string[]): string | undefined;
     /** The comments a run of the tool with these arguments adds to a task. None for a run that adds none. */
     addedComments(args: readonly string[]): string[];
     /** The tool's options that give a task what marking it Done needs, as the agent types them (decision-78). */

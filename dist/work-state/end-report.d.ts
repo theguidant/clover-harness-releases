@@ -14,6 +14,20 @@ export declare function openCriterionReasons(comments: readonly string[]): Map<s
 /** How the agent writes down what it assumed where the task does not say what the result should be (doc-69). */
 export declare const ASSUMPTION_FORM = "Assumption: <what you assumed>";
 export declare const ASSUMPTION_LINE: RegExp;
+/** How the agent says why an item is left out of the task, by its number. */
+export declare const DROPPED_ITEM_FORM = "Dropped item <number>: <why>";
+export declare const DROPPED_ITEM_LINE: RegExp;
+/** How a criterion names the items it covers, at its end: "(items 1, 3)", or "(item 2)". */
+export declare const COVERS_FORM = "(items 1, 3)";
+/** An item of a task's source, with the numbers of the criteria that cover it and why it was dropped, if it was. */
+export interface SourceItem {
+    number: string;
+    text: string;
+    criteria: number[];
+    dropped: string | undefined;
+}
+/** The items listed on a task, in the order of their numbers. A newer line for the same number replaces an older one. */
+export declare function sourceItems(task: Pick<TaskState, "comments" | "criteria">, comments?: readonly string[]): SourceItem[];
 /** The comment that keeps a task's criteria as they were when it was started, one line each after a dash. */
 export declare function startedWithText(criteria: readonly {
     text: string;

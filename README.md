@@ -6,7 +6,7 @@ Each commit of this branch is one version of Clover Harness as a machine runs it
 
 Run this in the project's folder, in a terminal:
 
-    (d=$(mktemp -d) && trap 'rm -rf "$d"' EXIT && git clone --quiet --depth 1 --branch releases -- 'https://github.com/theguidant/clover-harness-releases.git' "$d"/harness && sh "$d"/harness/add.sh)
+    (d=$(mktemp -d) && trap 'rm -rf "$d"' EXIT && git -c http.lowSpeedLimit=1000 -c http.lowSpeedTime=60 clone --quiet --depth 1 --branch releases -- 'https://github.com/theguidant/clover-harness-releases.git' "$d"/harness && sh "$d"/harness/add.sh)
 
 The line fetches the newest commit of this branch and runs `add.sh` from there. The script does four things.
 
