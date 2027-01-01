@@ -30,14 +30,40 @@ export const PROOF_FORM = "Proof of criterion <number>: <test or other proof>";
 const PROOF_LINE = /^Proof of criterion (\d+): (.+)$/;
 /** How the agent says why a task is done with a criterion not met, by its number in the task. */
 export const OPEN_CRITERION_FORM = "Open criterion <number>: <why it stays open>";
-const OPEN_CRITERION_LINE = /^Open criterion (\d+): (.+)$/;
+export const OPEN_CRITERION_LINE = /^Open criterion (\d+): (.+)$/;
 /** The reason for each criterion that stays open, by its number, from the comments of a task. */
 export function openCriterionReasons(comments) {
     return latestIn({ comments: comments.map((text) => ({ text })) }, OPEN_CRITERION_LINE);
 }
 /** How the agent writes down what it assumed where the task does not say what the result should be (doc-69). */
 export const ASSUMPTION_FORM = "Assumption: <what you assumed>";
-const ASSUMPTION_LINE = /^Assumption: (.+)$/;
+export const ASSUMPTION_LINE = /^Assumption: (.+)$/;
+/** The first line of the comment that keeps a task's criteria as they were when it was started (TASK-134). */
+const STARTED_WITH = "Criteria when the task was started:";
+/** The comment that keeps a task's criteria as they were when it was started, one line each after a dash. */
+export function startedWithText(criteria) {
+    return [STARTED_WITH, ...criteria.map(({ text }) => `- ${text}`)].join("\n");
+}
+/** A task's criteria as they were when it was started, from the first comment that keeps them. Nothing when none does. */
+function startedWith(task) {
+    const kept = task.comments.find(({ text }) => text.startsWith(STARTED_WITH));
+    return kept?.text
+        .split("\n")
+        .slice(1)
+        .flatMap((line) => (line.startsWith("- ") ? [line.slice(2)] : []));
+}
+/** The criteria removed and added since the task was started. A reworded criterion is one of each. */
+function changedCriteria(task) {
+    const before = startedWith(task);
+    if (before === undefined) {
+        return [];
+    }
+    const now = task.criteria.map(({ text }) => text);
+    return [
+        ...before.filter((text) => !now.includes(text)).map((text) => `Criterion removed after the task was started: ${text}`),
+        ...now.filter((text) => !before.includes(text)).map((text) => `Criterion added after the task was started: ${text}`),
+    ];
+}
 /** How the agent gives the source of a fact or number a document states (doc-69). */
 export const SOURCE_FORM = "Source of <fact>: <source>";
 const SOURCE_LINE = /^Source of (.+?): (.+)$/;
@@ -165,7 +191,7 @@ export function endReport(versionControl, projectDir, task, sessions, testFiles)
         "### Proof",
         listOr([...proof, ...before.proof, ...sourced], "No commit, so nothing was checked at one."),
         "### Weakened or skipped",
-        listOr([...weakened, ...before.skipped, ...changedTests(versionControl, projectDir, task, commits, testFiles)], "Nothing."),
+        listOr([...weakened, ...before.skipped, ...changedTests(versionControl, projectDir, task, commits, testFiles), ...changedCriteria(task)], "Nothing."),
         "### Open",
         listOr(open, "Nothing."),
     ].join("\n\n");

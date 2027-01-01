@@ -1,5 +1,6 @@
 import { closingRefusal } from "./done-gate.js";
-import { endReport } from "./end-report.js";
+import { endReport, startedWithText } from "./end-report.js";
+import { putOffRefusal } from "./put-off.js";
 /** The comment that says which session holds a task (decision-128), naming the session and the machine as decision-78 does. */
 function claimText({ session, machine }, referencesBefore) {
     const before = referencesBefore === 0 ? "" : `, with ${String(referencesBefore)} earlier reference${referencesBefore === 1 ? "" : "s"}`;
@@ -51,12 +52,19 @@ function keepOwners(workState, program, projectDir, task, { owners }, now) {
  * of a task the run marks Done (decision-133). A run that changes the status of a task another session holds is refused
  * before it starts, and so is one that marks a task Done before it has what decision-78 asks. After a run that leaves a task in progress, a claim names this session, unless its last claim already
  * does. After a run that marks a task Done, the end report is added to its final summary and given back to be shown.
+ * The first claim comes after a comment that keeps the task's criteria as they are then, so the end report can list those
+ * changed later (TASK-134). A run that adds comments putting work off with no task named is refused before it starts.
  * Any other run goes through as it is. `testFiles` are the patterns of the files that hold tests, for the end report.
  * `owners` are the user and the agent, who both runs put among the task's owners (decision-78).
  * `notYetChecked` says which checks a task still has to pass before it is Done, or nothing when it passed them all.
  * The user is never refused: a run from a terminal has no agent's session and does not come here.
  */
 export function runForSession({ workState, versionControl }, program, projectDir, args, runner, { run, owners, testFiles, notYetChecked }) {
+    const number = workState.taskNumber(projectDir);
+    const putOff = putOffRefusal(workState.addedComments(args), number.inText, number.example);
+    if (putOff !== undefined) {
+        return { refused: putOff };
+    }
     const task = workState.statusChangeOf(args);
     if (task === undefined) {
         return { ran: run() };
@@ -79,6 +87,9 @@ export function runForSession({ workState, versionControl }, program, projectDir
     }
     const after = workState.taskState(program, projectDir, task);
     if (after.inProgress && holderOf(after)?.session !== runner.session) {
+        if (claimsOn(before).length === 0 && after.criteria.length > 0) {
+            workState.comment(program, projectDir, task, startedWithText(after.criteria));
+        }
         workState.comment(program, projectDir, task, claimText(runner, claimsOn(before).length === 0 ? before.references : 0));
     }
     if (after.inProgress || (after.done && !before.done)) {

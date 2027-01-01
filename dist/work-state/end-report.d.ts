@@ -8,10 +8,16 @@ export declare const CHANGED_TEST_FORM = "Changed test <file>: <reason>";
 export declare const PROOF_FORM = "Proof of criterion <number>: <test or other proof>";
 /** How the agent says why a task is done with a criterion not met, by its number in the task. */
 export declare const OPEN_CRITERION_FORM = "Open criterion <number>: <why it stays open>";
+export declare const OPEN_CRITERION_LINE: RegExp;
 /** The reason for each criterion that stays open, by its number, from the comments of a task. */
 export declare function openCriterionReasons(comments: readonly string[]): Map<string, string>;
 /** How the agent writes down what it assumed where the task does not say what the result should be (doc-69). */
 export declare const ASSUMPTION_FORM = "Assumption: <what you assumed>";
+export declare const ASSUMPTION_LINE: RegExp;
+/** The comment that keeps a task's criteria as they were when it was started, one line each after a dash. */
+export declare function startedWithText(criteria: readonly {
+    text: string;
+}[]): string;
 /** How the agent gives the source of a fact or number a document states (doc-69). */
 export declare const SOURCE_FORM = "Source of <fact>: <source>";
 /** How the agent says why a fault the tests miss does not matter, by the place of the fault (decision-116). */

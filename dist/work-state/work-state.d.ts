@@ -69,6 +69,8 @@ export interface WorkState {
     signed(args: readonly string[], author: () => string): string[];
     /** The task a run of the tool with these arguments marks Done, and what the run gives it on the way. Nothing for any other run. */
     closingOf(args: readonly string[]): Closing | undefined;
+    /** The comments a run of the tool with these arguments adds to a task. None for a run that adds none. */
+    addedComments(args: readonly string[]): string[];
     /** The tool's options that give a task what marking it Done needs, as the agent types them (decision-78). */
     closingOptions: ClosingOptions;
     /** What the harness reads of a task: who holds it, and what its end report names. Reads only. */
@@ -183,6 +185,8 @@ export declare function decisionStatusesKept(workState: WorkState): Condition;
 interface TaskNumber {
     /** Whether a text starts with the number of a task. */
     startsText: (text: string) => boolean;
+    /** Whether a text names the number of a task anywhere in it. */
+    inText: (text: string) => boolean;
     /** The task number a text starts with, such as a commit's subject. Nothing when it starts with none. */
     startOf: (text: string) => string | undefined;
     /** A task's number, for an example the agent reads. */

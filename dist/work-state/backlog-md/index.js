@@ -187,7 +187,8 @@ export function backlogMd(run = runProgram, env = process.env, nodeFile = proces
             // Backlog.md writes the prefix in capitals: "TASK-12", or "TASK-12.3" for a subtask; then a space or nothing.
             const prefix = taskPrefixIn(projectDir).toUpperCase();
             const atStart = new RegExp(`^${prefix}-\\d+(\\.\\d+)*(\\s|$)`);
-            return { startsText: (text) => atStart.test(text), startOf: (text) => atStart.exec(text)?.[0].trimEnd(), example: `${prefix}-12` };
+            const anywhere = new RegExp(`\\b${prefix}-\\d+`, "i");
+            return { startsText: (text) => atStart.test(text), inText: (text) => anywhere.test(text), startOf: (text) => atStart.exec(text)?.[0].trimEnd(), example: `${prefix}-12` };
         },
         folders: (projectDir) => OWN_FOLDERS.map((folder) => join(projectDir, folder)),
         owns: (path) => OWN_FOLDERS.some((folder) => path.startsWith(folder)),
@@ -263,6 +264,10 @@ export function backlogMd(run = runProgram, env = process.env, nodeFile = proces
                 ticks: valuesOf(rest, [TICK]).map(Number),
                 comments: valuesOf(rest, [COMMENT]),
             };
+        },
+        addedComments(args) {
+            const [noun, verb, task, ...rest] = args;
+            return noun === "task" && verb === "edit" && task !== undefined ? valuesOf(rest, [COMMENT]) : [];
         },
         closingOptions: { summary: "--final-summary <text>", references: "--ref <file or address>", record: "--doc <record>", tick: `${TICK} <number>`, comment: (text) => `${COMMENT} "${text}"`, openCriteria: OPEN_CRITERIA },
         taskState(program, projectDir, task) {
