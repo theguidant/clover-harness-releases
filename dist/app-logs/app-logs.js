@@ -1,7 +1,7 @@
 import { lstatSync, readdirSync, rmSync, statSync, truncateSync } from "node:fs";
 import { basename, join, relative } from "node:path";
 /** The top-level folder the applications of a project write their logs in, as the skill `logging` has them do (decision-170). */
-const LOGS_FOLDER = "logs";
+export const LOGS_FOLDER = "logs";
 /** Whether a file only keeps the folder in order, such as a .gitignore. */
 const isHidden = (path) => basename(path).startsWith(".");
 /**

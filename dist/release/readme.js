@@ -42,6 +42,8 @@ export function readme(releases) {
         "",
         `\`${COMMAND_NAME} ${DASHBOARD_COMMAND}\`, in any folder, opens the dashboard of all your projects in the browser. On a Mac, \`${COMMAND_NAME} ${APP_COMMAND}\` opens it as an app.`,
         "",
+        "The dashboard's server and the app write their logs in the same data folder, in `logs/harness` and `logs/app`, a file per day.",
+        "",
         "Commit what setup writes. A copy of the project on another machine then fetches the harness by itself, the first time the harness runs there.",
         "",
         "The line needs git, signed in so that it may read this repository.",

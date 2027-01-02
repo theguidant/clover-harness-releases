@@ -1,5 +1,7 @@
 import type { AppLogs } from "../printed.js";
 import type { VersionControl } from "../version-control/version-control.js";
+/** The top-level folder the applications of a project write their logs in, as the skill `logging` has them do (decision-170). */
+export declare const LOGS_FOLDER = "logs";
 export declare function appLogs(projectDir: string): AppLogs;
 /** The size of the logs in one line. */
 export declare function logsText(projectDir: string): string;

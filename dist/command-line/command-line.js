@@ -33,7 +33,8 @@ import { wasBlocked } from "../state/blocked-finishes.js";
 import { noteStopping } from "../state/stopping.js";
 import { APPLICATIONS_DIR, openApp } from "../dashboard/app.js";
 import { RuleScope } from "../work-state/every-project-rules.js";
-import { openInBrowser, replaceProcess, runInPlace, servingAt, serveDashboard, successorOf } from "../dashboard/dashboard.js";
+import { logEnding, openInBrowser, replaceProcess, runInPlace, servingAt, serveDashboard, successorOf } from "../dashboard/dashboard.js";
+import { harnessLog } from "../app-logs/harness-log.js";
 import { API_HOST, API_PORT, API_PREFIX, apiDocument, DOCUMENT_PATH, portOf, serveApi } from "../http/http.js";
 import { mcpServer } from "../mcp/mcp.js";
 import { failureText } from "../operations/context.js";
@@ -755,7 +756,12 @@ const commands = {
             printLine(context, problem === undefined ? `The dashboard is at ${address}.` : `Open ${address} in your browser: ${problem}.`);
         };
         const startedByPerson = io.ask !== undefined || input.by === "user";
+        const log = harnessLog(harness.sharedDir, harness.version, io.env).child({ part: "dashboard" });
+        log.info({ port: input.port, open: input.open, by: startedByPerson ? "user" : "agent" }, "Dashboard asked for");
+        const loggedEnding = logEnding(log);
         const handOver = async (to, open) => {
+            log.info({ to: to.version, program: to.program }, "Handing the dashboard over to a newer version");
+            loggedEnding();
             const args = [DASHBOARD_COMMAND, "--port", String(input.port), "--open", String(open), "--by", startedByPerson ? "user" : "agent"];
             context.ending.code = await runInPlace(to, args, io.env, replaceProcess);
         };
@@ -767,9 +773,11 @@ const commands = {
         const wanted = `http://${API_HOST}:${String(input.port)}`;
         const running = await servingAt(wanted);
         if (running?.hasPages === false) {
+            log.error({ address: wanted }, "The port is taken by a harness that serves the operations alone");
             throw new Error(`${wanted} is taken by a harness that serves the operations alone. Stop it, or choose another port with --port.`);
         }
         if (running !== undefined) {
+            log.info({ address: wanted, served: running.version }, "The dashboard is served already");
             show(wanted);
             if (running.version !== harness.version) {
                 printLine(context, `It is served by version ${running.version}. Stop that one to start version ${harness.version}.`);
@@ -777,14 +785,17 @@ const commands = {
             return;
         }
         const { server, address } = await serveDashboard({ harness, wiring, env: io.env }, { port: input.port, startedByPerson }, (text) => {
+            log.warn(text);
             io.err(`${text}\n`);
         });
+        log.info({ address, node: process.execPath }, "Serving the dashboard");
         show(address);
         printLine(context, "It runs until you press Ctrl+C.");
         await new Promise((closed) => {
             server.once("close", closed);
         });
         const arrived = successorOf(harness, io.env);
+        log.info({ newer: arrived?.version ?? null }, "The server closed");
         if (arrived !== undefined) {
             printLine(context, `Version ${arrived.version} is on this machine now, and serves the dashboard from here on.`);
             await handOver(arrived, false);
@@ -794,8 +805,9 @@ const commands = {
         .meta({ description: "put the dashboard's app in /Applications and open it (macOS)" })
         .handler(async ({ context }) => {
         const { io } = context;
-        const { packageDir, homeDir } = io.harness();
-        const app = await openApp({ packageDir, homeDir, applicationsDir: APPLICATIONS_DIR, platform: process.platform }, runProgram, io.env);
+        const { packageDir, homeDir, sharedDir, version } = io.harness();
+        const log = harnessLog(sharedDir, version, io.env).child({ part: "app" });
+        const app = await openApp({ packageDir, homeDir, applicationsDir: APPLICATIONS_DIR, platform: process.platform }, runProgram, io.env, log);
         printLine(context, `The app is at ${app}.`);
     }),
     [OPENAPI_COMMAND]: command

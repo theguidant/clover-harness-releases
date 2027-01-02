@@ -20,7 +20,7 @@ const QUIT_LOOK_MS = 100;
  * either place, quits first and stops the server it started, so the new one starts its own. It comes with a release
  * that git fetched, so macOS does not hold it as a download from the internet.
  */
-export async function openApp({ packageDir, homeDir, applicationsDir, platform }, run, env) {
+export async function openApp({ packageDir, homeDir, applicationsDir, platform }, run, env, log) {
     if (platform !== "darwin") {
         throw new Error(`The app is for macOS alone. Here, \`${COMMAND_NAME} ${DASHBOARD_COMMAND}\` opens the dashboard in the browser.`);
     }
@@ -31,15 +31,18 @@ export async function openApp({ packageDir, homeDir, applicationsDir, platform }
     if (!writable(applicationsDir)) {
         throw new Error(`You cannot write to ${applicationsDir}, so the app is not there. An administrator of this Mac can put it there: sudo cp -R '${built}' '${applicationsDir}/'`);
     }
-    await quitRunning(appId(built, run, env), run, env);
+    await quitRunning(appId(built, run, env), run, env, log);
     const app = join(applicationsDir, APP_BUNDLE);
     rmSync(app, { recursive: true, force: true });
     cpSync(built, app, { recursive: true, verbatimSymlinks: true });
     rmSync(join(homeDir, "Applications", APP_BUNDLE), { recursive: true, force: true });
     const opened = run("open", [app], env, OPEN_TIME_MS);
     if (opened.status !== 0) {
-        throw new Error(`The app is at ${app} and did not open. ${saidBy("open", opened)}`);
+        const problem = `The app is at ${app} and did not open. ${saidBy("open", opened)}`;
+        log.error(problem);
+        throw new Error(problem);
     }
+    log.info({ app }, "Opened the app");
     return app;
 }
 /** The id macOS knows the app by, as the built app's own Info.plist gives it. */
@@ -62,12 +65,16 @@ function runningCopies(id, run, env) {
     return [...listed(["find", `bundleid=${id}`]).matchAll(/ASN:0x[\da-f]+-0x[\da-f]+-/gi)].flatMap(([asn]) => [...listed(["info", "-only", "pid", asn]).matchAll(/"pid"=(\d+)/g)].map(([, pid]) => Number(pid)));
 }
 /** Tells each copy of the app that runs to quit, as macOS does when it shuts down, and waits until it has. */
-async function quitRunning(id, run, env) {
+async function quitRunning(id, run, env, log) {
     const copies = runningCopies(id, run, env);
+    if (copies.length > 0) {
+        log.info({ pids: copies }, "Telling the running app to quit, to put this version in its place");
+    }
     copies.forEach((pid) => process.kill(pid, "SIGTERM"));
     const until = Date.now() + OPEN_TIME_MS;
     while (copies.some(runs)) {
         if (Date.now() > until) {
+            log.error({ pids: copies.filter(runs) }, "The running app did not quit");
             throw new Error(`The app that runs did not quit in ${String(OPEN_TIME_MS / 1000)} seconds. Quit it, then run this again.`);
         }
         await later(QUIT_LOOK_MS);

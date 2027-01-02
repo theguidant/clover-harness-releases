@@ -63,6 +63,31 @@ export function successorOf(harness, env) {
 }
 /** The signals that end a server: a person's Ctrl+C, and the app or the system that stops it. */
 const ENDINGS = ["SIGINT", "SIGTERM", "SIGHUP"];
+/**
+ * Writes to the log how this process ends: the signal that ends it, which then ends it as it would have, or the code it
+ * exits with. A process another version takes over ends in neither way, and the log goes on from that version. Gives
+ * what takes this off again, for a process that hands over in another way.
+ */
+export function logEnding(log) {
+    const exited = (code) => {
+        log.info({ code }, "Ended");
+    };
+    const endings = ENDINGS.map((signal) => ({
+        signal,
+        logged: () => {
+            log.info({ signal }, "Ended by a signal");
+            off();
+            process.kill(process.pid, signal);
+        },
+    }));
+    const off = () => {
+        process.off("exit", exited);
+        endings.forEach(({ signal, logged }) => process.off(signal, logged));
+    };
+    process.once("exit", exited);
+    endings.forEach(({ signal, logged }) => process.once(signal, logged));
+    return off;
+}
 /** This system's way to hand a process to another program, when it has one. */
 export const replaceProcess = process.execve?.bind(process);
 /** Waits until what was written to a stream has gone out. Writes to a pipe are not made at once on macOS. */

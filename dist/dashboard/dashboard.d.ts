@@ -2,6 +2,7 @@ import type { Server } from "node:http";
 import type { OperationContext } from "../operations/context.js";
 import type { Harness } from "../package.js";
 import { type KeptVersion } from "../release/newest.js";
+import type { HarnessLog } from "../app-logs/harness-log.js";
 import { type RunProgram } from "../tools/run.js";
 /** Opens an address in the browser. Gives why it could not, so the person can open it by hand. */
 export declare function openInBrowser(address: string, run: RunProgram, env: Readonly<Record<string, string>>, platform: NodeJS.Platform): string | undefined;
@@ -15,6 +16,12 @@ export declare function servingAt(address: string): Promise<{
 } | undefined>;
 /** The version that is to serve in the place of this one: the newest on the machine, unless this one was asked to answer as itself. */
 export declare function successorOf(harness: Harness, env: Readonly<Record<string, string>>): KeptVersion | undefined;
+/**
+ * Writes to the log how this process ends: the signal that ends it, which then ends it as it would have, or the code it
+ * exits with. A process another version takes over ends in neither way, and the log goes on from that version. Gives
+ * what takes this off again, for a process that hands over in another way.
+ */
+export declare function logEnding(log: HarnessLog): () => void;
 /** Puts a program in the place of this process, keeping its id, its parent and its input and output: POSIX execve. Windows has none. */
 export type ReplaceProcess = (file: string, args: readonly string[], env: Readonly<Record<string, string>>) => never;
 /** This system's way to hand a process to another program, when it has one. */

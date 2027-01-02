@@ -1,3 +1,4 @@
+import type { HarnessLog } from "../app-logs/harness-log.js";
 import { type RunProgram } from "../tools/run.js";
 /** The app as macOS names it: a folder it shows as one program. */
 export declare const APP_BUNDLE = "Clover Harness.app";
@@ -18,4 +19,4 @@ export interface AppPlace {
  * either place, quits first and stops the server it started, so the new one starts its own. It comes with a release
  * that git fetched, so macOS does not hold it as a download from the internet.
  */
-export declare function openApp({ packageDir, homeDir, applicationsDir, platform }: AppPlace, run: RunProgram, env: Readonly<Record<string, string>>): Promise<string>;
+export declare function openApp({ packageDir, homeDir, applicationsDir, platform }: AppPlace, run: RunProgram, env: Readonly<Record<string, string>>, log: HarnessLog): Promise<string>;
